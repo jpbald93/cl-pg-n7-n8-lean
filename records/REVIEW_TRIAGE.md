@@ -205,3 +205,63 @@ sentence is restored in §13 verbatim; §9.1 and `STATEMENT_SHEET.md` are the co
 statements have been checked by hand and that an independent second-reader check of the derivations
 remains. F49 is closed by that confirmation; the deliberate check-6 format failure is gone and the
 checker reports 0 failures, 0 warnings. No Lean source, number or claim changed.
+
+## Round 3 (Draft v8 delta): Astra, Opus 5.5, Gemini Neon — full overlapping remits, 2026-12-09
+
+Three fresh families reviewed the 21-page text with the same complete brief (internal statement
+apparatus, statement-to-code, mathematics, numbers, claims, records), blind to the earlier rounds and to
+each other: **Astra** (`gpt-6.2-astra`, 47 findings), **Opus 5.5** (`claude-opus-5-5`, 22), **Gemini Neon**
+(`gemini-4-neon`, thinkingBudget 0, 12). Raw reports: `reviews/raw/r3_astra.md`, `r3_opus.md`,
+`r3_neon.md`; prompts `reviews/prompt_r3.md`. Duplicate findings are merged below and every reviewer
+that raised them is named.
+
+| # | finding (merged) | raised by | disposition |
+|---|---|---|---|
+| R3-1 | `(q+1)θ₂ N_x` in the line-flag system should be `(q²+1)θ₂ N_x` (a solid has `(q²+1)θ₂` lines); the plane equations are not the literal substitution | Astra F27, Opus F13, Neon F7 | **APPLIED.** Coefficient corrected and the four plane equations printed explicitly with `θ₂ M_j`, `((q+1)j+r)M_j`, `(q+1)b_{k,j}`, `(k+j)b_{k,j}`. The supplement's `lines_ext2.py` was the check (`(q*q+1)*th2`). |
+| R3-2 | Remark 9.1 is missing, so §13's reference dangles and Remark 9.2 is orphaned | Astra F1, Opus F1, Neon F2 | **APPLIED.** Remark 9.1 (what remains for q = 9) restored; “three non-existences” replaced by the Boolean condition of Theorem E. |
+| R3-3 | Table 9 does not exist / the six q = 9 certificates are not tabulated | Astra F10, Opus F2, Neon F1 | **APPLIED.** The certificate table is printed as Table 9 (12 rows, one per open pair per set A); the reference resolves. |
+| R3-4 | Dangling equation labels `(3)`, `(5)`, `(6)`, `(F2)` | Astra F5, F6, F7, F9, F11, F12, F13; Opus F3; Neon F4 | **APPLIED.** All numeric references replaced by prose (“the degree formulas of Lemma 2.3”, “the index-sum identity”, “the bound display”, “the equation for Σ θ₂xμ”); no display label is cited unless printed. |
+| R3-5 | `(P2)` attributed to Lemma 6.5 instead of Lemma 6.2 | Astra F4, Opus F4, Neon F3 | **APPLIED.** “conditions (P2) and (P3) of Lemma 6.2”. |
+| R3-6 | `s_t` is undefined | Astra F29, Opus F13, Neon F8 | **APPLIED.** Defined before the equations as the number of class lines other than ℓ meeting a line of type t. |
+| R3-7 | §8 x = 13 “six open pairs … twelve pairs up to complementation” contradicts itself | Opus F14 | **APPLIED.** “all twelve open pairs (six up to complementation)”. |
+| R3-8 | §4.2 sends the twelve q = 8 pairs to the q = 7 lattice step | Astra F32, Opus F5, Neon F5 | **APPLIED.** “the twelve q = 7 pairs of Table 3 and the twelve q = 8 pairs of Table 6”. |
+| R3-9 | The non-trivial-section row is needed for the “all but four sizes” claim | Astra F30 | **APPLIED.** §9 now states that every system carries the row Σ_{x non-trivial} N_x ≥ 1 of Theorem B(b). |
+| R3-10 | Abstract overclaims that the surviving integer solutions “are” sets of type (2,5) | Astra F34 | **APPLIED.** “two surviving integer solutions would require sets of type (2,5)”. |
+| R3-11 | “x = 26 is rigid” states a geometric conclusion from counting bounds | Astra F35 | **APPLIED.** Reworded as bounds on the counting system. |
+| R3-12 | Tallini Scafati and Marshall are cited without locators | Astra F36, Opus F20 | **APPLIED.** References added (Tallini Scafati 1967; Marshall 2026, Zenodo, marked not refereed), with Kurz–Landjev–Pavese–Rousseva 2023. |
+| R3-13 | “are new as far as the search found” / “the two new lists” despite REFRAME | Astra F37, Opus F19 | **APPLIED.** Both replaced by “not found in the sources searched”; the abstract cites Bald 2026b. |
+| R3-14 | Pin hash inconsistent (7f31cb2 / 23c09dc / header) | Astra F38, Opus F16, Neon F9 | **APPLIED.** One pin `d2c9764` everywhere; the q = 9 additions are `23c09dc`, the docstring correction `d2c9764`. |
+| R3-15 | §11/VERIFICATION/NUMBERS carry the 53-theorem battery beside a 57-theorem tree | Astra F40, F41; Opus F17; Neon F9 | **APPLIED.** Layers 4–8 re-run on the 57-theorem tree (2026-12-09 17:22): 227 mutants / 222 killed / 5 survived, 0 contradictory / 22 / 35, 38/57 certified / 19 unresolved; counts updated everywhere. |
+| R3-16 | §1.3 omits Theorem E from the partial-entry count and the q = 5 remark from the inventory | Astra F2, F3; Opus F6; Neon F6 | **APPLIED.** Eight partial results; Remark 9.2 added to §10.1 and the statement sheet. |
+| R3-17 | `S9E_table` docstring calls itself Theorem E; `S9F_table` says “Theorem 11.1 (Draft v8)”; stale “Remark 8.1”/“Section 11” docstrings | Astra F15–F18; Opus F8, F9; Neon F10 | **APPLIED.** Docstrings corrected and the tree re-pinned (`d2c9764`); `S9E_table` is described as an auxiliary three-case calculation, `S9F_table` as Theorem E. |
+| R3-18 | Statement-sheet stale references (“Lemma 4.1's row”, “Table 9”, “Tables 10 and 11”) and totals | Astra F19–F23; Opus F21; Neon F12 | **APPLIED.** Sheet regenerated at the new pin: §4.1 cited, `S9D_table` to §9, tables 3/6/7/8, Remark 9.2 row, totals restated. |
+| R3-19 | VERIFICATION/NUMBERS stale (53/19/626/102/18/18 pp/13 sections/§9.1) | Astra F42–F46; Opus F18, F22; Neon F11 | **APPLIED.** All rows regenerated (57/20/672/107/20/21 pp/14 sections/§10.1/9 tables). |
+| R3-20 | `insolid_point_second` assumes the identity it rescales; `second_moment_scaled` likewise; “SAME” overstates | Opus F7, F10; Astra F24 | **APPLIED (disclosed), not re-proved.** §10.1 now calls both restatements, and the statement sheet records `second_moment_scaled` as a restatement. Replacing them with genuine derivations would require the in-solid tuple decomposition in Lean, which is outside this delta; recorded as the remaining formalisation gap. |
+| R3-21 | Tuple decompositions are not printed in §3 | Opus F10 | **PARTLY.** They are displayed in §10; §1.3 now says “displayed in §10”. Printing them again in §3 would duplicate the Lean section; recorded. |
+| R3-22 | Lattice checker does not check `AB = 0` | Astra F31 | **APPLIED.** §4.2 now says the checker verifies `AQ = 0` (it does: `check_reform` in `lattice.py`). |
+| R3-23 | `XD_sound` survivor is a weakening, not vacuous | Opus F12 | **APPLIED.** §11 and NUMBERS describe four vacuous numeral changes and one weakened upper bound. |
+| R3-24 | `second_moment_scaled` is composed with `theta2_dvd` in prose | Opus F11 | **APPLIED.** §1.2 says the divisibility follows “once Σw_P² is known to be an integer”, and names the `_of_moment` theorems as compositions of `theta2_dvd` with `sieveN`. |
+| R3-25 | Missing bibliography entries | Opus F20 | **APPLIED.** Eifler–Gleixner 2024, Gleixner–Steffy–Wolter 2016, Huangfu–Hall 2018, Ihringer 2024, Kurz et al. 2023, Marshall 2026, Matkin 2018, Tallini Scafati 1967 added (29 references). |
+| R3-26 | Notation clashes (γ, Λ, ν, σ) | Opus F15 | **DECLINED.** Renaming γ, Λ, ν and σ would touch every table and every anchor in a paper in review; each clash is local and disambiguated by context. Recorded, not applied. |
+| R3-27 | “Six numbered results … Table 6” wording; §14 says “verification section” | Opus F6 | **APPLIED.** Eight partial entries; Tables 3, 6, 7 and 8 named; §14 points to §10.1. |
+
+No finding was dropped without a disposition. The three reviewers independently found the same three
+blockers (R3-1, R3-2, R3-3), which is the overlap the layer-12 rule asks for; the split-remit failure of
+round 1 did not recur.
+
+
+## v8 hand check, 2026-12-09 17:5xZ — confirmed 18:5xZ
+
+The v8 delta adds §9 (the q = 9 reduction, Remark 9.1/9.2, Theorem E) and four Lean declarations. The
+author's hand-check confirmation of 2026-12-09 was given on the 18-page build, so it did not cover the
+new numbered statements; the sentence was therefore withheld from the v8 AI paragraph and the format
+checker recorded one deliberate failure (check 6), everything else 0/0. **The author then confirmed the
+new part** ("I handchecked the new part and it is good", DM 16835572, 2026-12-09 17:49 UTC): the
+canonical hand-check sentence is restored in §14 verbatim, §13 now records that the numerical statements
+of Sections 3, 6, 7 and 9 have been checked by hand, and the rebuild is 0 failures / 0 warnings. §10.1
+and `STATEMENT_SHEET.md` are the correspondence it covers. The check itself is his, not this pipeline's.
+
+Layer 14 at this pin: `STATEMENT_SHEET.md` has **24 rows — 1 SAME, 8 WEAKER, 15 with no declaration**;
+of the 21 numbered results, **8 are partial** and **13 have no Lean counterpart**. The 22-row,
+1/7/14 figures in the 04:0xZ post-hand-back note above describe the earlier 18-page sheet and are
+superseded by this line.

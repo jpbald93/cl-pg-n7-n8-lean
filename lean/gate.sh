@@ -12,7 +12,7 @@ fail() { log "FAIL: $*"; echo "FAIL: $*"; exit 1; }
 log "gate.sh $(date -u '+%Y-%m-%d %H:%M:%S UTC') in $(pwd)"
 
 REQUIRED="
-residue_lemma point_lemma second_moment_scaled theta2_dvd sieve8 sieve8_of_moment sieve7 sieve7_of_moment X7mod_eq S7mod_table triv_r1_x1 triv_r1_x2 triv_r1_xq2 triv_r1_all triv_r0_x0 triv_r0_x1 triv_r0_xq2 triv_r0_xq2m1 R8_table S8_table S8_empty X8b_eq S8b_table S8b_empty X8mod_eq S8mod_table S8mod_empty S8_sub_S8mod XD_table RD_table S9D_table th3q_sub_th2q th2q_sub_succ global_solid_second global_solid_third global_plane_second global_plane_third global_fourth insolid_plane_second insolid_point_second pg3_incident_degree projectiveLine_card farkas_sound farkas_bounds_sound theoremD_7 theoremD_8 theoremD_9 theoremD_11 mem_R_iff mem_R_lt S8b_sound S7mod_sound XD_sound
+residue_lemma point_lemma second_moment_scaled theta2_dvd sieve8 sieve8_of_moment sieve7 sieve7_of_moment X7mod_eq S7mod_table triv_r1_x1 triv_r1_x2 triv_r1_xq2 triv_r1_all triv_r0_x0 triv_r0_x1 triv_r0_xq2 triv_r0_xq2m1 R8_table S8_table S8_empty X8b_eq S8b_table S8b_empty X8mod_eq S8mod_table S8mod_empty S8_sub_S8mod XD_table RD_table S9D_table th3q_sub_th2q th2q_sub_succ global_solid_second global_solid_third global_plane_second global_plane_third global_fourth insolid_plane_second insolid_point_second pg3_incident_degree projectiveLine_card farkas_sound farkas_bounds_sound theoremD_7 theoremD_8 theoremD_9 theoremD_11 mem_R_iff mem_R_lt S8b_sound S7mod_sound XD_sound sieve9 sieve9_of_moment S9E_table S9F_table
 "
 
 [ -f lake-manifest.json ] || fail "lake-manifest.json missing"

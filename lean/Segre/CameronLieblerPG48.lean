@@ -1,5 +1,5 @@
 /-
-Arithmetic core of "Cameron–Liebler line classes of PG(n,8), n ≥ 4, are trivial".
+Arithmetic core of "Cameron–Liebler line classes of PG(n,7) and PG(n,8), n ≥ 4, are trivial".
 
 Contents.
 1. `residue_lemma`  : the integrality step of the residue lemma (all planes have the same line count mod q+1).
@@ -9,6 +9,8 @@ Contents.
                       PG(3,q) used in the computation satisfy all in-solid identities (symbolic in q).
 5. q = 8 tables     : the residue sets R(x) of the Gavrilyuk–Metsch modular equality, the admissible solid
                       parameters S_r for every residue r (S_2 = S_5 = S_8 = ∅), and the sieve values of D.
+6. q = 9 tables     : the residues possible for PG(4,9) (S9D), the auxiliary three-case lists (S9E), the two
+                      lists used in Theorem E (S9F), and the mod-91 sieve (sieve9, sieve9_of_moment).
 -/
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -311,7 +313,7 @@ theorem RD_table :
 /-- q = 9: non-trivial parameters allowed by Theorem D(c), with complements -/
 def X9D : List ℕ := [26, 30, 32, 36, 37, 40, 41, 42, 45, 46, 50, 52, 56]
 
-/-- Remark 8.1: with Theorem D(c), a class of PG(4,9) has residue 0, 1, 5 or 6 (trivial sections
+/-- Section 9: with Theorem D(c), a class of PG(4,9) has residue 0, 1, 5 or 6 (trivial sections
 only occur for residues 0 and 1). -/
 theorem S9D_table :
     X9D.filter (fun x => (R 9 x).contains 0) = [36, 40, 41, 45, 56] ∧
@@ -319,5 +321,51 @@ theorem S9D_table :
     X9D.filter (fun x => (R 9 x).contains 5) = [26, 30, 41, 45, 46, 50] ∧
     X9D.filter (fun x => (R 9 x).contains 6) = [32, 36, 37, 41, 52, 56] ∧
     ∀ r ∈ [2, 3, 4, 7, 8, 9], X9D.filter (fun x => (R 9 x).contains r) = [] := by decide
+
+/-! ### 8. q = 9 (Section 9 of the paper) -/
+
+theorem sieve9 (D : ℤ) : (91 : ℤ) ∣ D * (10 - D) ↔
+    (D % 91 = 0 ∨ D % 91 = 10 ∨ D % 91 = 49 ∨ D % 91 = 52) := by
+  rw [Int.dvd_iff_emod_eq_zero]
+  have hD : 91 * (D / 91) + D % 91 = D := Int.mul_ediv_add_emod D 91
+  have h0 : 0 ≤ D % 91 := Int.emod_nonneg _ (by norm_num)
+  have h1 : D % 91 < 91 := Int.emod_lt_of_pos _ (by norm_num)
+  generalize D / 91 = a at hD
+  generalize D % 91 = b at hD h0 h1 ⊢
+  have e : D * (10 - D) = b * (10 - b) + 91 * (10 * a - 91 * a * a - 2 * a * b) := by rw [← hD]; ring
+  rw [e, Int.add_mul_emod_self_left]
+  interval_cases b <;> decide
+
+/-- Combined with `theta2_dvd` (q = 9): for every class of PG(4,9), `D = (q+1)C` satisfies
+`D ≡ 0, 10, 49, 52 (mod 91)`. -/
+theorem sieve9_of_moment (D s : ℤ) (h : (9 ^ 2 + 9 + 1) * s = 9 * D * ((9 + 1) ^ 2 * (9 ^ 2 + 1) - D)) :
+    D % 91 = 0 ∨ D % 91 = 10 ∨ D % 91 = 49 ∨ D % 91 = 52 := by
+  have := theta2_dvd 9 D s h
+  norm_num at this
+  exact (sieve9 D).mp this
+
+/-- admissible non-trivial solid parameters for q = 9 and residue `r`, when the non-trivial classes of PG(3,9)
+have parameters in `A` (closed under complementation) -/
+def S9 (A : List ℕ) (r : ℕ) : List ℕ := A.filter fun x => (R 9 x).contains r
+
+/-- Section 9: an auxiliary three-case residue calculation, for the three narrower sets A1, A2, A3 below
+(not the hypothesis set of Theorem E); only residues 0, 1, 5, 6 remain. -/
+theorem S9E_table :
+    let A1 := [26, 30, 40, 41, 42, 52, 56]
+    let A2 := [30, 36, 40, 41, 42, 46, 52]
+    let A3 := [30, 37, 40, 41, 42, 45, 52]
+    (S9 A1 0 = [40, 41, 56] ∧ S9 A1 1 = [26, 41, 42] ∧ S9 A1 5 = [26, 30, 41] ∧ S9 A1 6 = [41, 52, 56]) ∧
+    (S9 A2 0 = [36, 40, 41] ∧ S9 A2 1 = [41, 42, 46] ∧ S9 A2 5 = [30, 41, 46] ∧ S9 A2 6 = [36, 41, 52]) ∧
+    (S9 A3 0 = [40, 41, 45] ∧ S9 A3 1 = [37, 41, 42] ∧ S9 A3 5 = [30, 41, 45] ∧ S9 A3 6 = [37, 41, 52]) ∧
+    (∀ r ∈ [2, 3, 4, 7, 8, 9], S9 A1 r = [] ∧ S9 A2 r = [] ∧ S9 A3 r = []) := by decide
+
+/-- Theorem E, §9.2: the two hypotheses A ⊆ {26,30,36,40,41} and A ⊆ {26,30,37,40,41} (with complements);
+only residues 0, 1, 5, 6 remain. -/
+theorem S9F_table :
+    let A4 := [26, 30, 36, 40, 41, 42, 46, 52, 56]
+    let A5 := [26, 30, 37, 40, 41, 42, 45, 52, 56]
+    (S9 A4 0 = [36, 40, 41, 56] ∧ S9 A4 1 = [26, 41, 42, 46] ∧ S9 A4 5 = [26, 30, 41, 46] ∧ S9 A4 6 = [36, 41, 52, 56]) ∧
+    (S9 A5 0 = [40, 41, 45, 56] ∧ S9 A5 1 = [26, 37, 41, 42] ∧ S9 A5 5 = [26, 30, 41, 45] ∧ S9 A5 6 = [37, 41, 52, 56]) ∧
+    (∀ r ∈ [2, 3, 4, 7, 8, 9], S9 A4 r = [] ∧ S9 A5 r = []) := by decide
 
 end CLPG48

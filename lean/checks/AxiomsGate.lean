@@ -58,3 +58,7 @@ import Segre.Moments
 #print axioms CLPG48.S8b_sound
 #print axioms CLPG48.S7mod_sound
 #print axioms CLPG48.XD_sound
+#print axioms CLPG48.sieve9
+#print axioms CLPG48.sieve9_of_moment
+#print axioms CLPG48.S9E_table
+#print axioms CLPG48.S9F_table

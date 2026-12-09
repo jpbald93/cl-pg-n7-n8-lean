@@ -33,6 +33,10 @@ open CLPG48
 #check @XD_table
 #check @RD_table
 #check @S9D_table
+#check @sieve9
+#check @sieve9_of_moment
+#check @S9E_table
+#check @S9F_table
 #check @th3q_sub_th2q
 #check @th2q_sub_succ
 #check @global_solid_second
@@ -87,6 +91,10 @@ open CLPG48
 #print axioms XD_table
 #print axioms RD_table
 #print axioms S9D_table
+#print axioms sieve9
+#print axioms sieve9_of_moment
+#print axioms S9E_table
+#print axioms S9F_table
 #print axioms th3q_sub_th2q
 #print axioms th2q_sub_succ
 #print axioms global_solid_second

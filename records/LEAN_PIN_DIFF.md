@@ -1,3 +1,13 @@
+# Pin chain
+
+`015f9aa` → `7f31cb2`: comments only (below).
+`7f31cb2` → `23c09dc`: the four q = 9 declarations are added (`sieve9`, `sieve9_of_moment`,
+`S9E_table`, `S9F_table`) — new content for the v8 delta, not a restatement of old declarations.
+`23c09dc` → `d2c9764`: docstrings only; declarations, statements and proofs unchanged.
+
+The shipped tree is `d2c9764`. Its gate, sweep, axiom print and tamper run are in
+`records/LEAN_BATTERY.md` (built from the deposit's own unpack, 2026-12-09 17:50:37 UTC).
+
 # Pin change 015f9aa → 7f31cb2: comments only
 
 The second review round corrected stale section and table numbers in the Lean docstrings. Source
@@ -133,3 +143,11 @@ diff -ru '--exclude=checks' verify_clpg78b/lean/Segre/Moments.lean verify_clpg78
      [AddCommGroup W] [Module K W] [Finite W] (h : Module.finrank K W = 2) :
      Nat.card (Projectivization K W) = Nat.card K + 1 := by
 ```
+
+## Pin `d2c9764` (2026-12-09, q = 9 delta)
+
+`23c09dc` added the four q = 9 declarations and their gate entries (57 REQUIRED names, 107 constants);
+`d2c9764` is a docstring-only correction (section 9, Theorem E, S9E described as the auxiliary
+three-case calculation). Declarations and proofs are unchanged between `23c09dc` and `d2c9764`; the
+build (1489 jobs), gate PASS (57 declarations), sweep (107 constants), Check (20 axiom-free) and tamper
+6/6 were run at `d2c9764`.
