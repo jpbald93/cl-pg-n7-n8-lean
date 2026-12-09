@@ -1,0 +1,10 @@
+name = "cl_pg_n8"
+defaultTargets = ["Segre"]
+
+[[require]]
+name = "mathlib"
+path = "/home/jackagent/snevily_final/.lake/packages/mathlib"
+rev = "v4.25.0"
+
+[[lean_lib]]
+name = "Segre"

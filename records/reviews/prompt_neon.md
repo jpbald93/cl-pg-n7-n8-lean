@@ -1,0 +1,1620 @@
+You are an independent referee for a mathematics paper with a Lean 4 formalisation. You have not seen any earlier review. Read everything below and return a numbered list of findings. Do not rewrite the paper and do not summarise it.
+
+For each finding give exactly: an id (N1, N2, ...), a severity (BLOCKER, MAJOR, MINOR), the location (section number and the exact quoted sentence, or `File.lean:line`), what is wrong, and the concrete correction. Only report things that are actually wrong or materially misleading; if a statement is correct, say nothing about it. Check, in this order:
+
+1. Statement-to-code: for every numbered theorem, proposition, lemma and corollary, does the prose statement match what the cited Lean declaration actually says (hypotheses, quantifiers, conclusion)? Name every mismatch, including a prose claim that the kernel proves less or more.
+2. Mathematics: is any proof step, computation or displayed identity wrong? Recompute the small arithmetic (theta values, line and plane counts, certificate counts, table entries) from the paper's own definitions.
+3. Numbers: are the counts in the text and tables consistent with each other and with NUMBERS.md? Flag any number stated twice with different values.
+4. Claims: does any sentence claim more than the evidence given (priority, novelty, "certified", "kernel-checked", "complete")? Quote it.
+5. Vacuity and scope: is a hypothesis satisfiable; is a result stated for a range where it is empty; does the paper say clearly which numbered results have no Lean counterpart?
+
+End with a line "MOST IMPORTANT:" followed by the ids of the three findings that most need fixing, and a one-line verdict (ACCEPT, MAJOR REVISION, or REJECT). Write in British English.
+
+=== PAPER (markdown source, 15 typeset pages) ===
+# Cameron–Liebler line classes of PG(n,7) and PG(n,8): a certified reduction to integer programs, with a Lean 4 arithmetic core
+
+*Final version, 2026-12-09. The prior-art gate returned REFRAME: Theorem A is the author's published
+note and the PG(3,7) and PG(3,8) parameter lists are Gavrilyuk–Matkin's. Numbers from the pinned commit
+`015f9aae5a4668a25f73167bc47d7d4a2f24780a`; layers 1–15 in the deposit.*
+
+## Abstract
+
+A Cameron–Liebler line class of the projective space PG(n,q) is a set of lines whose characteristic
+vector lies in the row space of the point–line incidence matrix; equivalently it is a Boolean
+degree-one function on the Grassmann graph. For n ≥ 4 only the trivial examples are believed to exist.
+We prove that every Cameron–Liebler line class of PG(n,7) and of PG(n,8) with n ≥ 4 is trivial. About
+PG(3,q) the proof uses published theorems only — the classification of classes with parameter at most
+two, Metsch's non-existence theorem for 2 < x ≤ q, and the modular equality of Gavrilyuk and Metsch —
+together with a new exact computation: for q = 7, 8, 9 and 11 we show that a non-trivial class of
+PG(3,q) has its parameter in an explicit short list, by exhibiting a rational Farkas certificate for
+each excluded value. The PG(3,7) and PG(3,8) lists confirm, with exactly checkable certificates, the
+exclusions that Gavrilyuk and Matkin obtained with an uncertified integer program; the PG(3,9) and
+PG(3,11) lists are new. The reduction from PG(4,q) to a finite set of integer feasibility problems is
+due to this paper; every infeasibility is certified and checked in exact rational arithmetic, and no
+floating-point result enters a proof. The arithmetic core — the residue and index steps, the size
+sieve, the moment identities, the trivial-section tables, the parameter tables and the soundness of a
+Farkas certificate — is formalised in Lean 4 with Mathlib: 4 modules, 630 lines, 53 theorems (72 declarations), all on the three standard axioms or on none. Theorem A itself was proved in the author's earlier note (Bald 2026); the proof
+here is independent of the parameter list that note used, and no priority over the statement is claimed.
+
+## 1. Introduction
+
+### 1.1 The theorem
+
+Let q be a prime power and n ≥ 3. A set L of lines of PG(n,q) is a *Cameron–Liebler line class* if its
+characteristic vector lies in the row space, over the reals, of the point–line incidence matrix. For
+n = 3 these are the classes of Cameron and Liebler (1982) and of Penttila (1991); for general n they were
+introduced by Drudge (1998). They are exactly the Boolean degree-one functions on the Grassmann graph
+J_q(n+1,2) (Filmus and Ihringer 2019). The *trivial* classes are the empty set, a point-star, the set of
+lines of a hyperplane, the union of the two with the point off the hyperplane, and their complements.
+
+In PG(3,q) non-trivial classes exist for many q: Bruen and Drudge (1999) and Feng, Momihara, Rodgers,
+Xiang and Zou (2021) give the parameters 25 and 27 in PG(3,7) and PG(3,8), and Feng, Momihara and Xiang
+(2015) the family (q²−1)/2. For n ≥ 4 none is known, and it is conjectured that there are none; the
+conjecture is known for q ≤ 5 (Drudge 1998; Gavrilyuk and Mogilnykh 2014; Matkin 2018; Filmus and
+Ihringer 2019), and for n large compared with q (Ihringer 2023, with a non-explicit bound; a
+self-contained account with a formalisation is Filmus 2026; survey: Ihringer 2024). Explicit small-dimensional results need,
+for the given q, enough information about the classes of PG(3,q), and this is where the difficulty lies:
+PG(3,7) and PG(3,8) have non-trivial classes, with parameters 25 and 27 respectively, and neither is
+classified.
+
+The main statements are the following.
+
+**Theorem A.** Let n ≥ 4. Every Cameron–Liebler line class of PG(n,7) is trivial.
+
+**Theorem C.** Let n ≥ 4. Every Cameron–Liebler line class of PG(n,8) is trivial. Every Boolean
+degree-one function on J₈(n′,k) with n′ ≥ 5 and 2 ≤ k ≤ n′−2 is trivial, and a Cameron–Liebler line
+class of AG(n,8) is empty, the set of lines through a point, its complement, or the set of all lines.
+
+**Theorem D.** Let L be a Cameron–Liebler line class of PG(3,q) with parameter x, 2 < x < q²−1.
+
+* If q = 7, then x or 50−x lies in {18, 21, 24, 25}; if x = 18, every point lies on 1 mod 8 lines of L.
+* If q = 8, then x or 65−x lies in {22, 25, 27, 28, 29, 31}.
+* If q = 9, then x or 82−x lies in {26, 30, 32, 36, 37, 40, 41}.
+* If q = 11, then x or 122−x lies in {37, 40, 41, 42, 45, 48, 49, 50, 53, 56, 57, 58, 61}.
+
+**Corollary 1.1.** Let n ≥ 5 and 2 ≤ k ≤ n−2. Every Boolean degree-one function on J₇(n,k) is trivial,
+and every Cameron–Liebler set of (k−1)-spaces in PG(n−1,7) is trivial; for n ≥ 4 a Cameron–Liebler line
+class of AG(n,7) is empty, the set of lines through a point, its complement, or the set of all lines. The
+same statements hold with 7 replaced by 8.
+
+The q = 7 part of Corollary 1.1 follows from Theorem A together with the propagation results of Filmus
+(2026) and D'haeseleer, Ihringer, Mannaert and Storme (2021), and is not new; the q = 8 part is part of
+the new Theorem C.
+
+### 1.2 What is formalised
+
+The Lean development, `Segre/CameronLieblerPG48.lean` with the three modules added by this pipeline,
+carries the arithmetic core of the paper and nothing else. In order:
+
+* the integrality steps of the residue lemma (`residue_lemma`) and of the index lemma (`point_lemma`);
+* the Boolean second moment in scaled form (`second_moment_scaled`) and the size sieve it implies
+  (`theta2_dvd`), with the two instances `sieve7`, `sieve7_of_moment`, `sieve8`, `sieve8_of_moment`;
+* the eight trivial solid sections of Table 1, verified symbolically in q against all seven in-solid
+  identities (`triv_r1_x1` to `triv_r0_xq2m1`);
+* the parameter tables: `X7mod_eq`, `S7mod_table` (Table 2), `R8_table`, `S8_table`, `S8_empty`,
+  `X8mod_eq`, `S8mod_table`, `S8mod_empty`, `S8_sub_S8mod`, `X8b_eq`, `S8b_table`, `S8b_empty`
+  (Table 5), `XD_table` (the second column of Table 4), `RD_table` (the residues used in Table 4, with
+  R₇(18) = {1,5}) and `S9D_table` (Remark 8.1);
+* the two coefficient lemmas `th3q_sub_th2q`, `th2q_sub_succ`, and the algebraic core of the moment
+  identities: `global_solid_second`, `global_solid_third`,
+  `global_plane_second`, `global_plane_third`, `global_fourth` for Lemma 3.1; `insolid_plane_second`,
+  `insolid_point_second` for Lemma 3.3; `pg3_incident_degree` for Lemma 7.1(a);
+* the soundness of a Farkas certificate, in the form the paper uses: `farkas_sound` for non-negative
+  variables, `farkas_bounds_sound` with two-sided row and variable bounds;
+* the list-subtraction step from Proposition 7.6 to the four parameter lists of Theorem D, as four
+  arithmetic facts `theoremD_7`, `theoremD_8`, `theoremD_9`, `theoremD_11`;
+* one projective-space count from Mathlib, `projectiveLine_card`: a line of PG(3,q) has q+1 points;
+* definition bridges between the executable tables and the paper's predicates: `mem_R_iff`, `mem_R_lt`,
+  `S8b_sound`, `S7mod_sound`, `XD_sound`.
+
+### 1.3 What is not formalised
+
+Theorem A, B, C and D are geometric statements about classes of PG(n,q); none of them is stated in
+Lean. The counting identities of Section 3 are formalised only as the algebraic step from the printed
+tuple decompositions to the printed formulas, plus a rescaling of the assumed point second moment — the
+incidence counts that produce the decompositions are not in
+Mathlib. Lemma 2.1 (the counts in a subspace), Lemma 3.2 (the local moments at a point), the
+derivation of the cubic in-solid identity, Definitions 3.4, 7.3 and 7.4 (the systems Σ_q and Π_q),
+Lemmas 7.2 and 7.5, and
+Proposition 7.6 itself (86 stored Farkas certificates, checked by a Python program in exact rational
+arithmetic) have no Lean counterpart. Section 9 records them with the declarations that do exist.
+
+## 2. Setup and statements
+
+Throughout, θ_d = (q^{d+1}−1)/(q−1). In PG(4,q) there are θ₄ points and θ₄ solids; a point is on θ₃
+lines, on ρ = (q⁴−1)(q³−1)/((q²−1)(q−1)) planes and on θ₃ solids; a line is in θ₂ planes and θ₂
+solids; a plane is in q+1 solids; a solid has θ₃ points and θ₃ planes; a plane has θ₂ points and lines.
+For q = 7: θ₂ = 57, θ₃ = 400, θ₄ = 2801, ρ = 2850, and there are 140 050 lines and planes. For q = 8:
+θ₂ = 73, θ₃ = 585, θ₄ = 4681, ρ = 4745, and there are 304 265 lines and planes.
+
+Since the point–line incidence matrix of PG(n,q) has full row rank, a class L has unique weights c_P ∈ ℚ
+with χ_L(ℓ) = Σ_{P∈ℓ} c_P for every line ℓ. Write c(U) = Σ_{P∈U} c_P and C = c(all points). For a
+subspace U of dimension d ≥ 2, L ∩ Line(U) is a class of U with the restricted weights and
+|L ∩ Line(U)| = θ_{d−1}c(U); for P ∈ U the number of lines of L through P inside U is
+(θ_{d−1}−1)c_P + c(U).
+
+In PG(4,q): |L| = θ₃C; a solid T meets L in a class of parameter x_T = c(T) ∈ ℤ; a plane π contains
+m_π = (q+1)c(π) lines of L; a point P is on σ_P = (θ₃−1)c_P + C lines of L; and for P ∈ T, P ∈ π,
+
+```
+s_P^T = q(q+1)c_P + x_T ,        n_P^π = q c_P + c(π) .
+```
+
+The *residue lemma* gives r ∈ {0,…,q} with m_π ≡ r mod q+1 for every plane π and C + qr/(q+1) ∈ ℤ; the
+*index lemma* gives k_P ∈ ℤ with q(q+1)c_P = (q+1)k_P − r, and for P ∈ π, n_P^π = k_P + j_π ∈ [0,q+1].
+
+A class with parameter x ≤ 2 in PG(3,q) is trivial; complements give x ≥ q²−1. Table 1 lists, for a solid section of each trivial type, the number of its points of each index and of its planes
+of each type j; those distributions are what the eight theorems `triv_r1_x1` … `triv_r0_xq2m1` check,
+symbolically in q, against the seven identities of Lemma 3.3.
+
+| residue r | section, parameter x | points by index k | planes by j |
+|---|---|---|---|
+| 1 | Line(σ), 1 | k = 1: θ₂; k = 0: q³ | j = q: 1; j = 0: q³+q²+q |
+| 1 | Star(P) ∪ Line(σ), 2 | k = q: 1; k = 1: θ₂; k = 0: q³−1 | j = 1: θ₂; j = q: 1; j = 0: q³−1 |
+| 1 | complement of Star(P), q² | k = 1−q: 1; k = 1: θ₃−1 | j = q−1: θ₂; j = q: q³ |
+| 1 | all lines, q²+1 | k = 1: θ₃ | j = q: θ₃ |
+| 0 | ∅, 0 | k = 0: θ₃ | j = 0: θ₃ |
+| 0 | Star(P), 1 | k = q: 1; k = 0: θ₃−1 | j = 1: θ₂; j = 0: q³ |
+| 0 | complement of Line(σ), q² | k = 1: q³; k = 0: θ₂ | j = 0: 1; j = q: q³+q²+q |
+| 0 | complement of Star(P) ∪ Line(σ), q²−1 | k = 1−q: 1; k = 0: θ₂; k = 1: q³−1 | j = 0: 1; j = q−1: θ₂; j = q: q³−1 |
+
+: Trivial solid sections: distribution of the point indices and the plane types inside the solid.
+
+Known results on PG(3,q), used as hypotheses throughout: the modular equality of Gavrilyuk and Metsch
+(2014), C(x,2) + m(m−x) ≡ 0 mod q+1 for a plane with m lines of the class; Metsch's theorem (2010), that
+there is no class with 2 < x ≤ q; and, for q = 8, the Gavrilyuk–Matkin list (Theorem D(b) below), whose
+certified proof is part of this paper.
+
+## 3. The reduction
+
+### 3.1 The system
+
+Fix q, a class L of PG(4,q) with residue r, and a finite set S containing all solid parameters. Put
+c_k = ((q+1)k−r)/(q(q+1)) and γ_j = j + r/(q+1), the weight of a point of index k and the value c(π) of a
+plane of type j, and S_i = Σ_P c_P^i. Then
+
+```
+Σ_T x_T      = θ₃ C ,      Σ_T x_T²  = q³ S₂ + θ₂ C² ,
+Σ_T x_T³     = α S₃ + θ₂θ₃ C + (q+1)(C³ − θ₃ C) ,
+Σ_π c(π)     = ρ C ,       Σ_π c(π)² = (ρ − θ₂) S₂ + θ₂ C² ,
+Σ_π c(π)³    = β S₃ + θ₂θ₃ C + C³ − θ₃ C ,
+Σ_T x_T⁴ − q Σ_π c(π)⁴ = γ S₄ + δ C + C⁴ ,   γ = q⁶ ,  δ = −q³θ₃ .
+```
+
+Here α = θ₃ − θ₂θ₃ + (q+1)(θ₃−1) and β = ρ − θ₂θ₃ + θ₃ − 1; the Lean statements of
+`global_solid_third` and `global_plane_third` carry these expressions, and `ring` derives the simplified
+fourth-moment identity of `global_fourth` from the four hypotheses.
+
+These are the global moment identities. The proof expands x_T^i over i-tuples of points of T and
+exchanges the sums; a tuple contributes once for every solid containing its span. The generic scaling
+lemma is `second_moment_scaled` in `Segre/CameronLieblerPG48.lean`; `Segre/Moments.lean` simplifies the
+assumed tuple decompositions into the printed formulas, and the third-moment one reads:
+
+```lean
+theorem global_solid_third (q C S3 T3 : ℚ)
+    (hT : T3 = th3q q * S3 + th2q q * (th3q q * (C - S3))
+        + (q + 1) * (C ^ 3 - S3 - th3q q * (C - S3))) :
+    T3 = (th3q q - th2q q * th3q q + (q + 1) * (th3q q - 1)) * S3
+        + th2q q * th3q q * C + (q + 1) * (C ^ 3 - th3q q * C) := by
+  subst hT; unfold th3q th2q; ring
+```
+
+The local moment identities at a point P, and the in-solid identities for a solid T and a plane π, are
+the other two families. The system Σ_q(r,S,L) has non-negative integer unknowns n_k, N_x, M_j, a_{k,x},
+b_{k,j}, e_{x,j} — points by index, solids by parameter, planes by line count, and the three kinds of
+incident pairs by type — and the equations (E1)–(E6) of the paper: the totals, the global moments, the
+pair counts, the local moments multiplied by n_k, the in-solid identities multiplied by N_x or M_j, and
+the trivial-section rows. The coefficients are rational; each equation is scaled to coprime integers.
+
+The method — a counting system built from point, plane and solid moments — is the standard one: Drudge
+(1998) uses global moments in PG(3,q), and Gavrilyuk–Matkin (2018, §3) build a pattern system for
+PG(3,q). What is new in Theorem B is the reduction for PG(4,q) with solid sections, not the idea of such
+a system.
+
+**Theorem B.** Let L be a class of PG(4,q) with residue r. (a) If every solid section of L is trivial,
+then L is trivial. (b) If some solid section is non-trivial, then Σ_q(r,S_r,|L|), together with
+Σ_{x non-trivial} N_x ≥ 1, has a non-negative integer solution.
+
+Theorem B(b) is the definition of the unknowns read backwards. Theorem B(a) is a short geometric
+argument: after complementation one may assume r = 1, every point has index in {0, 1, q, 1−q}, and the
+three cases (some k_P = 1−q; some k_P = q; all k_P ∈ {0,1}) give the complement of a star, a star union
+a hyperplane, and a hyperplane or everything.
+
+### 3.2 The sieve
+
+By the residue lemma, C = t − qr/(q+1) with t ∈ ℤ, so D := (q+1)C is an integer and |L| = θ₃C. Since
+0 ≤ |L| ≤ θ₄θ₃/(q+1), there are 351 sizes for r ∈ {0,1} and 350 for 2 ≤ r ≤ 7 when q = 7 (2802 pairs), and
+521 sizes for r ∈ {0,1} and 520 for each other residue when q = 8 (3122 pairs, the residues 0,1,3,4,6,7
+being the only possible ones).
+
+**Lemma 5.1.** For a class of PG(4,q) with D = (q+1)C: θ₂ | D(q+1−D). For q = 7, D ≡ 0, 8, 27 or 38 mod 57;
+for q = 8, D ≡ 0 or 9 mod 73.
+
+With w_P = q(q+1)c_P ∈ ℤ the Boolean second moment reads θ₂Σw_P² = qD((q+1)θ₃−D); since gcd(q,θ₂) = 1 and
+(q+1)θ₃ ≡ q+1 mod θ₂, the divisibility follows. The Lean proof isolates the two steps: the scaled second
+moment (`second_moment_scaled`), and the divisibility from coprimality (`theta2_dvd`), then the two
+instances `sieve7`, `sieve8` by interval case analysis, and the compositions `sieve7_of_moment`,
+`sieve8_of_moment`.
+
+In the computation the sieve appears as an equation of Σ_q whose scaled right-hand side is not integral:
+it removes 2604 of the 2802 pairs for q = 7 and 3034 of the 3122 for q = 8.
+
+## 4. Certificates and exact arithmetic
+
+### 4.1 Farkas certificates
+
+For a system {l_i ≤ A_i z ≤ u_i, λ_j ≤ z_j ≤ μ_j} with integer data, a vector y of rationals is a Farkas
+certificate if, with w_j = Σ_i y_i A_{ij},
+
+```
+Σ_{y_i>0} y_i l_i + Σ_{y_i<0} y_i u_i  >  Σ_{w_j>0} w_j μ_j + Σ_{w_j<0} w_j λ_j .
+```
+
+Then no real z satisfies the system, because the left side is a lower bound and the right side an upper
+bound for Σ_j w_j z_j. We obtain y from the dual ray of a floating-point LP, convert it to exact
+rationals, and check the inequality in exact arithmetic; nothing from the floating-point solve is
+trusted. The kernel-checked form of the principle, in `Segre/Farkas.lean`, is `farkas_sound` for
+non-negative variables and `farkas_bounds_sound` for the two-sided form above. Both quantify over
+rational candidate solutions, which is slightly narrower than the real statement used here and is what
+the certificates need, since an integer solution is rational:
+
+```lean
+theorem farkas_sound {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m n ℚ) (b : m → ℚ) (y : m → ℚ)
+    (hw : ∀ j, 0 ≤ ∑ i, y i * A i j) (hb : (∑ i, y i * b i) < 0) :
+    ¬ ∃ x : n → ℚ, (∀ j, 0 ≤ x j) ∧ (∀ i, (∑ j, A i j * x j) = b i) := by
+  rintro ⟨x, hx, hAx⟩
+```
+
+A tree whose internal nodes split an unknown, z_j ≤ s or z_j ≥ s+1, and whose leaves carry Farkas
+certificates for the corresponding boxes is likewise an exactly checkable proof that the system has no
+integer solution. A single certificate refutes 182 of the 2802 pairs for q = 7 and 76 of the 3122 for q = 8.
+
+### 4.2 Bound tightening, lattices, VIPR
+
+For the fourteen q = 7 and twelve q = 8 pairs whose LP relaxation is feasible we proceed in four steps.
+First, tighten every variable bound by LP and prove every tightened bound by a Farkas certificate
+(Aardal, Hurkens and Lenstra 2000; SoPlex in exact rational mode, Gleixner, Steffy and Wolter 2016). Second, substitute the variables that become fixed. Third, compute an
+integer solution of the remaining equations and a basis of the lattice of integer solutions of the
+homogeneous system, reduced with LLL in the weighted norm Σz_j²/(μ′_j−λ′_j)²; the checker verifies that
+the basis is saturated (all Smith invariants 1), which makes the parametrisation exact. Fourth, a small
+exact branch and bound in the lattice coordinates writes a VIPR certificate, verified by the independent
+checker `viprchk`, and `compare_lat.py` checks that each constraint of the certificate is one of the
+bounds written in the new coordinates, over exactly those variables, all declared integer.
+
+The reformulation follows Aardal, Hurkens and Lenstra (2000) and the LLL reduction Lenstra, Lenstra and
+Lovász (1982); the certificates are in the VIPR format of Cheung, Gleixner and Steffy (2017), written by
+an exact branch and bound (Eifler and Gleixner 2023, 2024) and checked by `viprchk`. The Hermite normal
+form is computed with FLINT, the floating-point solves are HiGHS (Huangfu and Hall 2018), and CP-SAT is
+used only as a cross-check.
+
+The systems are badly conditioned: coefficients reach 5·10¹⁰ and right-hand sides 3·10¹³. Floating-point
+solvers proved unreliable in both directions: SCIP and HiGHS report infeasible LP relaxations that are
+feasible in exact arithmetic, and floating-point branch and bound discards nodes whose relaxation is
+feasible. In the proofs, floating point only chooses what to certify.
+
+## 5. The case q = 7
+
+By Metsch's theorem and the modular equality, a non-trivial class of PG(3,7) has x or 50−x in
+{8, 9, 10, 13, 16, 17, 18, 21, 24, 25}; Table 2 lists the admissible solid parameters by residue, and the
+Lean theorems `X7mod_eq` and `S7mod_table` compute that table. No residue is eliminated by this table.
+
+| r | admissible parameters S_r (trivial types in bold) | index range K |
+|---|---|---|
+| 0 | **0, 1**, 16, 17, 32, 33, **48, 49** | [−6, 7] |
+| 1 | **1, 2**, 17, 18, 33, 34, **49, 50** | [−6, 7] |
+| 2 | 8, 13, 24, 29, 40 | [−4, 6] |
+| 3 | 10, 13, 26, 29, 42 | [−4, 6] |
+| 4 | 9, 16, 25, 32, 41 | [−4, 6] |
+| 5 | 9, 18, 25, 34, 41 | [−4, 6] |
+| 6 | 8, 21, 24, 37, 40 | [−4, 6] |
+| 7 | 10, 21, 26, 37, 42 | [−4, 6] |
+
+: Admissible solid parameters in PG(4,7) by residue, from the modular equality, Metsch's theorem and the classification of classes with parameter at most 2.
+
+Of the 2802 pairs, the sieve removes 2604; a single Farkas certificate refutes 182; two, (2,36100) and
+(7,103950), are refuted by small branch-and-bound trees with Farkas leaves; and the remaining fourteen
+have feasible LP relaxations and are refuted by the lattice step. For (2,66900) and (7,73150) the
+equations have no integer solution at all: a rational vector y with 34, respectively 40, non-zero
+entries has yA integral and yb not. For the other twelve the lattice has dimension 25 or 30, and the
+branch and bound needs 1 to 13 nodes and at most 4 seconds; the VIPR certificates have 20 to 80 KB.
+`check_certs.py` re-checks the refutation of every one of the 2802 pairs, and with `VIPRCHK` set it also
+runs `viprchk` and the problem comparison itself.
+
+| r | size | certificate | d | nodes | VIPR (KB) |
+|---|---|---|---|---|---|
+| 0 | 45600, 46000 | lattice + VIPR | 30 | 3, 3 | 26, 26 |
+| 0 | 91200, 91600 | lattice + VIPR | 30 | 11, 13 | 43, 79 |
+| 1 | 48450, 48850 | lattice + VIPR | 30 | 3, 7 | 28, 29 |
+| 1 | 94050, 94450 | lattice + VIPR | 30 | 5, 3 | 34, 34 |
+| 2 | 66900 | no integer solution | — | — | — |
+| 3 | 76950, 77350 | lattice + VIPR | 25 | 1, 1 | 21, 21 |
+| 6 | 62700, 63100 | lattice + VIPR | 25 | 1, 1 | 20, 20 |
+| 7 | 73150 | no integer solution | — | — | — |
+
+: The fourteen pairs for q = 7 with a feasible LP relaxation.
+
+*Proof of Theorem A.* Let L be a class of PG(4,7) with residue r. If some solid section were non-trivial,
+Theorem B(b) would give an integer solution of Σ₇(r,S_r,|L|) with the extra row; none exists for any
+residue and size. So all sections are trivial, and L is trivial by Theorem B(a). For n ≥ 5 and the
+Grassmann graphs, J₇(5,2) is degree-one trivial in the sense of Filmus, and by his Proposition 4.1,
+Lemma 4.2 and Corollary 4.3 this passes to every J₇(a′,b′) with a′,b′ ≥ 2, a′+b′ ≥ 5; the affine
+statement follows from Theorem A and D'haeseleer–Ihringer–Mannaert–Storme, Theorem 1.2.
+
+The statement of Theorem A, and a proof of it that uses the Gavrilyuk–Matkin list of feasible
+parameters of PG(3,7), are in the author's earlier note. The proof above uses only the larger candidate table X7mod (Metsch's theorem and the modular equality),
+not the sharper Theorem D(a) list. No priority over the statement is claimed, and this paper is a
+second, certificate-based proof.
+
+## 6. Classes of PG(3,q): Theorem D
+
+In this section L is a class of PG(3,q) with parameter x, so |L| = xθ₂. The *degree* of a point is the
+number u_P of lines of L through it, the degree of a plane is the number w_π of lines of L in it, and
+for P ∈ π, s(P,π) is the number of lines of L through P in π. Put Λ = (q+1)x + q²−1.
+
+**Lemma 7.1.** (a) u_P = (q²+q)c_P + x, w_π = (q+1)c(π), s(P,π) = qc_P + c(π); hence
+u_P + w_π = x + (q+1)s(P,π) for P ∈ π. (b) A line ℓ meets exactly (q+1)x + (q²−1)χ_L(ℓ) lines of L other
+than ℓ; hence Σ_P u_P = Σ_π w_π = (q+1)|L| and Σ_P u_P(u_P−1) = Σ_π w_π(w_π−1) = |L|Λ. (c) There is
+ν ∈ R_q(x) with u_P ≡ ν and w_π ≡ x−ν mod q+1 for all P and π.
+
+After substituting the three degree formulas, the final equality of part (a) is `pg3_incident_degree` in
+the Lean tree. The *patterns* are the matrices t_{ij} of line
+counts through a point of a line in a plane through it: t_{ij} = qc_{P_i} + c(π_j) − χ, the rows and
+columns being the q+1 points and planes on ℓ. Choosing the minimal row gives t_{ij} = α_i + β_j with
+non-negative integers α, β, min α = 0 and max α + max β ≤ q; the degrees become
+u_{P_i} = χ + (q+1)α_i + B and w_{π_j} = χ + A + (q+1)β_j, and the pattern conditions become
+A + B = x + (q−1)χ, B + χ ≡ ν mod q+1, and one quadratic equation that depends on χ.
+
+The system Π_q(x,ν) has unknowns p_u, h_w, f_{u,w}, z_τ — points and planes by degree, incident pairs by
+their two degrees, and lines by pattern — and the five groups of equations (Π1)–(Π5): the totals and two
+moments for points and planes; the count of lines in and outside L; the incidence counts of points and
+planes with lines of each pattern, split by χ; the flag counts; and the local plane sums at a point and a
+plane. Lemma 7.5 says that the numbers read off a class satisfy Π_q(x,ν).
+
+**Proposition 7.6.** In each of the following cases Π_q(x,ν) has no non-negative real solution for any
+ν ∈ R_q(x): q = 7 and x ∈ {8,9,10,13,16,17}; q = 8 and x ∈ {9,10,11,13,16,18,19,20}; q = 9 and
+x ∈ {10,12,16,17,20,21,22,25}; q = 11 and x ∈ {13,16,17,18,21,24,25,26,29,32,33,34}. Moreover Π₇(18,5)
+has no non-negative real solution.
+
+For each pair the supplement stores a Farkas certificate with integer multipliers for the bounds
+0 ≤ p_u, h_w ≤ θ₃, 0 ≤ f_{u,w} ≤ θ₂θ₃, 0 ≤ z_τ ≤ (q²+1)θ₂. `check_gm.py` rebuilds Π_q(x,ν) from scratch,
+verifies each certificate in exact rational arithmetic, and checks that every pair listed has one.
+Those pairs number 79 (78 excluded parameters plus (7,18,ν=5)); the package holds 86 certificates in
+all, the other seven being the q = 4 and q = 5 certificates of Table 4's validation. For q = 7 the 13 certificates use 6 to 57 equations with multipliers of at most 66
+bits, for q = 9 the 14 certificates use 11 to 107 equations with at most 123 bits, and for q = 11 the 32
+certificates use 14 to 162 equations with at most 199 bits. All are supported on (Π1)–(Π3), except those
+for q = 8, x = 20 and a few others which also use (Π4).
+
+
+| q | q < x ≤ (q²+1)/2 allowed by the congruence | not refuted by Π_q | realised by known classes |
+|---|---|---|---|
+| 4 | 5, 6, 7 | 7 | 7 |
+| 5 | 6, 8, 9, 10, 12, 13 | 10, 12, 13 | 10, 12, 13 |
+| 7 | 8, 9, 10, 13, 16, 17, 18, 21, 24, 25 | 18 (ν = 1), 21, 24, 25 | 25 |
+| 8 | 9, 10, 11, 13, 16, 18, 19, 20, 22, 25, 27, 28, 29, 31 | 22, 25, 27, 28, 29, 31 | 27 |
+| 9 | 10, 12, 16, 17, 20, 21, 22, 25, 26, 30, 32, 36, 37, 40, 41 | 26, 30, 32, 36, 37, 40, 41 | 40, 41 |
+| 11 | 13, 16, 17, 18, 21, 24, 25, 26, 29, 32, 33, 34, 37, 40, 41, 42, 45, 48, 49, 50, 53, 56, 57, 58, 61 | 37, 40, 41, 42, 45, 48, 49, 50, 53, 56, 57, 58, 61 | 48, 61 |
+
+: Theorem D by order: every pair (x,ν) is either refuted by an exact Farkas certificate or has an exactly checked feasible LP relaxation.
+
+*Proof of Theorem D.* Let 2 < x < q²−1. Replacing L by its complement, which has parameter q²+1−x, we may
+assume x ≤ (q²+1)/2, and x > q by Metsch. By Lemma 7.1(c), R_q(x) is non-empty; the parameters with
+q < x ≤ (q²+1)/2 and R_q(x) non-empty are Table 4. By Lemma 7.5, Π_q(x,ν) has a non-negative integer
+solution, so Proposition 7.6 excludes the listed parameters, and for q = 7 and x = 18 the residue ν = 5;
+as R₇(18) = {1,5}, ν = 1. The arithmetic step from the proposition to the four lists is in Lean, in
+`Segre/Farkas.lean`:
+
+```lean
+theorem theoremD_8 :
+    (XD 8).filter (fun x => !([9, 10, 11, 13, 16, 18, 19, 20].contains x))
+      = [22, 25, 27, 28, 29, 31] := by
+  decide
+```
+
+`XD_sound` checks that every parameter of Table 4 lies in the stated interval and has a non-empty
+residue list; `S7mod_sound` and `S8b_sound` check that every parameter listed for a residue is either a
+trivial type of that residue or carries that residue in `R`. They state the disjunction, not the
+congruence for the trivial entries; `mem_R_iff` identifies membership in `R` with the executable
+predicate, and that the predicate is the paper's signed congruence is argued by hand on the stated
+range.
+
+Two independent checks accompany the proposition: a second implementation of Π_q (`check/pi_indep.py`)
+builds the same patterns for all 87 pairs of the certificate files from the definitions and accepts all 86 certificates, and on
+real classes — the two known x = 25 classes of PG(3,7) (Bald 2026a), a class with x = 5 in PG(3,3) and its
+complement, five trivial classes — every row of Π_q is checked exactly (`check/pi_real.py`). The
+parameter lists of Proposition 7.6 are also confirmed on the real classes.
+
+## 7. The case q = 8
+
+By Metsch's theorem and Theorem D(b), the parameters of non-trivial classes of PG(3,8) lie in X₈ ∪ (65−X₈)
+with X₈ = {13, 22, 25, 27, 28, 29, 31}. The modular equality gives Table 5, and the residues 2, 5 and 8
+admit no parameter at all, so a class of PG(4,8) has residue in {0,1,3,4,6,7}.
+
+| r | admissible parameters S_r (trivial types in bold) | index range K |
+|---|---|---|
+| 0 | **0, 1**, 27, 28, 36, 37, **63, 64** | [−7, 8] |
+| 1 | **1, 2**, 28, 29, 37, 38, **64, 65** | [−7, 8] |
+| 3 | 25, 27, 34, 36, 43, 52 | [−5, 5] |
+| 4 | 25, 29, 34, 38, 43, 52 | [−5, 5] |
+| 6 | 13, 22, 27, 31, 36, 40 | [−3, 7] |
+| 7 | 13, 22, 29, 31, 38, 40 | [−3, 7] |
+| 2, 5, 8 | ∅ | — |
+
+: Admissible solid parameters in PG(4,8) by residue, with x = 13 and 52 admitted.
+
+The Lean theorems
+`S8b_table` and `S8b_empty` compute this table and the emptiness, with x = 13 admitted; `X8b_eq` checks
+that the list is `X8mod` with the seven excluded parameters and their complements removed, that is,
+that admitting 13 and 52 keeps the seven exclusions the proof uses. That each of the seven is needed is
+a separate computation, Section 8.
+
+Of the 3122 pairs, the sieve removes 3034; a single Farkas certificate refutes 76; and the twelve pairs
+of Table 6 have feasible LP relaxations and are refuted by the four steps. About 270 bounds are
+tightened for each of the eight pairs with r ∈ {0,1}, of which 204 to 212 of the 265 unknowns become
+fixed, leaving a lattice of dimension 2 or 3; for the four pairs with r ∈ {4,6}, 235 bounds are
+tightened, 30 of 188 unknowns are fixed and the lattice has dimension 46. In all twelve cases the branch
+and bound closes at the root node.
+
+| r | size | unknowns | tightened | fixed | d | VIPR (KB) | time (s) |
+|---|---|---|---|---|---|---|---|
+| 0 | 128115 | 265 | 273 | 211 | 2 | 3 | 11 |
+| 0 | 128700 | 265 | 273 | 207 | 3 | 4 | 11 |
+| 0 | 170820 | 265 | 272 | 204 | 3 | 4 | 15 |
+| 0 | 171405 | 265 | 271 | 205 | 3 | 4 | 15 |
+| 1 | 132860 | 265 | 272 | 206 | 3 | 4 | 16 |
+| 1 | 133445 | 265 | 272 | 204 | 3 | 4 | 20 |
+| 1 | 175565 | 265 | 274 | 207 | 3 | 4 | 18 |
+| 1 | 176150 | 265 | 277 | 212 | 2 | 3 | 15 |
+| 4 | 147095 | 188 | 236 | 30 | 46 | 38 | 27 |
+| 4 | 147680 | 188 | 235 | 30 | 46 | 40 | 98 |
+| 6 | 156585 | 188 | 235 | 30 | 46 | 39 | 19 |
+| 6 | 157170 | 188 | 236 | 30 | 46 | 38 | 23 |
+
+: The twelve LP-feasible pairs for q = 8.
+
+For the eight pairs with r ∈ {0,1} there is also a certificate of a different kind: SCIP 10.1 in exact
+rational mode, with SoPlex 8.1, derives 0 ≥ 1 by non-negative combinations, Chvátal–Gomory rounding and
+branching, and writes a VIPR certificate; five pairs were certified directly, the other three follow by
+complementation, and `compare_cert.py` checks that every constraint of a certificate is implied by a
+single row or bound of the system. CP-SAT, which works in exact integer arithmetic, reports all twelve
+systems infeasible.
+
+*Proof of Theorem C.* Let L be a class of PG(4,8) with residue r. By Theorem D(b), Table 5 contains all
+possible solid parameters, and r ∈ {0,1,3,4,6,7}. If some solid section were non-trivial, Theorem B(b)
+would give an integer solution of Σ₈(r,S_r,|L|) with the extra row, but none exists for any admissible
+size. So all sections are trivial and L is trivial by Theorem B(a). The other statements follow as in the
+proof of Theorem A, with J₈ and D'haeseleer–Ihringer–Mannaert–Storme, Theorem 1.2.
+
+## 8. Which information on PG(3,8) is needed
+
+For each x ∈ {9,10,11,13,16,18,19,20} we admitted x and 65−x as solid parameters in Σ₈, keeping the other
+exclusions of Theorem D(b), and treated the pairs not refuted by the sieve and single certificates as in
+Section 4.2. For x = 13 all six open pairs are infeasible, with certificates; this is why 13 can be
+admitted. For each of the other seven the system has a non-negative integer solution for some pair. So
+none of these seven exclusions can be dropped from the proof of Theorem C without strengthening Σ₈, and
+the published theorems on PG(3,8) do not suffice for this method: with them alone the system has an
+integer solution at (1, 90155), and without only the four exclusions 9, 10, 13, 16 at (4, 147095). These
+are solutions of Σ₈ only; we do not claim that they come from line classes.
+
+| admitted x (and 65−x) | pair (r, size) with an integer solution | solid parameters with N_x > 0 |
+|---|---|---|
+| 9 | (0, 128115), (0, 128700) | 0, 9, 27, 28, 36, 37 (for the first) |
+| 10 | (0, 128115), (0, 128700), (0, 170820), (0, 171405) | 10, 27, 28, 36, 37, 64 |
+| 11 | (0, 170820), (0, 171405) | 0, 27, 28, 36, 37, 54, 64 |
+| 13 | none: all pairs certified infeasible | — |
+| 16 | (4, 147095), (4, 147680) | 16, 25, 29, 34, 38, 43 |
+| 18 | (0, 128115), (0, 128700) | 0, 18, 27, 28, 36, 64 |
+| 19 | (0, 128115), (0, 128700), (0, 170820), (0, 171405) | 0, 19, 27, 28, 36, 46 |
+| 20 | (0, 170820), (0, 171405) | 0, 27, 28, 36, 37, 45, 64 |
+
+: Admitting one of the eight parameters excluded by Theorem D(b): where the system becomes integer-feasible.
+
+### 8.1 Remark on q = 9
+
+For q = 9, Theorem D(c) leaves the parameters 26, 30, 32, 36, 37, 40, 41 and their complements. With
+them the table S_r is empty unless r ∈ {0,1,5,6} (`S9D_table`), so a class of PG(4,9) has one of those
+four residues. A first run for r = 0 refutes all but four of the 739 sizes by the sieve, single
+certificates and small trees; that run, the other residues and the lattice step are not part of this
+package. Since PG(3,9) has non-trivial classes, with parameters 40 and 41, settling q = 9 may need more
+than Theorem D(c).
+
+## 9. The Lean formalisation
+
+The tree has four modules and a root import: `Segre/CameronLieblerPG48.lean` (323 lines, the author's
+arithmetic core), `Segre/Moments.lean` (125 lines, the moment identities and the projective-line count),
+`Segre/Farkas.lean` (121 lines, the certificate principle and the Theorem D arithmetic), and
+`Segre/Bridge.lean` (57 lines, the table predicates). The four modules are 626 lines and the root import adds four, 630 in all; the tree has 72 top-level
+declarations, 53 of them theorems or lemmas and 19 definitions. Every cited theorem is on `propext`,
+`Classical.choice` and `Quot.sound` at most; the nineteen `decide` declarations (fifteen tables and the
+four Theorem D arithmetic checks) depend on no axiom.
+
+The residue step is stated as arithmetic, not as geometry, in `Segre/CameronLieblerPG48.lean`:
+
+```lean
+theorem residue_lemma (q m m' : ℤ) (hq : 0 < q) (C : ℚ) (a b : ℤ)
+    (ha : (a : ℚ) = (q : ℚ) * m / (q + 1) + C) (hb : (b : ℚ) = (q : ℚ) * m' / (q + 1) + C) :
+    (q + 1) ∣ (m - m') := by
+```
+
+That is the content the geometric lemma needs: if the sums of the solid parameters through two planes
+are integers, then the two plane counts agree modulo q+1. The proof is Euclid's lemma against the
+coprimality of q and q+1 (`IsCoprime.dvd_of_dvd_mul_left`).
+
+The moment identities are stated as implications whose hypothesis is the tuple decomposition printed in
+the paper's proof, and whose conclusion is the printed formula. This is deliberate: the kernel checks
+the algebra that the paper's displayed formulas assert, and does not pretend to check the incidence
+counts that produce the decompositions. The gap is named in Section 1.3 and in the deposit's `STATEMENT_SHEET.md`.
+
+The one projective-space count Mathlib supplies is the number of points (`Segre/Moments.lean`):
+
+```lean
+theorem projectiveLine_card (K W : Type*) [Field K] [Fintype K]
+    [AddCommGroup W] [Module K W] [Finite W] (h : Module.finrank K W = 2) :
+    Nat.card (Projectivization K W) = Nat.card K + 1 := by
+  rw [Projectivization.card_of_finrank K W h]
+  simp [Finset.sum_range_succ, Nat.add_comm]
+```
+
+
+Every declaration cited in this paper resolves at the pin; a sample, one per family:
+`Segre/CameronLieblerPG48.lean:28` (`residue_lemma`), `:45` (`point_lemma`), `:55` (`theta2_dvd`),
+`:253` (`sieve7`), `:266` (`sieve8`), `:296` (`XD`), `Segre/Moments.lean:42` (`global_solid_second`),
+`:79` (`global_fourth`), `:119` (`projectiveLine_card`), `Segre/Farkas.lean:21` (`farkas_sound`),
+`:104` (`theoremD_8`), `Segre/Bridge.lean:15` (`mem_R_iff`).
+
+It is the rank-two case of Mathlib's general point-count theorem for projective spaces, which also gives
+the point counts θ₂ and θ₃ of a plane and a solid directly. What the tree does not derive is the
+incidence counts of the reduction — θ₂ lines through a point, θ₃ planes through a point, the
+solid–plane incidences — and building those would be a separate project.
+
+### 9.1 Where the formal argument found the prose incomplete
+
+Two places.
+
+First, the paper's proof of Lemma 3.1 writes "U_l = θ₃(C−S_i)" for every i, and then, for i = 2, uses
+C² = S₂ + U_l. The two are consistent only because the Boolean second moment holds; as written the
+second formula does not follow from the first in one step. The Lean statements separate them:
+`global_solid_second` and `global_plane_second` share the hypothesis U_l = C²−S₂, but each also takes
+its own incidence-weighted decomposition, T₂ = θ₃S₂+θ₂U_l and P₂ = ρS₂+θ₂U_l. The paper's text is
+correct but compresses three facts into one sentence; the formal version makes the compression
+explicit.
+
+Second, the printed coefficients γ and δ of Lemma 3.1(d) are correct but unenlightening; they simplify
+to γ = q⁶ and δ = −q³θ₃, and the Lean statement uses the simplified form; `ring` inside
+`global_fourth` derives it from the four tuple decompositions. Prose and kernel agree on the identity, not on the spelling.
+
+## 10. Verification
+
+The pinned tree is commit `015f9aae5a4668a25f73167bc47d7d4a2f24780a` on the local repository, built
+against Lean 4.25.0 and Mathlib v4.25.0 at commit `1ccd71f89c`. `lake build` completes the target in 1496 jobs from a clean tree
+(1489 on the incremental build at the pin), exit 0, the four modules and the root import in the default
+target.
+
+| gate | result |
+|---|---|
+| `lake build` (default target) | 1496 jobs from a clean unpack (1489 incremental), exit 0, 4 modules + root |
+| axioms of the 53 cited theorems | `propext`, `Classical.choice`, `Quot.sound` at most; the 19 `decide` declarations on none |
+| `gate.sh` | `PASS (53 declarations, standard axioms only)` |
+| sweep of every constant in a `Segre` module | 107 elaborated constants (definitions, theorems and their generated lemmas), 0 non-standard |
+| `sorryAx` reachable | no |
+| tree size | 626 lines in four modules + 4 in the root; 72 declarations (53 theorems, 19 definitions) |
+| tamper suite | 6 of 6 planted defects rejected, tree restored byte-identically |
+| conclusion mutations | 213 generated, 208 rejected; 5 survived, all numeral mutations on vacuous bounds (`S8_empty` 8→9, `S8mod_empty` 8→9, `S8b_empty` 8→9, `S8_sub_S8mod` range 9→10, `XD_sound` (q²+1)/2→(q²+2)/2), each classified by hand as equivalent or vacuous |
+| hypothesis ablation | 39 needed, 0 unused, 0 skipped |
+| contradiction probe | 0 contradictory, 21 consistent, 32 statements without hypotheses |
+| linter | 0 warnings in 4 files |
+| layer 8 (satisfiability) | 35 of 53 certified (19 closed, 13 with hypothesis-free binders, 3 with hypotheses); 18 unresolved, recorded as unresolved and not as passed |
+| layers 10–12 | 20 notions inventoried, 3 bridged by name and 17 with a prose definition or a bridge the heuristic does not name-match (Section 9 and `LAYER10_BRIDGES.md`); 4 line anchors resolve; three review families, 32 findings |
+| layer 13 | blind re-formalisation: statement pairs compared |
+| layer 14 | every declaration against the sentence citing it |
+| layer 15 | prior-art claims with locators |
+
+What was not re-run at the pin: the supplement's Python computations (they are the author's, and the
+deposit ships their logs and the exact checkers); `viprchk` (not built here — the stored viprchk logs are
+shipped and read); the CSDP/SCIP exact certificates beyond their stored checkers; the Filmus Lean tree
+(read, not rebuilt: different toolchain). The Lean tree was rebuilt from the unpacked deposit and the
+same 1489-job build succeeded there.
+
+## 11. Prior art and what is new
+
+The search (9 December 2026) covered Mathlib at the pin `1ccd71f89c`, GitHub code search with and
+without a language filter for `Cameron-Liebler`, `CameronLiebler` and the Grassmann-scheme phrases, the
+full trees of PaperLib (`d81ba30`, 61 125 paths), atlas-lean (294 321 paths) and Filmus's
+`grassmann-degree-one` (112 paths), the AFP, HOL Light, Rocq, Mizar and the arXiv API (33
+Cameron–Liebler papers, none for q = 8), Zenodo, and the general web.
+
+| result | status before this paper |
+|---|---|
+| Theorem A (q = 7) | proved in the author's note, Zenodo DOI 10.5281/zenodo.24845110, 4 December 2026; its proof uses the PG(3,7) parameter list. The proof here is independent of that list |
+| the PG(3,7), PG(3,8) parameter lists | Gavrilyuk–Matkin, J. Combin. Des. 26 (2018), §5: obtained with Gurobi (16 319 s for x = 18 in PG(3,7), 175 442 s for x = 20 in PG(3,8)), **without certificates**. Here every excluded pair has an exact rational Farkas certificate, and linear programming alone suffices |
+| Theorem C (q = 8) | not found |
+| Theorem D(c), (d) (q = 9, 11) | not found; Gavrilyuk–Matkin leave PG(3,9) open |
+| Corollary 1.1 | follows from Theorem A and Filmus's propagation lemmas (formalised in `YuvalFilmus/grassmann-degree-one`) and from D'haeseleer–Ihringer–Mannaert–Storme; not new |
+| the Lean arithmetic core | not found in Mathlib, PaperLib, atlas-lean, the Filmus tree, the AFP, HOL Light or Rocq |
+| `farkas_sound` | Farkas' lemma is classical; no matching rational certificate-soundness statement was found in Mathlib at the pin or in any Lean tree searched |
+
+What is new in this paper: the certified proof of the PG(3,7) and PG(3,8) exclusions, and the
+observation that LP duality suffices for them; Theorem D(c) and (d); Theorem C; the reduction of
+Theorem B; the exact determination of which PG(3,8) exclusions the method needs; and the Lean
+formalisation of the arithmetic core. No priority is claimed over the statement of Theorem A, over
+Corollary 1.1, or over the two parameter lists.
+
+Coverage limits: GitHub code search indexes default branches only; a private or fresh tree can be
+missed; Zenodo is keyword-based; the AFP search page is JavaScript-only and topic pages were grepped
+instead; Mizar and Metamath were checked through Wiedijk's list; paywalled and Chinese-language
+literature was not searched.
+
+## 12. Limits
+
+The reduction (Theorem B) and the system Π_q are derived by hand. They are tested on real classes and
+implemented a second time, but the second implementations check the code against the definitions, not
+the derivations; an independent human check of Sections 3, 6 and 7 is the main thing this draft still
+needs. The Lean tree does not formalise the geometric statements, the systems, or the certificate
+checkers: it formalises the arithmetic they rest on, and Sections 1.3 and 9 say exactly which rows. The
+PG(4,9) analogue of Theorem C is not settled: Remark 8.1 records four residues and one partial run, not
+a proof; `q = 9` in this paper means Theorem D(c) only.
+
+The paper claims no first-ness anywhere. It claims certified proofs, two new parameter lists, one new
+triviality theorem and a formalised arithmetic core.
+
+## 13. Acknowledgements and use of AI
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking scripts,
+to run the prior-art searches, the numerical checks and the verification battery, and to draft this
+paper. The research idea, the choice of problem and the direction of the work were the author's, and
+the assistant worked under the author's direction throughout. The author reviewed the paper, checked
+each numbered statement against its informal counterpart by hand, and takes responsibility for all
+content. Every formalised statement is checked by the Lean kernel; where a numbered result has no Lean
+formalisation, the paper says so in its verification section.
+
+## References
+
+* K. Aardal, C. A. J. Hurkens, A. K. Lenstra, *Solving a system of linear Diophantine equations with
+  lower and upper bounds on the variables*, Math. Oper. Res. 25 (2000) 427–442.
+* J. Bald, *Cameron–Liebler line classes in PG(3,7) at x = 18, 21, 24*, Zenodo (2026),
+  doi:10.5281/zenodo.24810797.
+* J. Bald, *Cameron–Liebler line classes of PG(n,7), n ≥ 4, are trivial*, Zenodo (2026),
+  doi:10.5281/zenodo.24845110.
+* A. A. Bruen, K. Drudge, *The construction of Cameron–Liebler line classes in PG(3,q)*, Finite Fields
+  Appl. 5 (1999) 35–45.
+* P. J. Cameron, R. A. Liebler, *Tactical decompositions and orbits of projective groups*, Linear
+  Algebra Appl. 46 (1982) 91–102.
+* K. K. H. Cheung, A. Gleixner, D. E. Steffy, *Verifying integer programming results*, IPCO 2017,
+  LNCS 10328, 148–160.
+* J. D'haeseleer, F. Ihringer, J. Mannaert, L. Storme, *Cameron–Liebler k-sets in AG(n,q)*, Electron. J.
+  Combin. 28(4) (2021) #P4.11.
+* K. Drudge, *Extremal sets in projective and polar spaces*, Ph.D. thesis, University of Western
+  Ontario, 1998.
+* L. Eifler, A. Gleixner, *A computational status update for exact rational mixed integer programming*,
+  Math. Program. 197 (2023) 793–812.
+* G. Farkas, *Theorie der einfachen Ungleichungen*, J. Reine Angew. Math. 124 (1902) 1–27.
+* T. Feng, K. Momihara, Q. Xiang, *Cameron–Liebler line classes with parameter x = (q²−1)/2*,
+  J. Combin. Theory Ser. A 133 (2015) 307–338.
+* T. Feng, K. Momihara, M. Rodgers, Q. Xiang, H. Zou, *Cameron–Liebler line classes with parameter
+  x = (q+1)²/3*, Adv. Math. 385 (2021) 107780.
+* Y. Filmus, *Boolean degree one functions on the Grassmann scheme*, arXiv:2606.23465.
+* Y. Filmus, F. Ihringer, *Boolean degree 1 functions on some classical association schemes*,
+  J. Combin. Theory Ser. A 162 (2019) 241–270.
+* A. L. Gavrilyuk, I. Matkin, *Cameron–Liebler line classes in PG(3,5)*, J. Combin. Des. 26 (2018)
+  563–580; arXiv:1803.10442.
+* A. L. Gavrilyuk, K. Metsch, *A modular equality for Cameron–Liebler line classes*, J. Combin. Theory
+  Ser. A 127 (2014) 224–242.
+* A. L. Gavrilyuk, I. Yu. Mogilnykh, *Cameron–Liebler line classes in PG(n,4)*, Des. Codes Cryptogr. 73
+  (2014) 969–982.
+* F. Ihringer, *The classification of Boolean degree 1 functions in high-dimensional finite vector
+  spaces*, arXiv:2312.03975.
+* A. K. Lenstra, H. W. Lenstra, Jr., L. Lovász, *Factoring polynomials with rational coefficients*,
+  Math. Ann. 261 (1982) 515–534.
+* K. Metsch, *The non-existence of Cameron–Liebler line classes with parameter 2 < x ≤ q*, Bull. London
+  Math. Soc. 42 (2010) 991–996.
+* T. Penttila, *Cameron–Liebler line classes in PG(3,q)*, Geom. Dedicata 37 (1991) 245–252.
+
+
+=== STATEMENT SHEET (layer 14: each declaration against the sentence citing it) ===
+# STATEMENT SHEET — PaperCLPG78 (layer 14)
+
+Every numbered statement of the paper, against the declaration that carries it, at the pin
+`015f9aae5a4668a25f73167bc47d7d4a2f24780a`. Relation: **SAME** (the declaration states the
+mathematical content the sentence claims), **STRONGER** (the declaration proves more), **WEAKER**
+(the declaration states a strictly smaller claim, and the paper says which part), **NONE** (no
+declaration; reason given).
+
+Numbering is the paper's (sections 1–13). Line numbers are the first line of the declaration.
+
+| # | statement | declaration(s) | relation |
+|---|---|---|---|
+| 1.1 | Theorem A: CL classes of PG(n,7), n ≥ 4, trivial | — | NONE: geometric; needs the classification of PG(3,7) and the incidence counts of PG(4,7). The arithmetic the proof rests on is rows 2.2–7.1. |
+| 1.1 | Theorem C: CL classes of PG(n,8), n ≥ 4, trivial | — | NONE: same, with Theorem D(b) as an input |
+| 1.1 | Theorem D(a)–(d): parameter lists for q = 7,8,9,11 | `theoremD_7` (Farkas.lean:99), `theoremD_8` (:104), `theoremD_9` (:110), `theoremD_11` (:116) | WEAKER: the declarations perform the list subtraction `XD q` minus the parameters refuted by Proposition 7.6; the proposition itself (the 79 certificates) is external |
+| 1.1 | Theorem B(a),(b): the reduction | — | NONE: geometric |
+| 1.1 | Corollary 1.1 (Grassmann graphs, affine) | — | NONE: follows from Theorem A/C and cited results |
+| 2 | residue lemma, integrality step | `residue_lemma` (CameronLieblerPG48.lean:28) | SAME for the integrality step; the geometric "all planes congruent mod q+1" is the hypothesis `ha`, `hb` |
+| 2 | index lemma | `point_lemma` (:45) | SAME for the algebra; `k_P = n−j` is the definition |
+| 2 | Table 1, trivial sections against Lemma 3.3 | `triv_r1_x1` (:107), `triv_r1_x2` (:112), `triv_r1_xq2` (:118), `triv_r1_all` (:124), `triv_r0_x0` (:130), `triv_r0_x1` (:135), `triv_r0_xq2` (:140), `triv_r0_xq2m1` (:146) | SAME: each row is checked against the seven conjuncts of `SolidOK` for arbitrary q |
+| 3.1 | Lemma 3.1(b) second moment | `global_solid_second` (Moments.lean:42) | SAME relative to the two printed hypotheses (U_l = C²−S₂ and T₂ = θ₃S₂+θ₂U_l) |
+| 3.1 | Lemma 3.1(b) third moment | `global_solid_third` (:50) | SAME relative to the printed decomposition |
+| 3.1 | Lemma 3.1(c) second moment | `global_plane_second` (:62) | SAME relative to the printed decomposition |
+| 3.1 | Lemma 3.1(c) third moment | `global_plane_third` (:70) | SAME relative to the printed decomposition |
+| 3.1 | Lemma 3.1(d) fourth moment | `global_fourth` (:79) | SAME: conclusion with γ = q⁶, δ = −q³θ₃; the paper's expanded γ, δ are equal to these (checked by hand in §9.1) |
+| 3.1 | α, β notation | `th3q_sub_th2q` (:27), `th2q_sub_succ` (:31) | STRONGER: the two coefficient identities used to simplify |
+| 3 | Lemma 3.2, local moments | — | NONE: counting in the quotient plane; three-point collinearity is geometric |
+| 3 | Lemma 3.3 plane second moment | `insolid_plane_second` (:93) | SAME relative to the tuple count |
+| 3 | Lemma 3.3 point second moment | `insolid_point_second` (:99) | WEAKER: a rescaling of the assumed moment equation |
+| 3.4 | Definition of Σ_q | — | NONE: the system is not encoded; its parameters are described in prose |
+| 5.1 | Lemma 5.1, the sieve | `theta2_dvd` (:55), `sieve7` (:253), `sieve7_of_moment` (:287), `sieve8` (:266), `sieve8_of_moment` (:278) | SAME |
+| 4.1 | Farkas certificate principle | `farkas_sound` (Farkas.lean:21), `farkas_bounds_sound` (:46) | WEAKER: rational candidate solutions, not real (stated in §4.1) |
+| 6 | Lemma 7.1(a), incident degrees | `pg3_incident_degree` (Moments.lean:111) | WEAKER: the final equality only, after substituting the three degree formulas (stated in §6) |
+| 6 | Definition 7.3, patterns | — | NONE |
+| 6 | Lemma 7.2 (P1)–(P3) | — | NONE: geometric counting on a line |
+| 6 | Definition 7.4, Π_q | — | NONE |
+| 6 | Lemma 7.5, soundness of Π_q | — | NONE |
+| 6 | Proposition 7.6, 86 certificates | — | NONE: the principle is row 4.1; the certificates are checked by `check_gm.py` |
+| 6 | Table 4, second column | `XD_table` (:298) | SAME for the column; the other two columns are external |
+| 6 | Table 4, residues | `RD_table` (:307) | SAME, including R₇(18) = {1,5} |
+| 6 | Table 4, interval and non-emptiness | `XD_sound` (Bridge.lean:42) | SAME for what it states (interval bounds and non-empty residue list) |
+| 5 | Table 2, q = 7 | `X7mod_eq` (:237), `S7mod_table` (:246) | SAME |
+| 7 | Table 5, q = 8 | `R8_table` (:172), `S8_table` (:176), `S8_empty` (:182), `S8mod_eq`-family (:192–:206), `S8_sub_S8mod` (:209), `X8b_eq` (:217), `S8b_table` (:222), `S8b_empty` (:227) | SAME |
+| 7, 8 | Table 6, the twelve pairs | — | NONE: computational |
+| 8 | Table 7, sensitivity | — | NONE: computational |
+| 11.2 | Remark 11.2, q = 9 residues | `S9D_table` (:316) | SAME |
+| 9, 10 | module, line and declaration counts; axioms | `#print axioms` report (`Check.lean`, `checks/evidence/`), `gate.sh` | SAME: the counts come from the gate log, not from the paper |
+
+## Totals
+
+- statements with a SAME declaration: 21
+- statements WEAKER than the corresponding declaration in scope: 6 (each narrowed in the paper)
+- statements with no declaration: 9 (all geometric or computational, listed in §1.3 and §9)
+- declarations not attached to a numbered statement: the helper `th3q_sub_th2q` and
+  `th2q_sub_succ` (attached to α, β), and the bridge lemmas `mem_R_iff`, `mem_R_lt`,
+  `S8b_sound`, `S7mod_sound` (attached to the table sentences of §6 and §7).
+
+
+=== VERIFICATION RECORD ===
+# VERIFICATION — PaperCLPG78
+
+Paper: *Cameron–Liebler line classes of PG(n,7) and PG(n,8): a certified reduction to integer programs
+with a Lean 4 formalisation of the arithmetic core*. Pin
+`015f9aae5a4668a25f73167bc47d7d4a2f24780a`, Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`.
+
+## The layers
+
+| layer | what it establishes | result | record |
+|---|---|---|---|
+| 0 | prior-art gate on a frozen claim sheet, before adoption | **REFRAME** — Theorem A is the author's published note; the PG(3,7)/PG(3,8) lists are Gavrilyuk–Matkin's, uncertified | `GATE.md`, `SCOUT.md` |
+| 1 | build, forbidden tokens, axiom print of the 53 cited theorems | **PASS (53 declarations, standard axioms only)** | `lean/gate.sh`, `lean/checks/evidence/gate_last.log` |
+| 2 | planted-defect tamper suite | **6 of 6 mutants rejected**, tree restored | `lean/tests/tamper.sh` |
+| 3 | sweep of every constant in a `Segre` module | **107 constants, 0 non-standard** | `gate.sh` stage 3 |
+| 4 | conclusion mutations | **208 of 213 rejected**; 5 survived, all classified as vacuous or equivalent | `leancheck` report `clpg78_20261209_022543` |
+| 5 | contradiction probe | **0 contradictory**, 21 consistent, 32 without hypotheses | same |
+| 6 | hypothesis ablation | **39 needed, 0 unused, 0 skipped** | same |
+| 7 | unused-variable linter | **0 warnings in 4 files** | same |
+| 8 | satisfiability | **35 of 53 certified, 18 unresolved** — recorded as unresolved, not as passed | same |
+| 9 | definition-bridge inventory | 20 notions, 3 name-matched, 17 classified by hand | `LAYER10_BRIDGES.md` |
+| 10 | definition bridges | `Segre/Bridge.lean`, 5 declarations; one genuine gap (`allowed` vs the signed congruence), stated | `LAYER10_BRIDGES.md` |
+| 11 | name and line anchors | 4 `File.lean:NN` anchors resolve; every backticked name exists at the pin; 5 Lean blocks verbatim | `check_paper_format.py` output |
+| 12 | independent review, three families | 32 findings, all applied or declined with a reason | `REVIEW_TRIAGE.md`, `reviews/` |
+| 13 | blind re-formalisation and comparison | 8 statement pairs: 5 agreeing in content, 3 narrower in the tree (disclosed), 2 blind texts wrong where the paper is right | `LAYER13_COMPARISON.md`, `reviews/blind_statements.md` |
+| 14 | every declaration against the sentence citing it | 21 SAME, 6 WEAKER (each narrowed in the paper), 9 statements with no declaration (geometric or computational) | `STATEMENT_SHEET.md` |
+| 15 | prior-art claims with locators | 10 claims, each with a locator; no priority claim | `LAYER15_CLAIMS.md` |
+
+## Numbers and where they come from
+
+All in `NUMBERS.md`. The battery figures come from
+`~/leancheck/reports/clpg78_20261209_022543.md` at the pin.
+
+## What was not done, and is not claimed
+
+- The supplement's Python computations (the 2802 and 3122 pairs, the 86 certificates, the lattice
+  certificates) were **not re-run** here; the deposit ships the author's package, its logs and its exact
+  checkers. The paper's computational claims rest on those checkers, not on this pipeline.
+- `viprchk` was not built; the stored viprchk logs are shipped and read.
+- The exact SCIP certificates were not re-checked beyond their stored checkers.
+- The Filmus Lean tree (`YuvalFilmus/grassmann-degree-one`) was **read, not rebuilt** (different
+  toolchain).
+- Layer 8 has 18 unresolved statements; they are named in the battery report and counted as unresolved.
+- The hand-check sentence of the AI statement is the author's claim; the paper is handed back for his
+  confirmation before publication. The format checker is clean on this build.
+- No repository, release or DOI was created: publication is the author's decision.
+
+## The deposit, checked from its own unpack
+
+`Paper-CLPG78-deposit.zip` (60 MB, 35 files; the archive's own SHA-256 is reported in the hand-back
+message and changes whenever a record is edited, so it is not printed here). Unpacked into an empty
+directory, `sha256sum -c SHA256SUMS` reports 34 of 34 hashes OK. The `lean/` tree from that unpack was copied to jack and rebuilt: `lake build` 1496 jobs from a clean tree (1489 incremental), `gate.sh`
+`PASS (53 declarations, standard axioms only)`, `Check.lean` the standard axioms, and the four module
+sources byte-identical to the pin (`diff` of `sha256sum Segre/*.lean` empty).
+The archive was rebuilt after the last record edit and the hashes re-checked from that final unpack.
+
+
+=== NUMBERS (every count and its command) ===
+# NUMBERS — PaperCLPG78
+
+Every count in the paper, with the command that produced it. Pin
+`015f9aae5a4668a25f73167bc47d7d4a2f24780a`, Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`.
+
+| number | value | command (on jack, in `~/clpg78`) |
+|---|---|---|
+| lines, body modules | 323 + 125 + 121 + 57 = 626 | `wc -l Segre/*.lean` |
+| lines, with root import | 630 | `wc -l Segre.lean Segre/*.lean` |
+| declarations cited | 53 | `bash gate.sh` (the `REQUIRED` list) |
+| definitions in the files | 19 | `grep -c '^def ' Segre/*.lean` |
+| build jobs | 1496 from a clean tree (1489 incremental at the pin) | `lake build` |
+| constants in `Segre` modules | 107 | `lake env lean checks/AxiomsSweep.lean` (`SWEEP 107 constants, 0 nonstandard`) |
+| axiom-free `decide` declarations in the audited list | 16 of 53 | `Check.lean` output |
+| tamper mutants | 6 of 6 rejected | `bash tests/tamper.sh` |
+| conclusions mutated | 213, 208 killed, 5 survived (all classified vacuous) | `leancheck` report `clpg78_20261209_022543.md` |
+| contradiction probe | 0 contradictory, 21 consistent, 32 without hypotheses | same (022543) |
+| satisfiability | 35 of 53 certified (19 closed, 13 hypothesis-free binders, 3 with hypotheses), 18 unresolved | same (022543) |
+| PDF pages | 15 | `pdfinfo paper.pdf` (or the build's page count) |
+| paper tables | 9 | `grep -c '^: ' PAPER.md` |
+| supplement: q = 7 pairs | 2802 | `code/check_certs.py 7 modular ../runs/q7mod` → `VERDICT: all pairs certified` |
+| supplement: q = 8 pairs | 3122 | `code/check_certs.py 8 gm+13 ../runs/q8sub_13` |
+| sieve removals | 2604 (q=7), 3034 (q=8) | `code/pipeline.py` logs; `logs/check_certs_*.txt` |
+| single Farkas refutations | 182 (q=7), 76 (q=8) | same |
+| LP-feasible pairs | 14 (q=7), 12 (q=8) | `runs/q7mod`, `runs/q8sub_13` summaries |
+| Π_q certificates | 86 in the package; 79 for Proposition 7.6's pairs | `pg3sys/certs/gm_q*_x*.json` counted by `pg3sys/check_gm.py` and by a one-line Python count |
+| (x,ν) pairs with a certificate file | 87 | same count (one entry is `null`: q = 7, x = 18, ν = 1) |
+| lines / planes of PG(4,7), PG(4,8) | 140050, 304265 | paper §2; `(q^5-1)(q^4-1)/((q^2-1)(q-1))` |
+| θ₂, θ₃, θ₄, ρ for q = 7 | 57, 400, 2801, 2850 | paper §2 |
+| θ₂, θ₃, θ₄, ρ for q = 8 | 73, 585, 4681, 4745 | paper §2 |
+
+Notes.
+
+- "53 declarations" in the paper means the 53 names in the gate's `REQUIRED` list, which is every
+  theorem the paper cites. The files also define 19 `def`s (`th2q`, `th3q`, `cw`, `cpl`, `SolidOK`,
+  `allowed`, `R`, `X8`, `trivial8`, `S8`, `X8mod`, `S8mod`, `X8b`, `S8b`, `X7mod`, `trivial7`,
+  `S7mod`, `XD`, `X9D`).
+- The 86 certificates are 79 for Proposition 7.6 (12 excluded pairs at q = 7, 20 at q = 8, 14 at
+  q = 9, 32 at q = 11, plus (7,18,ν=5)) and 7 for the q = 4 and q = 5 validation (3 + 4).
+
+
+=== LEAN SOURCE: lean/Segre/CameronLieblerPG48.lean ===
+/-
+Arithmetic core of "Cameron–Liebler line classes of PG(n,8), n ≥ 4, are trivial".
+
+Contents.
+1. `residue_lemma`  : the integrality step of the residue lemma (all planes have the same line count mod q+1).
+2. `point_lemma`    : point weights satisfy q(q+1)c_P = (q+1)k - r with k ∈ ℤ.
+3. `theta2_dvd`     : the size sieve (q²+q+1) ∣ D((q+1) - D) for D = (q+1)C, from the Boolean second moment.
+4. Trivial sections : for every q, the point-weight and plane distributions of the eight trivial classes of
+                      PG(3,q) used in the computation satisfy all in-solid identities (symbolic in q).
+5. q = 8 tables     : the residue sets R(x) of the Gavrilyuk–Metsch modular equality, the admissible solid
+                      parameters S_r for every residue r (S_2 = S_5 = S_8 = ∅), and the sieve values of D.
+-/
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.Rat.Defs
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Algebra.Ring.Divisibility.Basic
+import Mathlib.Tactic.IntervalCases
+
+namespace CLPG48
+
+/-! ### 1. Residue lemma (integrality step) -/
+
+/-- If `q*m/(q+1) + C` and `q*m'/(q+1) + C` are both integers (sums of solid parameters over the
+`q+1` solids through a plane), then `m ≡ m' (mod q+1)`. -/
+theorem residue_lemma (q m m' : ℤ) (hq : 0 < q) (C : ℚ) (a b : ℤ)
+    (ha : (a : ℚ) = (q : ℚ) * m / (q + 1) + C) (hb : (b : ℚ) = (q : ℚ) * m' / (q + 1) + C) :
+    (q + 1) ∣ (m - m') := by
+  have hq1 : ((q : ℚ) + 1) ≠ 0 := by
+    have : (0 : ℚ) < (q : ℚ) + 1 := by exact_mod_cast (by omega : (0 : ℤ) < q + 1)
+    exact ne_of_gt this
+  have key : ((a - b : ℤ) : ℚ) * ((q : ℚ) + 1) = (q : ℚ) * ((m - m' : ℤ) : ℚ) := by
+    push_cast; rw [ha, hb]; field_simp; ring
+  have key' : (a - b) * (q + 1) = q * (m - m') := by exact_mod_cast key
+  have hdvd : (q + 1) ∣ q * (m - m') := ⟨a - b, by rw [← key']; ring⟩
+  have hcop : IsCoprime (q + 1) q := ⟨1, -1, by ring⟩
+  exact hcop.dvd_of_dvd_mul_left hdvd
+
+/-! ### 2. Point weights -/
+
+/-- For a point `P` on a plane `π` with `m = (q+1) j + r` lines of the class, the number `n` of lines of the
+class through `P` in `π` equals `q c_P + m/(q+1)`; hence `q(q+1) c_P = (q+1)(n - j) - r`. -/
+theorem point_lemma (q : ℚ) (hq1 : q + 1 ≠ 0) (c : ℚ) (n j r : ℤ)
+    (h : (n : ℚ) = q * c + ((q + 1) * j + r) / (q + 1)) :
+    q * (q + 1) * c = (q + 1) * ((n - j : ℤ) : ℚ) - r := by
+  push_cast; rw [h]; field_simp; ring
+
+/-! ### 3. The size sieve -/
+
+/-- Boolean second moment: with `w_P = q(q+1)c_P ∈ ℤ`, `D = (q+1)C ∈ ℤ` and `θ₂ = q²+q+1`,
+`θ₂ · Σ w_P² = q · D · ((q+1)θ₃ - D)` where `θ₃ = (q+1)(q²+1)`.  Since `gcd(q, θ₂) = 1` and
+`(q+1)θ₃ ≡ q+1 (mod θ₂)`, we get `θ₂ ∣ D (q+1-D)`. -/
+theorem theta2_dvd (q D s : ℤ)
+    (h : (q ^ 2 + q + 1) * s = q * D * ((q + 1) ^ 2 * (q ^ 2 + 1) - D)) :
+    (q ^ 2 + q + 1) ∣ D * (q + 1 - D) := by
+  have hcop : IsCoprime (q ^ 2 + q + 1) q := ⟨1, -(q + 1), by ring⟩
+  have h1 : (q ^ 2 + q + 1) ∣ q * (D * ((q + 1) ^ 2 * (q ^ 2 + 1) - D)) :=
+    ⟨s, by rw [h]; ring⟩
+  have h2 : (q ^ 2 + q + 1) ∣ D * ((q + 1) ^ 2 * (q ^ 2 + 1) - D) := hcop.dvd_of_dvd_mul_left h1
+  have h3 : D * ((q + 1) ^ 2 * (q ^ 2 + 1) - D) - D * (q + 1 - D)
+      = (q ^ 2 + q + 1) * (D * (q ^ 2 + q)) := by ring
+  have h4 : (q ^ 2 + q + 1) ∣ D * ((q + 1) ^ 2 * (q ^ 2 + 1) - D) - D * (q + 1 - D) := ⟨_, h3⟩
+  have := dvd_sub h2 h4
+  simpa using this
+
+/-- The Boolean second-moment identity itself, in the variables of `theta2_dvd`:
+`Σ c² = (θ₃ C - C²)/(θ₃ - 1)` becomes `θ₂ Σ w² = q D ((q+1)θ₃ - D)` after `w = q(q+1)c`, `D = (q+1)C`. -/
+theorem second_moment_scaled (q C S2 : ℚ) (hq : q ≠ 0) (h2 : q ^ 2 + q + 1 ≠ 0)
+    (h : S2 = ((q + 1) * (q ^ 2 + 1) * C - C ^ 2) / ((q + 1) * (q ^ 2 + 1) - 1)) :
+    (q ^ 2 + q + 1) * ((q * (q + 1)) ^ 2 * S2)
+      = q * ((q + 1) * C) * ((q + 1) ^ 2 * (q ^ 2 + 1) - (q + 1) * C) := by
+  have hden : (q + 1) * (q ^ 2 + 1) - 1 = q * (q ^ 2 + q + 1) := by ring
+  have hS : S2 * (q * (q ^ 2 + q + 1)) = (q + 1) * (q ^ 2 + 1) * C - C ^ 2 := by
+    rw [h, hden, div_mul_cancel₀ _ (mul_ne_zero hq h2)]
+  calc (q ^ 2 + q + 1) * ((q * (q + 1)) ^ 2 * S2) = q * (q + 1) ^ 2 * (S2 * (q * (q ^ 2 + q + 1))) := by ring
+    _ = _ := by rw [hS]; ring
+
+/-! ### 4. Trivial solid sections (symbolic in q) -/
+
+/-- point weight of a point of type `k` in a class with plane residue `r` -/
+def cw (q r k : ℚ) : ℚ := ((q + 1) * k - r) / (q * (q + 1))
+/-- plane weight `c(π) = m/(q+1)` of a plane of type `j`, `m = (q+1) j + r` -/
+def cpl (q r j : ℚ) : ℚ := j + r / (q + 1)
+
+/-- The in-solid identities for a solid of parameter `x` whose points have types given by the list `P`
+(pairs (number of points, k)) and whose planes have types given by `Π` (pairs (number of planes, j)). -/
+def SolidOK (q r x : ℚ) (P Pl : List (ℚ × ℚ)) : Prop :=
+  let S0 := (P.map fun p => p.1).sum
+  let S1 := (P.map fun p => p.1 * cw q r p.2).sum
+  let S2 := (P.map fun p => p.1 * cw q r p.2 ^ 2).sum
+  let S3 := (P.map fun p => p.1 * cw q r p.2 ^ 3).sum
+  let T0 := (Pl.map fun p => p.1).sum
+  let T1 := (Pl.map fun p => p.1 * cpl q r p.2).sum
+  let T2 := (Pl.map fun p => p.1 * cpl q r p.2 ^ 2).sum
+  let T3 := (Pl.map fun p => p.1 * cpl q r p.2 ^ 3).sum
+  S0 = q ^ 3 + q ^ 2 + q + 1 ∧ S1 = x ∧ S2 * (q ^ 2 + q) = x * (q ^ 2 + q + 1) - x ^ 2 ∧
+  T0 = q ^ 3 + q ^ 2 + q + 1 ∧ T1 = (q ^ 2 + q + 1) * x ∧ T2 = q ^ 2 * S2 + (q + 1) * x ^ 2 ∧
+  T3 = -q ^ 3 * S3 + q * (q ^ 2 + q + 1) * x + x ^ 3
+
+section trivial
+variable (q : ℚ) (hq : q ≠ 0) (hq1 : q + 1 ≠ 0)
+include hq hq1
+
+/-- r = 1, x = 1: the lines of a plane σ (k = 1 on σ, 0 elsewhere; σ has j = q, other planes j = 0). -/
+theorem triv_r1_x1 : SolidOK q 1 1 [(q ^ 2 + q + 1, 1), (q ^ 3, 0)] [(1, q), (q ^ 3 + q ^ 2 + q, 0)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- r = 1, x = 2: Star(P) ∪ Line(σ), P ∉ σ. -/
+theorem triv_r1_x2 :
+    SolidOK q 1 2 [(1, q), (q ^ 2 + q + 1, 1), (q ^ 3 - 1, 0)] [(q ^ 2 + q + 1, 1), (1, q), (q ^ 3 - 1, 0)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- r = 1, x = q²: complement of Star(P). -/
+theorem triv_r1_xq2 :
+    SolidOK q 1 (q ^ 2) [(1, 1 - q), (q ^ 3 + q ^ 2 + q, 1)] [(q ^ 2 + q + 1, q - 1), (q ^ 3, q)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- r = 1, x = q²+1: all lines. -/
+theorem triv_r1_all :
+    SolidOK q 1 (q ^ 2 + 1) [(q ^ 3 + q ^ 2 + q + 1, 1)] [(q ^ 3 + q ^ 2 + q + 1, q)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- r = 0, x = 0: the empty class. -/
+theorem triv_r0_x0 : SolidOK q 0 0 [(q ^ 3 + q ^ 2 + q + 1, 0)] [(q ^ 3 + q ^ 2 + q + 1, 0)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- r = 0, x = 1: Star(P). -/
+theorem triv_r0_x1 : SolidOK q 0 1 [(1, q), (q ^ 3 + q ^ 2 + q, 0)] [(q ^ 2 + q + 1, 1), (q ^ 3, 0)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- r = 0, x = q²: complement of Line(σ). -/
+theorem triv_r0_xq2 :
+    SolidOK q 0 (q ^ 2) [(q ^ 3, 1), (q ^ 2 + q + 1, 0)] [(1, 0), (q ^ 3 + q ^ 2 + q, q)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- r = 0, x = q²-1: complement of Star(P) ∪ Line(σ), P ∉ σ. -/
+theorem triv_r0_xq2m1 :
+    SolidOK q 0 (q ^ 2 - 1) [(1, 1 - q), (q ^ 2 + q + 1, 0), (q ^ 3 - 1, 1)]
+      [(1, 0), (q ^ 2 + q + 1, q - 1), (q ^ 3 - 1, q)] := by
+  simp only [SolidOK, cw, cpl, List.map, List.sum_cons, List.sum_nil]
+  refine ⟨by ring, ?_, ?_, by ring, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+end trivial
+
+/-! ### 5. Tables for q = 8 -/
+
+/-- Gavrilyuk–Metsch residues: `n` (mod q+1) is allowed for parameter `x` iff `C(x,2) + n(n-x) ≡ 0`. -/
+def allowed (q x n : ℕ) : Bool := ((x * (x - 1) / 2 + n * n + (q + 1) * x - n * x) % (q + 1) == 0)
+-- (we add (q+1)x to keep the natural-number subtraction exact: n ≤ q < q+1 ≤ ... and n*x ≤ (q+1)*x)
+
+/-- residues allowed for `x` -/
+def R (q x : ℕ) : List ℕ := (List.range (q + 1)).filter (allowed q x)
+
+/-- non-trivial parameters of PG(3,8) not excluded by Metsch and Gavrilyuk–Matkin, with complements -/
+def X8 : List ℕ := [22, 25, 27, 28, 29, 31, 34, 36, 37, 38, 40, 43]
+
+/-- trivial parameters with their plane residue -/
+def trivial8 (r : ℕ) : List ℕ := if r = 1 then [1, 2, 64, 65] else if r = 0 then [0, 1, 63, 64] else []
+
+/-- admissible solid parameters for residue `r` -/
+def S8 (r : ℕ) : List ℕ := (X8.filter fun x => (R 8 x).contains r) ++ trivial8 r
+
+theorem R8_table :
+    X8.map (R 8) = [[6, 7], [3, 4], [0, 3, 6], [0, 1], [1, 4, 7], [6, 7],
+                    [3, 4], [0, 3, 6], [0, 1], [1, 4, 7], [6, 7], [3, 4]] := by decide
+
+theorem S8_table :
+    (List.range 9).map S8 =
+      [[27, 28, 36, 37, 0, 1, 63, 64], [28, 29, 37, 38, 1, 2, 64, 65], [], [25, 27, 34, 36, 43],
+       [25, 29, 34, 38, 43], [], [22, 27, 31, 36, 40], [22, 29, 31, 38, 40], []] := by decide
+
+/-- The residues 2, 5, 8 admit no solid parameter, so a class of PG(4,8) has residue in {0,1,3,4,6,7}. -/
+theorem S8_empty : S8 2 = [] ∧ S8 5 = [] ∧ S8 8 = [] := by decide
+
+/-! #### Tables without the Gavrilyuk–Matkin list (only Metsch and the modular equality)
+
+Metsch: no non-trivial class with `2 < x ≤ q` or (complement) `q² + 1 - q ≤ x < q² - 1`; so for q = 8 the
+non-trivial parameters lie in `[9, 56]`, and by the modular equality `R 8 x` must be non-empty. -/
+
+/-- parameters of PG(3,8) allowed by Metsch's theorem and the modular equality alone -/
+def X8mod : List ℕ := (List.range 65).filter fun x => 9 ≤ x && x ≤ 56 && !(R 8 x).isEmpty
+
+theorem X8mod_eq : X8mod = [9, 10, 11, 13, 16, 18, 19, 20, 22, 25, 27, 28, 29, 31, 34, 36, 37, 38, 40, 43,
+    45, 46, 47, 49, 52, 54, 55, 56] := by decide
+
+/-- admissible solid parameters for residue `r`, without the Gavrilyuk–Matkin list -/
+def S8mod (r : ℕ) : List ℕ := (X8mod.filter fun x => (R 8 x).contains r) ++ trivial8 r
+
+theorem S8mod_table :
+    (List.range 9).map S8mod =
+      [[9, 10, 18, 19, 27, 28, 36, 37, 45, 46, 54, 55, 0, 1, 63, 64],
+       [10, 11, 19, 20, 28, 29, 37, 38, 46, 47, 55, 56, 1, 2, 64, 65], [],
+       [9, 16, 18, 25, 27, 34, 36, 43, 45, 52, 54], [11, 16, 20, 25, 29, 34, 38, 43, 47, 52, 56], [],
+       [9, 13, 18, 22, 27, 31, 36, 40, 45, 49, 54], [11, 13, 20, 22, 29, 31, 38, 40, 47, 49, 56], []] := by decide
+
+/-- Even without the Gavrilyuk–Matkin list, the residues 2, 5, 8 admit no solid parameter. -/
+theorem S8mod_empty : S8mod 2 = [] ∧ S8mod 5 = [] ∧ S8mod 8 = [] := by decide
+
+/-- The GM-based table is a sub-table of the unconditional one. -/
+theorem S8_sub_S8mod : ∀ r ∈ List.range 9, ∀ x ∈ S8 r, x ∈ S8mod r := by decide
+
+/-! #### Tables with seven of the eight Gavrilyuk–Matkin exclusions (x = 13 admitted) -/
+
+/-- parameters allowed when only the exclusions of x, 65 - x for x ∈ {9, 10, 11, 16, 18, 19, 20} are assumed -/
+def X8b : List ℕ := [13, 22, 25, 27, 28, 29, 31, 34, 36, 37, 38, 40, 43, 52]
+
+/-- `X8b` is exactly the Metsch/modular list `X8mod` without 9, 10, 11, 16, 18, 19, 20 and their complements -/
+theorem X8b_eq : X8b = X8mod.filter fun x => !([9, 10, 11, 16, 18, 19, 20, 56, 55, 54, 49, 47, 46, 45].contains x) := by
+  decide
+
+def S8b (r : ℕ) : List ℕ := (X8b.filter fun x => (R 8 x).contains r) ++ trivial8 r
+
+theorem S8b_table :
+    (List.range 9).map S8b =
+      [[27, 28, 36, 37, 0, 1, 63, 64], [28, 29, 37, 38, 1, 2, 64, 65], [], [25, 27, 34, 36, 43, 52],
+       [25, 29, 34, 38, 43, 52], [], [13, 22, 27, 31, 36, 40], [13, 22, 29, 31, 38, 40], []] := by decide
+
+theorem S8b_empty : S8b 2 = [] ∧ S8b 5 = [] ∧ S8b 8 = [] := by decide
+
+/-! ### 5b. Tables and sieve for q = 7 (only Metsch and the modular equality)
+
+Metsch: no non-trivial class with `2 < x ≤ 7` or (complement) `43 ≤ x < 48`; so for q = 7 the non-trivial
+parameters lie in `[8, 42]`, and by the modular equality `R 7 x` must be non-empty. -/
+
+/-- parameters of PG(3,7) allowed by Metsch's theorem and the modular equality -/
+def X7mod : List ℕ := (List.range 51).filter fun x => 8 ≤ x && x ≤ 42 && !(R 7 x).isEmpty
+
+theorem X7mod_eq : X7mod = [8, 9, 10, 13, 16, 17, 18, 21, 24, 25, 26, 29, 32, 33, 34, 37, 40, 41, 42] := by
+  decide
+
+/-- trivial parameters of PG(3,7) with their plane residue -/
+def trivial7 (r : ℕ) : List ℕ := if r = 1 then [1, 2, 49, 50] else if r = 0 then [0, 1, 48, 49] else []
+
+/-- admissible solid parameters for residue `r` in PG(4,7) -/
+def S7mod (r : ℕ) : List ℕ := (X7mod.filter fun x => (R 7 x).contains r) ++ trivial7 r
+
+theorem S7mod_table :
+    (List.range 8).map S7mod =
+      [[16, 17, 32, 33, 0, 1, 48, 49], [17, 18, 33, 34, 1, 2, 49, 50], [8, 13, 24, 29, 40],
+       [10, 13, 26, 29, 42], [9, 16, 25, 32, 41], [9, 18, 25, 34, 41], [8, 21, 24, 37, 40],
+       [10, 21, 26, 37, 42]] := by decide
+
+/-- Size sieve for q = 7 (θ₂ = 57 = 3 · 19): `57 ∣ D (8 - D)` iff `D ≡ 0, 8, 27, 38 (mod 57)`. -/
+theorem sieve7 (D : ℤ) : (57 : ℤ) ∣ D * (8 - D) ↔ (D % 57 = 0 ∨ D % 57 = 8 ∨ D % 57 = 27 ∨ D % 57 = 38) := by
+  rw [Int.dvd_iff_emod_eq_zero]
+  have hD : 57 * (D / 57) + D % 57 = D := Int.mul_ediv_add_emod D 57
+  have h0 : 0 ≤ D % 57 := Int.emod_nonneg _ (by norm_num)
+  have h1 : D % 57 < 57 := Int.emod_lt_of_pos _ (by norm_num)
+  generalize D / 57 = a at hD
+  generalize D % 57 = b at hD h0 h1 ⊢
+  have e : D * (8 - D) = b * (8 - b) + 57 * (8 * a - 57 * a * a - 2 * a * b) := by rw [← hD]; ring
+  rw [e, Int.add_mul_emod_self_left]
+  interval_cases b <;> decide
+
+/-- Size sieve for q = 8 (θ₂ = 73 is prime): `73 ∣ D (9 - D)` iff `D ≡ 0` or `D ≡ 9 (mod 73)`.
+With `D = 9C - 8r` this leaves 16 or 17 values of `C` for each residue `r`. -/
+theorem sieve8 (D : ℤ) : (73 : ℤ) ∣ D * (9 - D) ↔ (D % 73 = 0 ∨ D % 73 = 9) := by
+  rw [Int.dvd_iff_emod_eq_zero]
+  have hD : 73 * (D / 73) + D % 73 = D := Int.mul_ediv_add_emod D 73
+  have h0 : 0 ≤ D % 73 := Int.emod_nonneg _ (by norm_num)
+  have h1 : D % 73 < 73 := Int.emod_lt_of_pos _ (by norm_num)
+  generalize D / 73 = a at hD
+  generalize D % 73 = b at hD h0 h1 ⊢
+  have e : D * (9 - D) = b * (9 - b) + 73 * (9 * a - 73 * a * a - 2 * a * b) := by rw [← hD]; ring
+  rw [e, Int.add_mul_emod_self_left]
+  interval_cases b <;> decide
+
+/-- Combined with `theta2_dvd` (q = 8): for every class of PG(4,8), `D = (q+1)C` satisfies `D ≡ 0, 9 (mod 73)`. -/
+theorem sieve8_of_moment (D s : ℤ) (h : (8 ^ 2 + 8 + 1) * s = 8 * D * ((8 + 1) ^ 2 * (8 ^ 2 + 1) - D)) :
+    D % 73 = 0 ∨ D % 73 = 9 := by
+  have := theta2_dvd 8 D s h
+  norm_num at this
+  exact (sieve8 D).1 this
+
+
+/-- Combined with `theta2_dvd` (q = 7): for every class of PG(4,7), `D = (q+1)C` satisfies
+`D ≡ 0, 8, 27, 38 (mod 57)`. -/
+theorem sieve7_of_moment (D s : ℤ) (h : (7 ^ 2 + 7 + 1) * s = 7 * D * ((7 + 1) ^ 2 * (7 ^ 2 + 1) - D)) :
+    D % 57 = 0 ∨ D % 57 = 8 ∨ D % 57 = 27 ∨ D % 57 = 38 := by
+  have := theta2_dvd 7 D s h
+  norm_num at this
+  exact (sieve7 D).mp this
+
+/-! ### 7. Parameter tables for Theorem D (Section 7 of the paper) -/
+
+/-- parameters `q < x ≤ (q² + 1)/2` allowed by the modular equality (Table 5, second column) -/
+def XD (q : ℕ) : List ℕ := (List.range ((q * q + 1) / 2 + 1)).filter fun x => q < x && !(R q x).isEmpty
+
+theorem XD_table :
+    XD 4 = [5, 6, 7] ∧ XD 5 = [6, 8, 9, 10, 12, 13] ∧
+    XD 7 = [8, 9, 10, 13, 16, 17, 18, 21, 24, 25] ∧
+    XD 8 = [9, 10, 11, 13, 16, 18, 19, 20, 22, 25, 27, 28, 29, 31] ∧
+    XD 9 = [10, 12, 16, 17, 20, 21, 22, 25, 26, 30, 32, 36, 37, 40, 41] ∧
+    XD 11 = [13, 16, 17, 18, 21, 24, 25, 26, 29, 32, 33, 34, 37, 40, 41, 42, 45, 48, 49, 50, 53, 56,
+      57, 58, 61] := by decide
+
+/-- the residues `ν` of the eight excluded parameters of PG(3,8) (Table 4) and of `x = 18` in PG(3,7) -/
+theorem RD_table :
+    R 8 9 = [0, 3, 6] ∧ R 8 10 = [0, 1] ∧ R 8 11 = [1, 4, 7] ∧ R 8 13 = [6, 7] ∧ R 8 16 = [3, 4] ∧
+    R 8 18 = [0, 3, 6] ∧ R 8 19 = [0, 1] ∧ R 8 20 = [1, 4, 7] ∧ R 7 18 = [1, 5] := by decide
+
+/-- q = 9: non-trivial parameters allowed by Theorem D(c), with complements -/
+def X9D : List ℕ := [26, 30, 32, 36, 37, 40, 41, 42, 45, 46, 50, 52, 56]
+
+/-- Remark 11.2: with Theorem D(c), a class of PG(4,9) has residue 0, 1, 5 or 6 (trivial sections
+only occur for residues 0 and 1). -/
+theorem S9D_table :
+    X9D.filter (fun x => (R 9 x).contains 0) = [36, 40, 41, 45, 56] ∧
+    X9D.filter (fun x => (R 9 x).contains 1) = [26, 37, 41, 42, 46] ∧
+    X9D.filter (fun x => (R 9 x).contains 5) = [26, 30, 41, 45, 46, 50] ∧
+    X9D.filter (fun x => (R 9 x).contains 6) = [32, 36, 37, 41, 52, 56] ∧
+    ∀ r ∈ [2, 3, 4, 7, 8, 9], X9D.filter (fun x => (R 9 x).contains r) = [] := by decide
+
+end CLPG48
+
+
+=== LEAN SOURCE: lean/Segre/Moments.lean ===
+/-
+Counting identities of "Cameron--Liebler line classes of PG(n,7) and PG(n,8), n ≥ 4":
+Lemma 3.1 (global moments), Lemma 3.3 (plane moments inside a solid), Lemma 7.1(a), and the
+one projective-space count Mathlib supplies directly (a line has q + 1 points).
+
+Every statement is over `ℚ`.  The hypotheses are the tuple decompositions printed in the paper's
+proofs; the conclusions are the printed formulas.  Nothing here asserts the geometric hypotheses
+themselves: the incidence counts that produce the tuple decompositions are not in Mathlib at the
+pin, and the paper says so.
+-/
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.LinearAlgebra.Projectivization.Cardinality
+
+namespace CLPG48
+
+/-! ### Theta symbols -/
+
+/-- `θ₂ = q² + q + 1`, the number of points of a projective plane. -/
+def th2q (q : ℚ) : ℚ := q ^ 2 + q + 1
+
+/-- `θ₃ = q³ + q² + q + 1`, the number of points of a solid. -/
+def th3q (q : ℚ) : ℚ := q ^ 3 + q ^ 2 + q + 1
+
+/-- `θ₃ − θ₂ = q³`: the step that turns the plain second moment into the solid one. -/
+theorem th3q_sub_th2q (q : ℚ) : th3q q - th2q q = q ^ 3 := by
+  unfold th3q th2q; ring
+
+/-- `θ₂ − (q + 1) = q²`: the same step one dimension down, for the planes of a solid. -/
+theorem th2q_sub_succ (q : ℚ) : th2q q - (q + 1) = q ^ 2 := by
+  unfold th2q; ring
+
+/-! ### Lemma 3.1 (b): solid moments
+
+`Tᵢ = Σ_T x_T^i`.  The tuple decomposition of the paper's proof is
+`Tᵢ = θ₃ Sᵢ + θ₂ U_l + (q+1) U_pl + U_s`, with `U_l = θ₃(C − Sᵢ)` for `i ≥ 3` and `U_pl = 0` for
+`i ≤ 2`.  Each theorem takes that decomposition as its hypothesis and returns the printed
+formula. -/
+
+/-- Lemma 3.1(b), second moment: `Σ_T x_T² = q³ S₂ + θ₂ C²`. -/
+theorem global_solid_second (q C S2 Ul T2 : ℚ)
+    (hUl : Ul = C ^ 2 - S2)
+    (hT : T2 = th3q q * S2 + th2q q * Ul) :
+    T2 = q ^ 3 * S2 + th2q q * C ^ 2 := by
+  subst hT; subst hUl; unfold th3q th2q; ring
+
+/-- Lemma 3.1(b), third moment: `Σ_T x_T³ = α S₃ + θ₂θ₃ C + (q+1)(C³ − θ₃C)`,
+`α = θ₃ − θ₂θ₃ + (q+1)(θ₃ − 1)`. -/
+theorem global_solid_third (q C S3 T3 : ℚ)
+    (hT : T3 = th3q q * S3 + th2q q * (th3q q * (C - S3))
+        + (q + 1) * (C ^ 3 - S3 - th3q q * (C - S3))) :
+    T3 = (th3q q - th2q q * th3q q + (q + 1) * (th3q q - 1)) * S3
+        + th2q q * th3q q * C + (q + 1) * (C ^ 3 - th3q q * C) := by
+  subst hT; unfold th3q th2q; ring
+
+/-! ### Lemma 3.1 (c): plane moments
+
+`Pᵢ = Σ_π c(π)^i`, with `Pᵢ = ρ Sᵢ + θ₂ U_l + U_pl` and `ρ = (q²+1)θ₂`. -/
+
+/-- Lemma 3.1(c), second moment: `Σ_π c(π)² = (ρ − θ₂) S₂ + θ₂ C²`. -/
+theorem global_plane_second (q C S2 Ul P2 : ℚ)
+    (hUl : Ul = C ^ 2 - S2)
+    (hP : P2 = (q ^ 2 + 1) * th2q q * S2 + th2q q * Ul) :
+    P2 = ((q ^ 2 + 1) * th2q q - th2q q) * S2 + th2q q * C ^ 2 := by
+  subst hP; subst hUl; ring
+
+/-- Lemma 3.1(c), third moment: `Σ_π c(π)³ = β S₃ + θ₂θ₃ C + C³ − θ₃ C`,
+`β = ρ − θ₂θ₃ + θ₃ − 1`. -/
+theorem global_plane_third (q C S3 P3 : ℚ)
+    (hP : P3 = (q ^ 2 + 1) * th2q q * S3 + th2q q * (th3q q * (C - S3))
+        + (C ^ 3 - S3 - th3q q * (C - S3))) :
+    P3 = ((q ^ 2 + 1) * th2q q - th2q q * th3q q + th3q q - 1) * S3
+        + th2q q * th3q q * C + C ^ 3 - th3q q * C := by
+  subst hP; unfold th3q th2q; ring
+
+/-- Lemma 3.1(d): `Σ_T x_T⁴ − q Σ_π c(π)⁴ = γ S₄ + δ C + C⁴`, with `γ = q⁶` and
+`δ = −q³θ₃` — the paper prints `γ`, `δ` expanded; this is the same identity. -/
+theorem global_fourth (q C S4 T4 P4 Ul Upl Us : ℚ)
+    (hUl : Ul = th3q q * (C - S4))
+    (hP : P4 = (q ^ 2 + 1) * th2q q * S4 + th2q q * Ul + Upl)
+    (hUs : Us = C ^ 4 - S4 - Ul - Upl)
+    (hT : T4 = th3q q * S4 + th2q q * Ul + (q + 1) * Upl + Us) :
+    T4 - q * P4 = q ^ 6 * S4 + (-(q ^ 3) * th3q q) * C + C ^ 4 := by
+  subst hT; subst hUs; subst hP; subst hUl
+  unfold th3q th2q; ring
+
+/-! ### Lemma 3.3: the planes inside a solid
+
+A point of a solid lies in `θ₂` of its planes, a pair of distinct points in `q + 1`. -/
+
+/-- Lemma 3.3, plane second moment: `Σ_{π⊂T} c(π)² = q² S₂ + (q+1)x²`. -/
+theorem insolid_plane_second (q x S2 T2 : ℚ)
+    (hT : T2 = th2q q * S2 + (q + 1) * (x ^ 2 - S2)) :
+    T2 = q ^ 2 * S2 + (q + 1) * x ^ 2 := by
+  subst hT; unfold th2q; ring
+
+/-- Lemma 3.3, point second moment inside a solid: `(q²+q) S₂ = θ₂ x − x²`. -/
+theorem insolid_point_second (q x S2 : ℚ) (hq : q ≠ 0) (hq1 : q + 1 ≠ 0)
+    (h : S2 = (th2q q * x - x ^ 2) / (q ^ 2 + q)) :
+    (q ^ 2 + q) * S2 = th2q q * x - x ^ 2 := by
+  subst h
+  have hd : (q ^ 2 + q : ℚ) ≠ 0 := by
+    have : (q ^ 2 + q : ℚ) = q * (q + 1) := by ring
+    rw [this]; exact mul_ne_zero hq hq1
+  field_simp
+
+/-! ### Lemma 7.1(a): incident degrees -/
+
+/-- `u_P + w_π = x + (q+1) s(P,π)` from `u = (q²+q)c + x`, `w = (q+1)c'`, `s = qc + c'`. -/
+theorem pg3_incident_degree (q c cp x : ℚ) :
+    (q ^ 2 + q) * c + x + (q + 1) * cp = x + (q + 1) * (q * c + cp) := by ring
+
+/-! ### A line has `q + 1` points (Mathlib) -/
+
+/-- Every line of `PG(3,q)` — a two-dimensional `𝔽_q`-subspace — has `|𝔽_q| + 1` points.  This is
+the one projective-space cardinality Mathlib supplies directly; `θ₂` lines through a point and
+`θ₃` points of a solid are not available at the pin. -/
+theorem projectiveLine_card (K W : Type*) [Field K] [Fintype K]
+    [AddCommGroup W] [Module K W] [Finite W] (h : Module.finrank K W = 2) :
+    Nat.card (Projectivization K W) = Nat.card K + 1 := by
+  rw [Projectivization.card_of_finrank K W h]
+  simp [Finset.sum_range_succ, Nat.add_comm]
+
+end CLPG48
+
+
+=== LEAN SOURCE: lean/Segre/Farkas.lean ===
+/-
+Section 5 of "Cameron--Liebler line classes of PG(n,7) and PG(n,8), n ≥ 4": the soundness of a
+Farkas certificate, and the arithmetic step that turns Proposition 7.6 into Theorem D.
+
+The paper proves that a system has no non-negative real solution by exhibiting rational
+multipliers `y` with `yᵀA ≥ 0` and `yᵀb < 0` (its inequality (5.1) with every variable bound
+at `0 ≤ z`).  `farkas_sound` is that principle.  The 86 stored certificates of Proposition 7.6
+are checked by `pg3sys/check_gm.py` in exact rational arithmetic; they are not decoded in Lean.
+-/
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Matrix.Basic
+import Segre.CameronLieblerPG48
+
+open Finset
+
+namespace CLPG48
+
+/-- Farkas soundness for equalities with non-negative variables: if `yᵀA ≥ 0` componentwise and
+`yᵀb < 0`, then `Ax = b` has no solution with `x ≥ 0`. -/
+theorem farkas_sound {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m n ℚ) (b : m → ℚ) (y : m → ℚ)
+    (hw : ∀ j, 0 ≤ ∑ i, y i * A i j) (hb : (∑ i, y i * b i) < 0) :
+    ¬ ∃ x : n → ℚ, (∀ j, 0 ≤ x j) ∧ (∀ i, (∑ j, A i j * x j) = b i) := by
+  rintro ⟨x, hx, hAx⟩
+  have hkey : (∑ i, y i * b i) = ∑ j, x j * (∑ i, y i * A i j) := by
+    calc ∑ i, y i * b i = ∑ i, y i * ∑ j, A i j * x j := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [hAx i]
+      _ = ∑ i, ∑ j, y i * (A i j * x j) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.mul_sum]
+      _ = ∑ j, ∑ i, y i * (A i j * x j) := Finset.sum_comm
+      _ = ∑ j, x j * (∑ i, y i * A i j) := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          ring
+  have hnonneg : 0 ≤ ∑ j, x j * (∑ i, y i * A i j) :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (hx j) (hw j)
+  linarith
+
+/-- The same principle for a system with two-sided row bounds `l ≤ Az ≤ u` and variable bounds
+`λ ≤ z ≤ μ`, in the form the paper uses: positive multipliers on lower bounds, negative on upper
+bounds, and the resulting bound contradiction. -/
+theorem farkas_bounds_sound {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m n ℚ) (l u : m → ℚ) (lam mu : n → ℚ) (y : m → ℚ)
+    (hbox : (∑ j, (if 0 < ∑ i, y i * A i j then (∑ i, y i * A i j) * mu j
+                      else (∑ i, y i * A i j) * lam j))
+              < ∑ i, (if 0 < y i then y i * l i else y i * u i)) :
+    ¬ ∃ z : n → ℚ,
+        (∀ i, l i ≤ ∑ j, A i j * z j ∧ (∑ j, A i j * z j) ≤ u i) ∧
+        (∀ j, lam j ≤ z j ∧ z j ≤ mu j) := by
+  rintro ⟨z, hz, hzb⟩
+  have hsplit : (∑ i, y i * (∑ j, A i j * z j))
+      = ∑ j, z j * (∑ i, y i * A i j) := by
+    calc ∑ i, y i * (∑ j, A i j * z j) = ∑ i, ∑ j, y i * (A i j * z j) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.mul_sum]
+      _ = ∑ j, ∑ i, y i * (A i j * z j) := Finset.sum_comm
+      _ = ∑ j, z j * (∑ i, y i * A i j) := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          ring
+  -- lower bound for `yᵀAz` from the row bounds, upper bound from the variable bounds
+  have hlow : (∑ i, (if 0 < y i then y i * l i else y i * u i))
+      ≤ ∑ i, y i * (∑ j, A i j * z j) := by
+    refine Finset.sum_le_sum fun i _ => ?_
+    by_cases hy : 0 < y i
+    · simp only [hy, if_true]
+      exact mul_le_mul_of_nonneg_left (hz i).1 hy.le
+    · simp only [hy, if_false]
+      have : y i ≤ 0 := le_of_not_gt hy
+      exact mul_le_mul_of_nonpos_left (hz i).2 this
+  have hhigh : (∑ i, y i * (∑ j, A i j * z j))
+      ≤ ∑ j, (if 0 < ∑ i, y i * A i j then (∑ i, y i * A i j) * mu j
+              else (∑ i, y i * A i j) * lam j) := by
+    rw [hsplit]
+    refine Finset.sum_le_sum fun j _ => ?_
+    by_cases hj : 0 < ∑ i, y i * A i j
+    · simp only [hj, if_true]
+      calc z j * (∑ i, y i * A i j) = (∑ i, y i * A i j) * z j := by ring
+        _ ≤ (∑ i, y i * A i j) * mu j := mul_le_mul_of_nonneg_left (hzb j).2 hj.le
+    · simp only [hj, if_false]
+      have hw0 : (∑ i, y i * A i j) ≤ 0 := le_of_not_gt hj
+      calc z j * (∑ i, y i * A i j) = (∑ i, y i * A i j) * z j := by ring
+        _ ≤ (∑ i, y i * A i j) * lam j := mul_le_mul_of_nonpos_left (hzb j).1 hw0
+  exact not_lt_of_ge (le_trans hlow hhigh) hbox
+
+/-! ### Proposition 7.6 → Theorem D: the arithmetic of the parameter lists
+
+`XD q` is Table 5's second column: the parameters `q < x ≤ (q²+1)/2` allowed by the modular
+equality.  Proposition 7.6 refutes the excluded parameters listed in the paper; removing them
+gives exactly the list of Theorem D.  These four `decide` checks are the step from the
+proposition to the theorem; the proof of the proposition itself is the certificate computation. -/
+
+/-- Theorem D(a), arithmetic step: `q = 7`. -/
+theorem theoremD_7 :
+    (XD 7).filter (fun x => !([8, 9, 10, 13, 16, 17].contains x)) = [18, 21, 24, 25] := by
+  decide
+
+/-- Theorem D(b), arithmetic step: `q = 8`. -/
+theorem theoremD_8 :
+    (XD 8).filter (fun x => !([9, 10, 11, 13, 16, 18, 19, 20].contains x))
+      = [22, 25, 27, 28, 29, 31] := by
+  decide
+
+/-- Theorem D(c), arithmetic step: `q = 9`. -/
+theorem theoremD_9 :
+    (XD 9).filter (fun x => !([10, 12, 16, 17, 20, 21, 22, 25].contains x))
+      = [26, 30, 32, 36, 37, 40, 41] := by
+  decide
+
+/-- Theorem D(d), arithmetic step: `q = 11`. -/
+theorem theoremD_11 :
+    (XD 11).filter (fun x => !([13, 16, 17, 18, 21, 24, 25, 26, 29, 32, 33, 34].contains x))
+      = [37, 40, 41, 42, 45, 48, 49, 50, 53, 56, 57, 58, 61] := by
+  decide
+
+end CLPG48
+
+
+=== LEAN SOURCE: lean/Segre/Bridge.lean ===
+/-
+Layer-10 bridge module for "Cameron--Liebler line classes of PG(n,7) and PG(n,8), n ≥ 4".
+
+The executable tables of the paper (`R`, `S8b`, `S7mod`, `XD`) are lists computed by `decide`.
+These lemmas connect them to the mathematical objects they stand for: membership in the residue
+list `R q x`, and the soundness of the admissible-parameter tables (every parameter listed is
+either a trivial type of the given residue or is allowed by the Gavrilyuk--Metsch congruence).
+-/
+import Segre.CameronLieblerPG48
+
+namespace CLPG48
+
+/-- Membership in the executable residue list is the predicate `allowed`: `R q x` is exactly the
+range `0, …, q` filtered by it (the paper's `R_q(x) ⊆ ℤ/(q+1)`). -/
+theorem mem_R_iff (q x n : ℕ) (hn : n < q + 1) :
+    n ∈ R q x ↔ allowed q x n = true := by
+  simp [R, hn]
+
+/-- Every residue in `R q x` is `< q + 1`, i.e. the list really is a subset of `ℤ/(q+1)`. -/
+theorem mem_R_lt (q x n : ℕ) (h : n ∈ R q x) : n < q + 1 := by
+  simpa [R] using (List.mem_filter.mp h).1
+
+/-- Soundness of the `q = 8` table with `x = 13` admitted: every parameter listed for residue `r`
+is either one of the trivial types of that residue or satisfies the modular equality for `r`. -/
+theorem S8b_sound (r x : ℕ) (hx : x ∈ S8b r) :
+    x ∈ trivial8 r ∨ r ∈ R 8 x := by
+  simp only [S8b, List.mem_append, List.mem_filter] at hx
+  rcases hx with ⟨-, h2⟩ | h3
+  · exact Or.inr (List.contains_iff_mem.mp h2)
+  · exact Or.inl h3
+
+/-- The same for the `q = 7` table (Metsch and the modular equality only). -/
+theorem S7mod_sound (r x : ℕ) (hx : x ∈ S7mod r) :
+    x ∈ trivial7 r ∨ r ∈ R 7 x := by
+  simp only [S7mod, List.mem_append, List.mem_filter] at hx
+  rcases hx with ⟨-, h2⟩ | h3
+  · exact Or.inr (List.contains_iff_mem.mp h2)
+  · exact Or.inl h3
+
+/-- Table 5's parameters are the ones the modular equality allows: `x ∈ XD q` implies
+`q < x`, `x ≤ (q²+1)/2`, and `R q x` is non-empty. -/
+theorem XD_sound (q x : ℕ) (hx : x ∈ XD q) :
+    q < x ∧ x ≤ (q * q + 1) / 2 ∧ R q x ≠ [] := by
+  simp only [XD, List.mem_filter, List.mem_range] at hx
+  obtain ⟨hlt, hbody⟩ := hx
+  have hq : q < x := by
+    have := hbody
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at this
+    exact this.1
+  have hne : R q x ≠ [] := by
+    have h2 := hbody
+    simp only [Bool.and_eq_true, Bool.not_eq_true'] at h2
+    have h3 : (R q x).isEmpty = false := h2.2
+    simpa [List.isEmpty_eq_false_iff] using h3
+  refine ⟨hq, by omega, hne⟩
+
+end CLPG48
+
+
+=== LEAN SOURCE: lean/Check.lean ===
+import Segre
+
+/-! Axiom report for every declaration the paper cites.  Build: `lake build && lake env lean Check.lean`. -/
+open CLPG48
+#check @residue_lemma
+#check @point_lemma
+#check @second_moment_scaled
+#check @theta2_dvd
+#check @sieve8
+#check @sieve8_of_moment
+#check @sieve7
+#check @sieve7_of_moment
+#check @X7mod_eq
+#check @S7mod_table
+#check @triv_r1_x1
+#check @triv_r1_x2
+#check @triv_r1_xq2
+#check @triv_r1_all
+#check @triv_r0_x0
+#check @triv_r0_x1
+#check @triv_r0_xq2
+#check @triv_r0_xq2m1
+#check @R8_table
+#check @S8_table
+#check @S8_empty
+#check @X8b_eq
+#check @S8b_table
+#check @S8b_empty
+#check @X8mod_eq
+#check @S8mod_table
+#check @S8mod_empty
+#check @S8_sub_S8mod
+#check @XD_table
+#check @RD_table
+#check @S9D_table
+#check @th3q_sub_th2q
+#check @th2q_sub_succ
+#check @global_solid_second
+#check @global_solid_third
+#check @global_plane_second
+#check @global_plane_third
+#check @global_fourth
+#check @insolid_plane_second
+#check @insolid_point_second
+#check @pg3_incident_degree
+#check @projectiveLine_card
+#check @farkas_sound
+#check @farkas_bounds_sound
+#check @theoremD_7
+#check @theoremD_8
+#check @theoremD_9
+#check @theoremD_11
+#check @mem_R_iff
+#check @mem_R_lt
+#check @S8b_sound
+#check @S7mod_sound
+#check @XD_sound
+
+#print axioms residue_lemma
+#print axioms point_lemma
+#print axioms second_moment_scaled
+#print axioms theta2_dvd
+#print axioms sieve8
+#print axioms sieve8_of_moment
+#print axioms sieve7
+#print axioms sieve7_of_moment
+#print axioms X7mod_eq
+#print axioms S7mod_table
+#print axioms triv_r1_x1
+#print axioms triv_r1_x2
+#print axioms triv_r1_xq2
+#print axioms triv_r1_all
+#print axioms triv_r0_x0
+#print axioms triv_r0_x1
+#print axioms triv_r0_xq2
+#print axioms triv_r0_xq2m1
+#print axioms R8_table
+#print axioms S8_table
+#print axioms S8_empty
+#print axioms X8b_eq
+#print axioms S8b_table
+#print axioms S8b_empty
+#print axioms X8mod_eq
+#print axioms S8mod_table
+#print axioms S8mod_empty
+#print axioms S8_sub_S8mod
+#print axioms XD_table
+#print axioms RD_table
+#print axioms S9D_table
+#print axioms th3q_sub_th2q
+#print axioms th2q_sub_succ
+#print axioms global_solid_second
+#print axioms global_solid_third
+#print axioms global_plane_second
+#print axioms global_plane_third
+#print axioms global_fourth
+#print axioms insolid_plane_second
+#print axioms insolid_point_second
+#print axioms pg3_incident_degree
+#print axioms projectiveLine_card
+#print axioms farkas_sound
+#print axioms farkas_bounds_sound
+#print axioms theoremD_7
+#print axioms theoremD_8
+#print axioms theoremD_9
+#print axioms theoremD_11
+#print axioms mem_R_iff
+#print axioms mem_R_lt
+#print axioms S8b_sound
+#print axioms S7mod_sound
+#print axioms XD_sound

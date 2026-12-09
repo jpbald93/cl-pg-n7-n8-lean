@@ -1,0 +1,6 @@
+# Lean tree (from the unpacked deposit)
+cd lean && lake build && bash gate.sh && bash tests/tamper.sh
+
+# paper (house format)
+cd paper && python3 build_house_paper.py PAPER.md --date "9 December 2026" --tree ../lean --out paper.tex
+python3 check_paper_format.py PAPER.md --final --lean-tree ../lean --pdf paper.pdf

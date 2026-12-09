@@ -1,0 +1,135 @@
+# Pin change 015f9aa → 7f31cb2: comments only
+
+The second review round corrected stale section and table numbers in the Lean docstrings. Source
+files at the two commits were compared after removing every line comment (`--`) and block comment
+(`/- … -/`, nested) but nothing else; with comments removed the six files are byte-identical:
+
+```
+Segre/Bridge.lean            code-identical
+Segre/CameronLieblerPG48.lean code-identical
+Segre/Farkas.lean            code-identical
+Segre/Moments.lean           code-identical
+Segre.lean                   code-identical
+Check.lean                   code-identical
+```
+
+`git diff` between the two commits touches only text inside `/- … -/` and `--` comments: no
+declaration, statement, proof term or tactic line changed (checked mechanically: zero changed lines
+begin with a Lean keyword). The battery therefore transfers exactly — the kernel sees the same
+declarations — and `gate.sh` was re-run at `7f31cb2` (`lean/checks/evidence/gate_last.log`,
+2026-12-09 03:44:54 UTC, `PASS (53 declarations, standard axioms only)`).
+
+## The diff (`diff -ru`, `015f9aa` → `7f31cb2`)
+
+```diff
+diff -ru '--exclude=checks' verify_clpg78b/lean/Segre/Bridge.lean verify_clpg78c/lean/Segre/Bridge.lean
+--- verify_clpg78b/lean/Segre/Bridge.lean	2026-12-08 22:26:38.000000000 -0500
++++ verify_clpg78c/lean/Segre/Bridge.lean	2026-12-08 22:51:30.000000000 -0500
+@@ -37,7 +37,7 @@
+   · exact Or.inr (List.contains_iff_mem.mp h2)
+   · exact Or.inl h3
+ 
+-/-- Table 5's parameters are the ones the modular equality allows: `x ∈ XD q` implies
++/-- The parameters of Table 4's second column are the ones the modular equality allows: `x ∈ XD q` implies
+ `q < x`, `x ≤ (q²+1)/2`, and `R q x` is non-empty. -/
+ theorem XD_sound (q x : ℕ) (hx : x ∈ XD q) :
+     q < x ∧ x ≤ (q * q + 1) / 2 ∧ R q x ≠ [] := by
+diff -ru '--exclude=checks' verify_clpg78b/lean/Segre/CameronLieblerPG48.lean verify_clpg78c/lean/Segre/CameronLieblerPG48.lean
+--- verify_clpg78b/lean/Segre/CameronLieblerPG48.lean	2026-12-08 22:26:38.000000000 -0500
++++ verify_clpg78c/lean/Segre/CameronLieblerPG48.lean	2026-12-08 22:51:30.000000000 -0500
+@@ -262,7 +262,7 @@
+   interval_cases b <;> decide
+ 
+ /-- Size sieve for q = 8 (θ₂ = 73 is prime): `73 ∣ D (9 - D)` iff `D ≡ 0` or `D ≡ 9 (mod 73)`.
+-With `D = 9C - 8r` this leaves 16 or 17 values of `C` for each residue `r`. -/
++With `D = 9C = 9t - 8r` this leaves 16 sizes for each of residues 0 and 1 and 14 for each other allowed residue. -/
+ theorem sieve8 (D : ℤ) : (73 : ℤ) ∣ D * (9 - D) ↔ (D % 73 = 0 ∨ D % 73 = 9) := by
+   rw [Int.dvd_iff_emod_eq_zero]
+   have hD : 73 * (D / 73) + D % 73 = D := Int.mul_ediv_add_emod D 73
+@@ -290,9 +290,9 @@
+   norm_num at this
+   exact (sieve7 D).mp this
+ 
+-/-! ### 7. Parameter tables for Theorem D (Section 7 of the paper) -/
++/-! ### 7. Parameter tables for Theorem D (Section 6 of the paper) -/
+ 
+-/-- parameters `q < x ≤ (q² + 1)/2` allowed by the modular equality (Table 5, second column) -/
++/-- parameters `q < x ≤ (q² + 1)/2` allowed by the modular equality (Table 4, second column) -/
+ def XD (q : ℕ) : List ℕ := (List.range ((q * q + 1) / 2 + 1)).filter fun x => q < x && !(R q x).isEmpty
+ 
+ theorem XD_table :
+@@ -311,7 +311,7 @@
+ /-- q = 9: non-trivial parameters allowed by Theorem D(c), with complements -/
+ def X9D : List ℕ := [26, 30, 32, 36, 37, 40, 41, 42, 45, 46, 50, 52, 56]
+ 
+-/-- Remark 11.2: with Theorem D(c), a class of PG(4,9) has residue 0, 1, 5 or 6 (trivial sections
++/-- Remark 8.1: with Theorem D(c), a class of PG(4,9) has residue 0, 1, 5 or 6 (trivial sections
+ only occur for residues 0 and 1). -/
+ theorem S9D_table :
+     X9D.filter (fun x => (R 9 x).contains 0) = [36, 40, 41, 45, 56] ∧
+diff -ru '--exclude=checks' verify_clpg78b/lean/Segre/Farkas.lean verify_clpg78c/lean/Segre/Farkas.lean
+--- verify_clpg78b/lean/Segre/Farkas.lean	2026-12-08 22:26:38.000000000 -0500
++++ verify_clpg78c/lean/Segre/Farkas.lean	2026-12-08 22:51:30.000000000 -0500
+@@ -1,11 +1,11 @@
+ /-
+-Section 5 of "Cameron--Liebler line classes of PG(n,7) and PG(n,8), n ≥ 4": the soundness of a
+-Farkas certificate, and the arithmetic step that turns Proposition 7.6 into Theorem D.
++Section 4.1 of "Cameron--Liebler line classes of PG(n,7) and PG(n,8), n ≥ 4": the soundness of a
++Farkas certificate, and the arithmetic step that turns Proposition 6.6 into Theorem D.
+ 
+ The paper proves that a system has no non-negative real solution by exhibiting rational
+-multipliers `y` with `yᵀA ≥ 0` and `yᵀb < 0` (its inequality (5.1) with every variable bound
+-at `0 ≤ z`).  `farkas_sound` is that principle.  The 86 stored certificates of Proposition 7.6
+-are checked by `pg3sys/check_gm.py` in exact rational arithmetic; they are not decoded in Lean.
++multipliers `y` with `yᵀA ≥ 0` and `yᵀb < 0` (the certificate inequality of §4.1, every variable bound at `0 ≤ z`).
++`farkas_sound` is that principle.  The 79 certificates of Proposition 6.6, plus seven validation
++certificates, are checked by `pg3sys/check_gm.py` in exact rational arithmetic; they are not decoded in Lean.
+ -/
+ import Mathlib.Tactic.Linarith
+ import Mathlib.Tactic.Ring
+@@ -88,10 +88,10 @@
+         _ ≤ (∑ i, y i * A i j) * lam j := mul_le_mul_of_nonpos_left (hzb j).1 hw0
+   exact not_lt_of_ge (le_trans hlow hhigh) hbox
+ 
+-/-! ### Proposition 7.6 → Theorem D: the arithmetic of the parameter lists
++/-! ### Proposition 6.6 → Theorem D: the arithmetic of the parameter lists
+ 
+-`XD q` is Table 5's second column: the parameters `q < x ≤ (q²+1)/2` allowed by the modular
+-equality.  Proposition 7.6 refutes the excluded parameters listed in the paper; removing them
++`XD q` is Table 4's second column: the parameters `q < x ≤ (q²+1)/2` allowed by the modular
++equality.  Proposition 6.6 refutes the excluded parameters listed in the paper; removing them
+ gives exactly the list of Theorem D.  These four `decide` checks are the step from the
+ proposition to the theorem; the proof of the proposition itself is the certificate computation. -/
+ 
+diff -ru '--exclude=checks' verify_clpg78b/lean/Segre/Moments.lean verify_clpg78c/lean/Segre/Moments.lean
+--- verify_clpg78b/lean/Segre/Moments.lean	2026-12-08 22:26:38.000000000 -0500
++++ verify_clpg78c/lean/Segre/Moments.lean	2026-12-08 22:51:30.000000000 -0500
+@@ -1,6 +1,6 @@
+ /-
+ Counting identities of "Cameron--Liebler line classes of PG(n,7) and PG(n,8), n ≥ 4":
+-Lemma 3.1 (global moments), Lemma 3.3 (plane moments inside a solid), Lemma 7.1(a), and the
++Lemma 3.1 (global moments), Lemma 3.3 (plane moments inside a solid), Lemma 6.1(a), and the
+ one projective-space count Mathlib supplies directly (a line has q + 1 points).
+ 
+ Every statement is over `ℚ`.  The hypotheses are the tuple decompositions printed in the paper's
+@@ -105,7 +105,7 @@
+     rw [this]; exact mul_ne_zero hq hq1
+   field_simp
+ 
+-/-! ### Lemma 7.1(a): incident degrees -/
++/-! ### Lemma 6.1(a): incident degrees -/
+ 
+ /-- `u_P + w_π = x + (q+1) s(P,π)` from `u = (q²+q)c + x`, `w = (q+1)c'`, `s = qc + c'`. -/
+ theorem pg3_incident_degree (q c cp x : ℚ) :
+@@ -114,8 +114,8 @@
+ /-! ### A line has `q + 1` points (Mathlib) -/
+ 
+ /-- Every line of `PG(3,q)` — a two-dimensional `𝔽_q`-subspace — has `|𝔽_q| + 1` points.  This is
+-the one projective-space cardinality Mathlib supplies directly; `θ₂` lines through a point and
+-`θ₃` points of a solid are not available at the pin. -/
++the one projective-space cardinality Mathlib supplies directly; the incidence counts — `θ₂` lines
++through a point and `ρ` planes through a point in PG(4,q) — are not available at the pin. -/
+ theorem projectiveLine_card (K W : Type*) [Field K] [Fintype K]
+     [AddCommGroup W] [Module K W] [Finite W] (h : Module.finrank K W = 2) :
+     Nat.card (Projectivization K W) = Nat.card K + 1 := by
+```
