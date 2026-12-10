@@ -15,7 +15,7 @@ two, Metsch's theorem and the Gavrilyuk–Metsch modular equality —
 with an exact computation: for q = 7, 8, 9, 11 we show a non-trivial class of
 PG(3,q) has its parameter in a short list, with a rational Farkas certificate for each excluded Metsch or modular candidate. The PG(3,7) and PG(3,8) lists confirm with explicit certificates the
 exclusions Gavrilyuk and Matkin obtained with an uncertified integer program; the PG(3,9) and
-PG(3,11) lists were not found in the literature searched (§12). For q = 9, assuming Marshall's unrefereed computation that PG(3,9) has no set of type (2,5), every
+PG(3,11) lists were not found in the literature searched (§12). For q = 9, assuming Marshall's computation (2026) that PG(3,9) has no set of type (2,5), every
 Cameron–Liebler line class of PG(n,9), n ≥ 4, is trivial unless PG(3,9) realises a class with parameter 36 or 46 and one with 37 or 45
 (Theorem F); without it a class of PG(3,9) with parameter 32 remains (Theorem E). The surviving counting systems are
 cut down by a certified line–flag system. The reduction from PG(4,q) to integer feasibility problems is derived by hand and not certified; every claimed infeasibility is certified in exact rational arithmetic, and no
@@ -693,8 +693,8 @@ a line would have index sum 5β ∈ {0,9}, so no line can carry a point of index
 the 2501, respectively 2420, points of index −1 in 2 or 5 points: such a set would be a set of type
 (2,5) with respect to the lines of PG(4,9). By Tallini Scafati's theorem (1967) such sets exist only for
 $q$ an odd square and have exactly these two sizes in PG(4,9) (see also Kurz, Landjev, Pavese and
-Rousseva 2023); none is known, and Marshall (2026, not refereed) reports a computer proof that PG(3,9)
-has none. At (0,287820) and (0,309960) one solid H₀ contains no line of the class,
+Rousseva 2023); none is known, and Marshall (2026, not yet refereed) reports a computer proof that PG(3,9)
+has none; its computation is re-run independently in §11. At (0,287820) and (0,309960) one solid H₀ contains no line of the class,
 and the points of index 2 outside H₀ meet every line outside H₀ in 3 or 6 points — an affine set of
 type (3,6) in AG(4,9) = PG(4,9) \ H₀.
 
@@ -812,9 +812,9 @@ and `check_bounds.py` re-checks those bounds. The rest is as in the proof of The
 **Remark 9.1 (what remains for q = 9).** (1) Without Marshall's computation the parameter 32 remains: if
 $32\in A_9$, the line–flag system remains feasible at (5,325130) and (5,347270), also with the bound
 display; at both sizes the linear-programming solutions are the two-index configurations of Table 8, and a
-geometric realisation of either would be a set of type (2,5) of PG(4,9). Marshall's result is a computation that has not been refereed; an
-independent check of it, or a proof by hand that PG(3,9) has no set of type (2,5), would remove the
-Marshall assumption, leaving only the condition that PG(3,9) does not realise both 36 and 37, as in (2). (2) If
+geometric realisation of either would be a set of type (2,5) of PG(4,9). Marshall's note has not been refereed, but its computation has now been re-run
+independently (§11): the planar enumeration, all 174 cube refutations, the 1 224 split children and the 23 completeness formulas are UNSAT on an independent encoding and solver, with every proof checked by a separate checker. What remains unverified is the hand reduction from a set of type (2,5) to the case list and the reading of the formulas; a proof by hand that PG(3,9) has no set of type (2,5) would remove the
+Marshall assumption altogether, leaving only the condition that PG(3,9) does not realise both 36 and 37, as in (2). (2) If
 $36,37\in A_9$, the pairs (0,287820) and (0,309960) (and their complements) are not refuted: for
 $A=\{26,30,36,37\}$, at (0,287820) the line–flag system with the bound display is feasible, and stays
 feasible when, for every non-trivial solid parameter $x$, the whole system $\Pi_9(x,\nu)$, summed over
@@ -879,8 +879,8 @@ as in (c) for $r\in\{5,6\}$ over the window $-10\le a<b\le10$, which contains ev
 (`marshallPairs9_table`). `B_bound` is the conditional arithmetic consequence that all 7381 solids meeting
 $B$ in at least 92 points force $|B|\ge829$; `nine_points` is the numerical comparison $9\cdot820<7381$.
 
-**Theorem F.** Assume that PG(3,9) has no set of type (2,5) with respect to lines (Marshall 2026, not
-refereed). If $A_9$ does not contain both 36 and 37, then every Cameron–Liebler line class of PG($n$,9),
+**Theorem F.** Assume that PG(3,9) has no set of type (2,5) with respect to lines (Marshall 2026, whose
+computation is re-checked independently in §11). If $A_9$ does not contain both 36 and 37, then every Cameron–Liebler line class of PG($n$,9),
 $n\ge4$, is trivial; every Boolean degree-one function on $J_9(n',k)$ with $n'\ge5$ and
 $2\le k\le n'-2$ is trivial; and a Cameron–Liebler line class of AG($n$,9) is empty, the set of lines
 through a point, its complement, or the set of all lines.
@@ -1050,6 +1050,7 @@ default target.
 | linter | 0 warnings in 4 files |
 | layer 8 (satisfiability) | 42 of 63 certified, 21 unresolved, recorded as unresolved and not as passed |
 | independent check of the §9 machinery | `verification/q9_independent_check/`: 11 816 pairs, 468 bound certificates, 31 of 31 line–flag certificates, 13 of 13 controls; trivial classes of PG(4,q) for q = 2–5 and real classes of PG(3,q) for q = 3, 5, 7, 9 |
+| independent re-run of Marshall's computation | 2026-12-10 on two machines: second encoding (own geometry and totalizer encoder, independent of Marshall's code), kissat 4.0.4, DRAT proofs checked by drat-trim; 1 414 formulas — 167 monolithic cubes, 1 224 split children, 10 + 9 cover formulas, 4 planar-enumeration formulas — all UNSAT with every proof verified; the 7 split parents closed by their children and cover certificates; four cubes re-run on the other machine give identical formula hashes on Linux/x86-64 and macOS/arm64 |
 | layers 9–12 | 23 notions inventoried (layer 9), 3 bridged by name and 20 with a prose definition or a bridge the heuristic does not name-match (Section 10 and `LAYER10_BRIDGES.md`); the 19 cited anchors of §10 resolve (4 fully qualified, checked by the format checker; 15 shorthand `:NN`, checked by hand on the declaration line); nine review families; rounds 1–3 produced 212 findings, round 4 is recorded in `REVIEW_TRIAGE.md` |
 | layer 13 | blind re-formalisation: statement pairs compared |
 | layer 14 | every declaration against the sentence citing it |
@@ -1058,12 +1059,21 @@ default target.
 What was not re-run at the pin: the supplement's Python computations (they are the author's, and the
 deposit ships their logs and the exact checkers); `viprchk` (not built here — the stored viprchk logs are
 shipped and read); the CSDP/SCIP exact certificates beyond their stored checkers; the Filmus Lean tree
-(read, not rebuilt: different toolchain). Marshall's computation was not reproduced: the encoding
-regenerates bit-for-bit from its generator and the gadget and Hermitian controls pass, but a 30-minute
-CaDiCaL run on both instances returned UNKNOWN and kissat timed out. The Lean tree in this deposit was
+(read, not rebuilt: different toolchain). The Lean tree in this deposit was
 rebuilt from its own unpack
 (Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`): `lake build` 1489 jobs, exit 0; `gate.sh` PASS with 116
 constants swept and 23 axiom-free; and the tamper suite rejected 6 of 6 there.
+
+The computational content of Marshall's proof was re-run independently: a second encoding of the same
+case data — own geometry and totalizer encoder, independent of Marshall's code — solved with kissat 4.0.4, every
+DRAT proof checked by drat-trim. All 1 414 formulas are UNSAT with a verified proof: the 167 monolithic cube
+formulas, all 1 224 split children, the 10 level-1 and 9 level-2 completeness formulas and the 4 planar-enumeration
+completeness formulas; the seven split parents are closed by their children and cover certificates, as in the
+source. No LRAT file of Marshall's was used and no verdict of his was inherited; four cubes re-run on the other
+machine gave identical formula hashes on Linux/x86-64 and macOS/arm64. What is not machine-checked here is the
+hand reduction from a set of type (2,5) to the case list and the encoder semantics, which remain the argument of
+the cited note: the hypothesis of Theorem F stays a hypothesis, but it no longer rests on an unrefereed
+computation.
 
 Independent of this pipeline, the supplement's own validation suite (Section 10 of the author's draft,
 `V1`–`V8`) checks the systems against geometry and against known cases: every row of Σ_q on the eight
@@ -1109,7 +1119,7 @@ Cameron–Liebler papers, none for q = 8), Zenodo, and the general web.
 | Theorem C (q = 8) | not found |
 | Theorem D(c), (d) (q = 9, 11) | not found; Gavrilyuk–Matkin leave PG(3,9) open |
 | Theorem E (q = 9, conditional) and the line–flag system | not found; the reduction to PG(3,9), the bound display and the conditional statement were not found in the sources searched |
-| Theorem F (q = 9, on Marshall's computation) and the rows of Lemma 9.2 | not found; Marshall's computation (2026, not refereed) is cited, not reproduced here; an independent check of it, or a hand proof that PG(3,9) has no set of type (2,5), would remove that assumption and leave only the condition that 36 and 37 are not both realised |
+| Theorem F (q = 9, on Marshall's computation) and the rows of Lemma 9.2 | not found; Marshall's computation (2026, not yet refereed) is cited, and its computational content — the planar enumeration, the 174 cubes, the 1 224 children and the 23 completeness formulas — is re-run independently here (§11); a hand proof that PG(3,9) has no set of type (2,5) would remove the assumption and leave only the condition that 36 and 37 are not both realised |
 | Corollary 1.1, q = 7 part | follows from Theorem A and Filmus's propagation lemmas (formalised in `YuvalFilmus/grassmann-degree-one`) and from D'haeseleer–Ihringer–Mannaert–Storme; not new |
 | Corollary 1.1, q = 8 part | follows from Theorem C and the same propagation and affine results; not new |
 | the Lean arithmetic core | not found in Mathlib, PaperLib, atlas-lean, the Filmus tree, the AFP, HOL Light or Rocq |
@@ -1139,8 +1149,8 @@ submission. The Lean tree does not formalise the geometric statements, the syste
 checkers: it formalises the arithmetic they rest on, and Sections 1.3 and 10 say exactly which rows. The
 PG(4,9) analogue of Theorem C is not settled: §9 proves Theorem E, which is conditional on
 two facts about PG(3,9) — that it has no class with parameter 32 or 50, and that it does not realise both
-36 and 37 up to complement — and Theorem F, which replaces the first by Marshall's unrefereed computation
-that PG(3,9) has no set of type (2,5); Remark 9.1 records exactly which pairs remain if they fail; `q = 9`
+36 and 37 up to complement — and Theorem F, which replaces the first by Marshall's computation
+that PG(3,9) has no set of type (2,5), re-checked independently in §11; Remark 9.1 records exactly which pairs remain if they fail; `q = 9`
 otherwise means Theorem D(c).
 
 No priority is claimed anywhere. The contributions are the certificates, the two lists not found in
@@ -1206,7 +1216,7 @@ formalisation, the paper says so in its verification section. The inventory itse
 * A. K. Lenstra, H. W. Lenstra, Jr., L. Lovász, *Factoring polynomials with rational coefficients*,
   Math. Ann. 261 (1982) 515–534.
 * L. Marshall, *Computer-assisted proof that PG(3,9) has no set of type (2,5) with respect to lines*,
-  software release pg39-type25, doi:10.5281/zenodo.24451165 (2026); not refereed.
+  software release pg39-type25, doi:10.5281/zenodo.24451165 (2026); not yet refereed.
 * I. Matkin, *Cameron–Liebler line classes in PG(n,5)*, Trudy Inst. Mat. i Mekh. UrO RAN 24(2) (2018)
   158–172.
 * K. Metsch, *The non-existence of Cameron–Liebler line classes with parameter 2 < x ≤ q*, Bull. London

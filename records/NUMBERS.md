@@ -16,7 +16,7 @@ Every count in the paper, with the command that produced it. Pin
 | conclusions mutated | 248, 242 killed, 6 survived (classified vacuous or equivalent: five numeral changes on vacuous or equivalent bounds, one weakened true inequality) | `leancheck` run 2026-12-10 03:58 (63-theorem tree) |
 | contradiction probe | 0 contradictory, 24 consistent, 39 without hypotheses | `leancheck` run 2026-12-10 04:1x |
 | satisfiability | 42 of 63 certified, 21 unresolved | `leancheck` run 2026-12-10 03:58 |
-| PDF pages | 26 | `pdfinfo paper.pdf` (or the build's page count) |
+| PDF pages | 27 | `pdfinfo paper.pdf` (or the build's page count) |
 | paper tables | 10 captioned (Tables 1–10) plus 3 uncaptioned | `grep -c '^: ' PAPER.md` (10) |
 | independent check: (A, r, size) pairs | 11 816 examined, 11 288 sieved, 528 compared, 528 with the same solution space | `verification/q9_independent_check/run_everything.sh` (logs `compare_sigma9.txt`) |
 | independent check: bound certificates | 468 over 22 pairs (x, ν), all valid, identical pattern sets | same (`logs/pi_bounds_indep.txt`) |
@@ -32,6 +32,8 @@ Every count in the paper, with the command that produced it. Pin
 | q = 9 open pairs | 8 (r ∈ {0,5}) plus complements | `runs/q9`, paper §9 |
 | q = 9 line-flag certificates | 12 rows (two sets A × six pairs) | Table 9, `check_certs.py` |
 | q = 9 Marshall certificates | 7 rows (one per complementary pair) | Table 10, `check_certs.py`, `check_marshall.py` |
+| independent re-run of Marshall's computation | 1 414 formulas (167 cubes + 1 224 children + 19 cover + 4 planar), all UNSAT, every DRAT proof verified; 42.3 CPU-h | `verification/pg39_recheck/results_all.jsonl`, `PROOFCHECK.md` |
+| cross-machine formula hashes | 4 cubes re-run on the other machine, identical SHA-256 | same (`group = cross_check`) |
 | q = 9 (x,ν) bound pairs | 22 | `pi_bounds.py`, `check_bounds.py` |
 | lines / planes of PG(4,7), PG(4,8) | 140050, 304265 | paper §2; `(q^5-1)(q^4-1)/((q^2-1)(q-1))` |
 | θ₂, θ₃, θ₄, ρ for q = 7 | 57, 400, 2801, 2850 | paper §2 |

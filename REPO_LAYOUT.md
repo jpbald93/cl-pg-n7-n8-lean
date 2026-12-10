@@ -1,17 +1,17 @@
 # Repository layout versus the deposit archive
 
-This repository is the v1.2.1 deposit of *Cameron–Liebler line classes of PG(n,7) and PG(n,8)*,
+This repository is the v1.2.2 deposit of *Cameron–Liebler line classes of PG(n,7) and PG(n,8)*,
 with one difference forced by GitHub's limit of 100 MB per file. The authoritative archive is
 `Paper-CLPG78-deposit.zip`, attached to the release
-<https://github.com/jpbald93/cl-pg-n7-n8-lean/releases/tag/v1.2.1> and recorded in
+<https://github.com/jpbald93/cl-pg-n7-n8-lean/releases/tag/v1.2.2> and recorded in
 `DEPOSIT_ZIP.sha256`.
 
 Two files of the archive are too large to live in the repository tree:
 
 | in the archive | in this repository |
 |---|---|
-| `Paper-CLPG78-deposit.zip` (the archive itself, 124 MB) | the release asset only |
-| `supplement/supplement-v10.zip` (124 MB) | `supplement/supplement-v10.zip.part0` + `.part1` |
+| `Paper-CLPG78-deposit.zip` (the archive itself, 131 MB) | the release asset only |
+| `supplement/supplement-v10.zip` (130 MB) | `supplement/supplement-v10.zip.part0` + `.part1` |
 
 Reassemble the supplement with
 
@@ -31,4 +31,4 @@ sha256sum -c SHA256SUMS --quiet && echo OK
 
 `SHA256SUMS` here lists the repository's own files, with the two supplement parts in place of the
 supplement zip; the deposit archive is never listed in a manifest (the archive's own `SHA256SUMS`
-covers its unpack, including `supplement/supplement-v9.zip`).
+covers its unpack, including `supplement/supplement-v10.zip`).

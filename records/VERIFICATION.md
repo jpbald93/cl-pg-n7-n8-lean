@@ -23,11 +23,11 @@ core*. Pin
 | 12 | independent review, nine families | 212 findings from rounds 1–3, all applied, merged, or declined with a reason; the q = 9 round is Astra 47, Opus 22, Neon 12; the §9.3 round is recorded in `REVIEW_TRIAGE.md` §Round 4 | `REVIEW_TRIAGE.md`, `reviews/` |
 | 13 | blind re-formalisation and comparison | 8 statement pairs: 5 agreeing in content, 3 narrower in the tree (disclosed); of the 8 blind statements, 2 were themselves wrong where the paper is right | `LAYER13_COMPARISON.md`, `reviews/blind_statements.md` |
 | 14 | every declaration against the sentence citing it | 27 statement rows: 0 SAME, 11 WEAKER (each narrowed in the paper), 16 with no declaration (geometric, computational, or restatement) | `STATEMENT_SHEET.md` |
-| 15 | prior-art claims with locators | 10 claims, each with a locator; no priority claim; Marshall's theorem cited, not reproduced | `LAYER15_CLAIMS.md` |
+| 15 | prior-art claims with locators | 10 claims, each with a locator; no priority claim; Marshall's theorem cited, its computation re-run independently on 2026-12-10 (section below) | `LAYER15_CLAIMS.md` |
 
 ## Format gate
 
-`build_house_paper.py PAPER.md --date "10 December 2026" --tree lean --out paper.tex` → 26 pages,
+`build_house_paper.py PAPER.md --date "10 December 2026" --tree lean --out paper.tex` → 27 pages,
 page 1 title page OK (title, subtitle, author block, ORCID, date, abstract; no printed provenance
 paragraph). `check_paper_format.py PAPER.md --final --lean-tree lean --pdf paper.pdf` → checked after
 the final build; the abstract, section count, references and anchors are reported there.
@@ -57,17 +57,16 @@ linter 0, satisfiability 42 of 63 certified with 21 unresolved.
   certificates, the seven Theorem F certificates) were **not re-run** here; the deposit ships the
   author's package, its logs and its exact checkers. The paper's computational claims rest on those
   checkers, not on this pipeline.
-- Marshall's computation (`pg39-type25`) was **not reproduced**. Its encoding was regenerated
-  bit-for-bit from the author's generator and the gadget and Hermitian controls pass, but CaDiCaL returned
-  UNKNOWN after 30 minutes on both instances and kissat timed out, so the paper cites Marshall's result
-  as an unrefereed hypothesis and says so.
+- Marshall's computation is no longer in this list: it was re-run in full on 2026-12-10 (section below);
+  what the paper does not machine-check is the hand reduction from a set of type (2,5) to the case list
+  and the encoder semantics, so the hypothesis of Theorem F stays a hypothesis.
 - `viprchk` was not built; the stored viprchk logs are shipped and read.
 - The exact SCIP certificates were not re-checked beyond their stored checkers.
 - The Filmus Lean tree (`YuvalFilmus/grassmann-degree-one`) was **read, not rebuilt** (different
   toolchain).
 - Layer 8 has 21 unresolved statements; they are named in the battery report and counted as unresolved.
 - Publication of this build is the author's decision; the repository was published at v1.0.0/v1.1.0 on his
-  word and v1.2.0 on 10 December 2026; this build is v1.2.1 of the same decision.
+  word and v1.2.0 on 10 December 2026; this build is v1.2.2 of the same decision.
 
 ## Independent check of the q = 9 machinery (v1.2.1)
 
@@ -89,6 +88,28 @@ multiplier sits on. Re-run here on 10 December 2026 against the supplement shipp
 
 Not reached: the global rows of the line–flag system (no non-trivial class of PG(4,q) is known; re-derived by
 hand) and Marshall's assertion, which stays a hypothesis of Theorem F.
+
+## Independent re-run of Marshall's computation (v1.2.2)
+
+The computational content of Marshall's proof (`pg39-type25`) was re-run on 10 December 2026 on two
+machines (jack, 32 cores; the Mac mini, 18 cores) from a second encoding — own geometry and totalizer
+encoder, independent of Marshall's code — with kissat 4.0.4 and every DRAT proof checked by drat-trim.
+Records: `verification/pg39_recheck/PROOFCHECK.md` and `results_all.jsonl` (1 418 records, with each
+formula's SHA-256).
+
+| group | instances | result |
+|---|---|---|
+| monolithic cube formulas (incl. the 134 of the checking kit) | 167 | all UNSAT, every proof `s VERIFIED` |
+| split children | 1 224 | all UNSAT, every proof `s VERIFIED` |
+| level-1 and level-2 completeness (`cover1_*`, `cover2_*`) | 19 | all UNSAT, every proof `s VERIFIED` |
+| planar-enumeration completeness | 4 | all UNSAT, every proof `s VERIFIED` |
+
+The seven split parents (`A1_c04, A2_c01, A2_c04, A2_c05, A2_c17, C0_c15, C6_c08`) are closed by their
+children and `cover2_*`, as in the source, so all 174 cubes have a refutation re-proved here. Six of the
+seven were cloud timeouts in the source's own index; no verdict of Marshall's is inherited. Four cubes
+re-run on the other machine gave identical formula hashes on Linux/x86-64 and macOS/arm64. Cost: 16.9 h
+solving + 25.4 h checking CPU, about two hours of wall clock. What this does not cover is the hand
+reduction and the encoder semantics, which remain the cited note's argument.
 
 ## The deposit, checked from its own unpack
 
