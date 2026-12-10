@@ -139,3 +139,11 @@ Claim sheet frozen 2026-12-09T02:05Z; search closed 02:15Z; decision `REFRAME` s
 by Genspark, after the searches of `SCOUT.md` §0. No `.lean` file of the *pinned* tree is adopted before
 this line; the two extension drafts of 01:48–01:50Z are disclosed above and are admitted only under the
 rows E1–E10.
+
+## Addendum 2026-12-10 — v9 §9.3 adopted
+
+The author's v9 addition (Lemma 9.2, Theorem F, Table 10) was adopted after the same gate check. It does not
+change the verdict: Theorem A remains the author's published note, the PG(3,7)/PG(3,8) lists remain
+Gavrilyuk–Matkin's, and Theorem F is stated only under Marshall's unrefereed computation (2026), which is
+cited and not reproduced. No priority is claimed for any §9.3 statement. The q = 9 material is presented
+as a conditional strengthening of Theorem E, exactly as the SCOUT record requires.

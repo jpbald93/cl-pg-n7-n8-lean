@@ -10,7 +10,11 @@ Contents.
 5. q = 8 tables     : the residue sets R(x) of the Gavrilyuk–Metsch modular equality, the admissible solid
                       parameters S_r for every residue r (S_2 = S_5 = S_8 = ∅), and the sieve values of D.
 6. q = 9 tables     : the residues possible for PG(4,9) (S9D), the auxiliary three-case lists (S9E), the two
-                      lists used in Theorem E (S9F), and the mod-91 sieve (sieve9, sieve9_of_moment).
+                      lists used in Theorem E (S9F), the two lists used in Theorem F (S9G), and the mod-91
+                      sieve (sieve9, sieve9_of_moment).
+7. Marshall rows    : the arithmetic of Lemma 9.2 — the index sum modulo 3 on a line (line_sum_mod3), the
+                      two-index pairs and their admissible line types (lineTypes9, marshallPairs9), and the
+                      counting inequalities (B_bound, nine_points).
 -/
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -20,6 +24,7 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Algebra.BigOperators.Fin
 
 namespace CLPG48
 
@@ -367,5 +372,49 @@ theorem S9F_table :
     (S9 A4 0 = [36, 40, 41, 56] ∧ S9 A4 1 = [26, 41, 42, 46] ∧ S9 A4 5 = [26, 30, 41, 46] ∧ S9 A4 6 = [36, 41, 52, 56]) ∧
     (S9 A5 0 = [40, 41, 45, 56] ∧ S9 A5 1 = [26, 37, 41, 42] ∧ S9 A5 5 = [26, 30, 41, 45] ∧ S9 A5 6 = [37, 41, 52, 56]) ∧
     (∀ r ∈ [2, 3, 4, 7, 8, 9], S9 A4 r = [] ∧ S9 A5 r = []) := by decide
+
+/-- Theorem F, §9.3: the two hypotheses A ⊆ {26,30,32,36,40,41} and A ⊆ {26,30,32,37,40,41} (with complements);
+only residues 0, 1, 5, 6 remain. -/
+theorem S9G_table :
+    let A6 := [26, 30, 32, 36, 40, 41, 42, 46, 50, 52, 56]
+    let A7 := [26, 30, 32, 37, 40, 41, 42, 45, 50, 52, 56]
+    (S9 A6 0 = [36, 40, 41, 56] ∧ S9 A6 1 = [26, 41, 42, 46] ∧ S9 A6 5 = [26, 30, 41, 46, 50] ∧
+      S9 A6 6 = [32, 36, 41, 52, 56]) ∧
+    (S9 A7 0 = [40, 41, 45, 56] ∧ S9 A7 1 = [26, 37, 41, 42] ∧ S9 A7 5 = [26, 30, 41, 45, 50] ∧
+      S9 A7 6 = [32, 37, 41, 52, 56]) ∧
+    (∀ r ∈ [2, 3, 4, 7, 8, 9], S9 A6 r = [] ∧ S9 A7 r = []) := by decide
+
+/-- Lemma 9.2(b): for q = 9 the index sum of a line is r + 9χ, so the ten values k_P - r sum to 0 mod 3. -/
+theorem line_sum_mod3 (k : Fin 10 → ℤ) (r χ : ℤ) (h : ∑ i, k i = r + 9 * χ) :
+    (3 : ℤ) ∣ ∑ i, (k i - r) := by
+  rw [Finset.sum_sub_distrib, h]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  exact ⟨3 * χ - 3 * r, by push_cast; ring⟩
+
+/-- the numbers `t` of index-`a` points on a line of a solid all of whose points have index `a` or `b` -/
+def lineTypes9 (r a b : ℤ) : List ℕ := (List.range 11).filter fun t => a * t + b * (10 - t) = r ∨ a * t + b * (10 - t) = r + 9
+
+/-- pairs of indices in [-10, 10] — a window containing every admissible point index, since
+`0 ≤ 10k - r + x ≤ 91` with `0 ≤ x ≤ 91` forces `-9 ≤ k ≤ 10` — for which a solid with only these two
+indices would carry a set meeting every line in 2 or 5 points (or 5 or 8) (Lemma 9.2(c)) -/
+def marshallPairs9 (r : ℤ) : List (ℤ × ℤ) :=
+  ((List.range 21).flatMap fun i => (List.range 21).filterMap fun j =>
+    if i < j then some ((i : ℤ) - 10, (j : ℤ) - 10) else none).filter fun p =>
+      let T := lineTypes9 r p.1 p.2
+      T ≠ [] && (T.all (fun t => t = 2 || t = 5) || T.all (fun t => t = 5 || t = 8))
+
+theorem lineTypes9_marshall : lineTypes9 5 (-1) 2 = [2, 5] ∧ lineTypes9 6 0 3 = [5, 8] := by decide
+
+theorem marshallPairs9_table :
+    marshallPairs9 5 = [(-9, 4), (-9, 10), (-8, 9), (-7, 8), (-6, 7), (-5, 3), (-5, 6), (-3, 4),
+      (-2, 3), (-1, 2), (0, 1), (0, 7), (1, 3)] ∧
+    marshallPairs9 6 = [(-9, 3), (-7, 10), (-6, 9), (-5, 2), (-5, 8), (-4, 7), (-2, 5), (-1, 1),
+      (-1, 4), (-1, 7), (0, 3), (1, 2)] := by decide
+
+/-- Lemma 9.2(b): a solid meeting B meets it in at least 92 points; if every solid does, |B| ≥ 829. -/
+theorem B_bound (b : ℕ) (h : 92 * 7381 ≤ 820 * b) : 829 ≤ b := by omega
+
+/-- at most nine points outside a given set miss some solid: 9 · θ₃ < θ₄ for q = 9 -/
+theorem nine_points : 9 * 820 < 7381 := by norm_num
 
 end CLPG48

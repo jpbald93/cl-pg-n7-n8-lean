@@ -1,11 +1,11 @@
 ok   title block: final
 ok   no version token
-ok   abstract 348 words
+ok   abstract 350 words
 ok   14 numbered sections, numbering contiguous
 ok   29 references
 ok   AI statement: canonical sentences present in order
 ok   4 line anchors resolve to declarations
 ok   5 lean blocks quoted
-ok   pdf 23 pages
+ok   pdf 26 pages
 
 0 failure(s), 0 warning(s)

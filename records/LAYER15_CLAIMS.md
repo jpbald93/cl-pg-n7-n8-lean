@@ -14,3 +14,4 @@ gate (`GATE.md`, `SCOUT.md`) before the paper was framed.
 | no Lean formalisation of Cameron–Liebler material exists | GitHub code search (with and without language filter), PaperLib `d81ba30`, atlas-lean, Filmus tree, AFP, HOL Light, Rocq, Mizar | TRUE subject to `SCOUT.md` §4 |
 | the q = 9 and q = 11 lists were not found in the literature searched | arXiv `all:"Cameron-Liebler"` (33 papers), Zenodo, web | SEARCH OUTCOME, not a priority claim; subject to the coverage limits of §4 |
 | Marshall's (2,5) result in PG(3,9) is CL-adjacent, not a classification | `LeeMarshall1113/ai-math-results`, `results/pg39-type25/README.md` | TRUE |
+| Theorem F holds only under Marshall's unrefereed computation that PG(3,9) has no set of type (2,5) | Marshall, software release `pg39-type25` v1.0.1, doi:10.5281/zenodo.24451165 (2026); the paper prints "not refereed" and does not reproduce it | STATED AS A HYPOTHESIS, not a claim of this paper |

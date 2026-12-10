@@ -1,8 +1,8 @@
 # Cameron–Liebler line classes of PG(n,7) and PG(n,8): exact certificates and a Lean 4 arithmetic core
 
-*Final version, 2026-12-09. The prior-art gate returned REFRAME: Theorem A is the author's published
+*Final version, 2026-12-10. The prior-art gate returned REFRAME: Theorem A is the author's published
 note and the PG(3,7) and PG(3,8) parameter lists are Gavrilyuk–Matkin's. Numbers from the pinned commit
-`d2c9764c8760f6922532c18be47b742db61f2a5a`; layers 1–15 in the deposit.*
+`dbdce5293200405e237ee1fa189d4ccbf3fe834e`; layers 1–15 in the deposit.*
 
 ## Abstract
 
@@ -11,19 +11,18 @@ space of the point–line incidence matrix, equivalently a Boolean degree-one fu
 graph. For n ≥ 4 only the trivial examples are believed to exist.
 We prove that every Cameron–Liebler line class of PG(n,7) and of PG(n,8) with n ≥ 4 is trivial. About
 PG(3,q) the proof uses published theorems only — the classification of classes with parameter at most
-two, Metsch's theorem and the modular equality of Gavrilyuk and Metsch —
-together with an exact computation: for q = 7, 8, 9, 11 we show a non-trivial class of
-PG(3,q) has its parameter in an explicit short list, with a rational Farkas certificate for each excluded value. The PG(3,7) and PG(3,8) lists confirm, with explicit certificates, the
-exclusions that Gavrilyuk and Matkin obtained with an uncertified integer program; the PG(3,9) and
-PG(3,11) lists were not found in the literature searched (§12). For q = 9 the method goes further:
-unless PG(3,9) has a class with parameter 32, or classes realising both parameters 36 and 37 (up to
-complement), every Cameron–Liebler line class of PG(n,9), n ≥ 4, is trivial (Theorem E); the surviving
-counting systems are cut down by a line–flag system with certified infeasibility, and two surviving integer
-solutions would require sets of type (2,5). The reduction from PG(4,q) to integer feasibility problems, and the systems it produces, are derived
-by hand and not certified; every claimed infeasibility is certified in exact rational arithmetic, and no
+two, Metsch's theorem and the Gavrilyuk–Metsch modular equality —
+with an exact computation: for q = 7, 8, 9, 11 we show a non-trivial class of
+PG(3,q) has its parameter in a short list, with a rational Farkas certificate for each excluded Metsch or modular candidate. The PG(3,7) and PG(3,8) lists confirm with explicit certificates the
+exclusions Gavrilyuk and Matkin obtained with an uncertified integer program; the PG(3,9) and
+PG(3,11) lists were not found in the literature searched (§12). For q = 9, assuming Marshall's unrefereed computation that PG(3,9) has no set of type (2,5), every
+Cameron–Liebler line class of PG(n,9), n ≥ 4, is trivial unless PG(3,9) realises a class with parameter 36 or 46 and one with 37 or 45
+(Theorem F); without it a class of PG(3,9) with parameter 32 remains (Theorem E). The surviving counting systems are
+cut down by a certified line–flag system. The reduction from PG(4,q) to integer feasibility problems is derived by hand and not certified; every claimed infeasibility is certified in exact rational arithmetic, and no
 floating-point result enters a proof. The arithmetic core — the residue and index steps, the size
 sieve, the moment identities, the trivial-section and parameter tables, the soundness of a Farkas
-certificate and the q = 9 tables — is formalised in Lean 4 with Mathlib: 4 modules, 678 lines, 57 theorems (77 declarations), all on the three standard axioms or on none. Theorem A is proved in the author's earlier note (Bald 2026b); the proof here is
+certificate, the q = 9 tables and the arithmetic of the Marshall rows — is formalised in Lean 4 with
+Mathlib: 4 modules, 720 lines, 63 theorems (85 declarations), all on the three standard axioms or on none. Theorem A is proved in the author's earlier note (Bald 2026b); the proof here is
 independent of its parameter list, and no priority over the statement is claimed.
 
 ## 1. Introduction
@@ -84,11 +83,14 @@ carries the arithmetic core of the paper and nothing else. In order:
 * the eight trivial solid sections of Table 1, verified symbolically in q against the five in-solid
   identities of Lemma 3.3 and the point and plane totals (`triv_r1_x1` to `triv_r0_xq2m1`);
 * the parameter tables: `X7mod_eq`, `S7mod_table` (Table 2); `R8_table`, `S8_table`, `S8_empty` (the
-  table without x = 13); `X8mod_eq`, `S8mod_table`, `S8mod_empty`, `S8_sub_S8mod`, `X8b_eq`,
-  `S8b_table`, `S8b_empty` (Table 5, with x = 13 and 52 admitted); `XD_table` (the second column of
+  table without x = 13); `X8mod_eq`, `S8mod_table`, `S8mod_empty`, `S8_sub_S8mod` (the auxiliary Metsch/modular lists,
+  before the seven exclusions of Theorem D(b)), `X8b_eq`, `S8b_table`, `S8b_empty` (Table 5, with x = 13
+  and 52 admitted); `XD_table` (the second column of
   Table 4); `RD_table` (the residues of the eight q = 8 parameters and of (7,18), with R₇(18) = {1,5});
-  `S9D_table` (§9); and, for the q = 9 reduction, `S9E_table`, `S9F_table`, `sieve9`,
+  `S9D_table` (§9); and, for the q = 9 reduction, `S9E_table`, `S9F_table`, `S9G_table`, `sieve9`,
   `sieve9_of_moment` (§9);
+* the arithmetic of the Marshall rows of Lemma 9.2: `line_sum_mod3` (the index sum on a line modulo 3),
+  `lineTypes9` and `marshallPairs9` with their tables, `B_bound` and `nine_points` (§9.3);
 * the two coefficient lemmas `th3q_sub_th2q`, `th2q_sub_succ`, and the algebraic core of the moment
   identities: `global_solid_second`, `global_solid_third`,
   `global_plane_second`, `global_plane_third`, `global_fourth` for Lemma 3.1; `insolid_plane_second`,
@@ -103,24 +105,28 @@ carries the arithmetic core of the paper and nothing else. In order:
 
 ### 1.3 What is not formalised
 
-Theorem A, B, C, D, E and Corollary 1.1 are geometric or combinatorial statements about classes of PG(n,q);
-none of them is stated in Lean. Theorem E is represented only by the residue table `S9F_table` (with
-`S9E_table` the auxiliary three-case calculation) and the mod-91 sieve (`sieve9`, `sieve9_of_moment`); the line–flag system, the bound display
-and their certificates are not formalised. The counting identities of Section 3 are formalised only as the algebraic
-step from the tuple decompositions displayed in §10 to the printed formulas, so the first-moment counts that
-produce the decompositions are not in Mathlib. Eight numbered results are covered only in part:
+Theorem A, B, C, D, E, F and Corollary 1.1 are geometric or combinatorial statements about classes of PG(n,q);
+none of them is stated in Lean. Theorem E is represented only by the residue table `S9F_table` and the mod-91 sieve (`sieve9`,
+`sieve9_of_moment`), with `S9E_table` an auxiliary table not used in the proof; Theorem F adds the residue
+table `S9G_table` and the arithmetic of the rows of Lemma 9.2
+(`line_sum_mod3`, `lineTypes9_marshall`, `marshallPairs9_table`, `B_bound`, `nine_points`). The line–flag
+system, the bound display and their certificates are not formalised. The counting identities of Section 3 are formalised only as the algebraic
+step from the tuple decompositions stated and named in §10 to the printed formulas, so the first-moment counts that
+produce the decompositions are not in Mathlib. Ten numbered results are covered only in part:
 Lemma 2.2 (the congruence step, not the existence of r or the integrality of C + qr/(q+1)), Lemma 2.3
 (the algebra, not the range 0 ≤ n_P ≤ q+1), Lemma 3.1 (the conditioned moment identities, not the
 first-moment counts), Lemma 3.3 (the plane second moment and a rescaled point second moment, not the
 remaining identities), Lemma 3.5 (the arithmetic consequences of an assumed integer moment equation),
 and Lemma 6.1(a) (the final equality after substitution, not the three degree formulas). Theorem D is the
 seventh partial entry (the four list subtractions are formalised, the certificates are not); Theorem E is
-the eighth (the residue tables and the sieve, not the line–flag systems or their certificates); and the table
-row of §10.1 is partial in the same sense (the parameter tables, not the index-range columns or Table 6). Lemma 2.1,
+the eighth (the residue tables and the sieve, not the line–flag systems or their certificates);
+Theorem F is the ninth (the residue table and the arithmetic of the Marshall rows, not the geometric parts
+of the system); Lemma 9.2 is the tenth (the arithmetic only); and the table row of §10.1 is partial in the same sense: Tables 1, 2, 4 and 5 contribute their
+parameter columns only, and Tables 3 and 6–10 have no Lean counterpart. Lemma 2.1,
 Lemma 3.2, Definition 3.4 (the system Σ_q), Lemma 6.2, Definitions 6.3 and 6.4 (patterns and the system
-Π_q), Lemma 6.5 and Proposition 6.6 itself (79 stored Farkas certificates, plus seven validation
-certificates for q = 4 and q = 5, all checked by a Python program in exact rational arithmetic) have no
-Lean counterpart. Section 10 gives the statement-by-statement inventory and names every declaration that
+Π_q), Lemma 6.5, Proposition 6.6 itself (79 stored Farkas certificates, plus seven validation
+certificates for q = 4 and q = 5, all checked by a Python program in exact rational arithmetic), and the
+Remarks 9.1 and 9.4 have no Lean counterpart. Section 10 gives the statement-by-statement inventory and names every declaration that
 does exist.
 
 ## 2. Setup and statements
@@ -239,7 +245,7 @@ and, with sums over the θ₃ planes π ⊂ T,
 Σ_{π⊂T} c(π)³ = −q³ Σ_{P∈T} c_P³ + qθ₂x + x³.
 ```
 
-Proof. The first four are Lemma 3.1(a) in PG(3,q) and PG(2,q). For the others expand c(π)^i over tuples
+Proof. The first four are the same Boolean second-moment argument in PG(3,q) and PG(2,q). For the others expand c(π)^i over tuples
 of points of T: a point of T lies in θ₂ planes of T, two points in q+1 planes, three non-collinear points
 in one; and in T, Σ_{ℓ⊂T} χ(ℓ)³ = Σ_{ℓ⊂T} χ(ℓ) = θ₂x gives the sum over line-spanning triples,
 θ₂(x − Σ_{P∈T} c_P³).
@@ -281,7 +287,8 @@ then L is trivial. (b) If some solid section is non-trivial, then Σ_q(r,S_r,|L|
 *Proof of Theorem B(b).* Let n_k be the number of points of index k, N_x the number of solids with
 parameter x, M_j the number of planes of type j, and a_{k,x}, b_{k,j}, e_{x,j} the numbers of incident
 pairs (point, solid), (point, plane), (plane, solid) of the given types. By Lemmas 2.3, 3.1, 3.2, 3.3
-and Table 1 these satisfy Σ_q(r,S,|L|), and a_{k,x} = 0, b_{k,j} = 0 outside the ranges of Lemma 2.3.
+and Table 1 these satisfy Σ_q(r,S,|L|), with a_{k,x} and b_{k,j} vanishing outside the ranges of
+Definition 3.4 and Lemma 2.3.
 Every solid parameter lies in S_r = {x : r ∈ R_q(x)}, where R_q(x) ⊆ {0,…,q} is the set of residues for
 which the signed congruence of Gavrilyuk and Metsch holds at x (computed by the executable `R`), by the
 modular equality applied to the solid
@@ -412,9 +419,9 @@ Lean theorems `X7mod_eq` and `S7mod_table` compute its parameter column, not its
 
 Of the 2802 pairs, the sieve removes 2604; a single Farkas certificate refutes 182; two, (2,36100) and
 (7,103950), are refuted by small branch-and-bound trees with Farkas leaves; and the remaining fourteen
-have feasible LP relaxations and are refuted by the lattice step. For (2,66900) and (7,73150) the
-equations have no integer solution at all: a rational vector y with 34, respectively 40, non-zero
-entries has yA integral and yb not. For the other twelve the lattice has dimension 25 or 30, and the
+have feasible LP relaxations. Two of them, (2,66900) and (7,73150), have no integer solution at all:
+a rational vector y with 34, respectively 40, non-zero entries has yA integral and yb not. For the other
+twelve the lattice has dimension 25 or 30, and the
 branch and bound needs 1 to 13 nodes and at most 4 seconds; the VIPR certificates have 20 to 80 KB.
 `check_certs.py` re-checks the refutation of every one of the 2802 pairs, and with `VIPRCHK` set it also
 runs `viprchk` and the problem comparison itself.
@@ -699,17 +706,20 @@ $$\sum_{P\in \ell} k_P \;=\; r + q\,\chi_L(\ell).$$
 A line type is a multiset $t$ of $q+1$ admissible indices with sum $r+q\chi$, $\chi\in\{0,1\}$ (for
 $\chi=1$ all $\sigma_k\ge 1$; for $\chi=0$ all $\sigma_k\le\theta_3-1$). Let $\ell$ have type $t$ and let
 $T\supset\ell$ be a solid with parameter $x$. In the class $L\cap\mathrm{Line}(T)$ of $T$ the point $P$
-has degree $(q+1)k_P-r+x$ and the plane $\pi$ has degree $(q+1)j_\pi+r$ (Lemma 2.3). Comparing with the degree formulas of Lemma 2.3, the pattern of $\ell$ in $T$ (Section 6) has
+has degree $(q+1)k_P-r+x$ (the solid-degree formula of §2 with Lemma 2.3) and the plane $\pi$ has degree
+$(q+1)j_\pi+r$ (Lemma 2.3 and the definition of the plane type $j_\pi$). The pattern of $\ell$ in $T$ (the equations of Lemma 6.2) has
 $\alpha_i=k_i-\min t$ and $\beta_\pi=((q+1)j_\pi+r-\chi-A)/(q+1)$ for the $q+1$ planes $\pi$ of $T$
-through $\ell$, where $A=\sum\alpha_i$; conditions (P2) and (P3) of Lemma 6.2 hold by the index-sum
-identity, with $\sum_\pi\beta_\pi=B:=(q+1)\min t-r+x-\chi$ and $\sum_\pi\beta_\pi^2=:B_2$.
+through $\ell$, where $A=\sum\alpha_i$. Condition (P2) holds by the index-sum identity, with
+$\sum_\pi\beta_\pi=B:=(q+1)\min t-r+x-\chi$; condition (P3) is an independent constraint, and it fixes
+the value $\sum_\pi\beta_\pi^2=:B_2$ used in the system.
 
 We add to $\Sigma_q(r,S,L)$ the unknowns $\ell_t$ (lines of type $t$), $\mu_{t,x}$ (pairs: line of type
 $t$, solid of parameter $x$ through it), $\lambda_{t,j}$ (pairs: line, plane of type $j$ through it) and
 $\nu_{t,x,j}$ (flags line $\subset$ plane $\subset$ solid), restricted to the combinations allowed by
 Lemma 2.3 and by $0\le\beta\le q-\max\alpha$, $B\ge 0$, $B_2\in\mathbb{Z}_{\ge 0}$. Write
-$s_t=\sum_{k\in t}m_k(t)\sigma_k-(q+1)\chi$ for the number of class lines other than $\ell$ that meet a
-line of type $t$, and $m_k(t)$ for the multiplicity of $k$ in $t$. The equations are
+$s_t=\sum_{k}m_k(t)\sigma_k-(q+1)\chi$, the sum over the distinct admissible indices $k$ and their
+multiplicities $m_k(t)$ in $t$, for the number of class lines other than $\ell$ that meet a line of type
+$t$. The equations are
 
 $$\sum_{\chi(t)=1}\ell_t = L,\qquad \sum_{\chi(t)=0}\ell_t = \#\text{lines}-L,$$
 
@@ -737,7 +747,7 @@ $$\sum_t \nu_{t,x,j} = \theta_2 e_{x,j},\qquad \sum_{\chi=1}\nu_{t,x,j} = ((q+1)
 The equation for $\sum_x \theta_2 x\,\mu_{t,x}$ counts the pairs (line $m$ of the class, solid through
 $\ell$ and $m$): $\theta_2$ solids for $m=\ell$, $q+1$ if $m$ meets $\ell$, one if $m$ is skew to
 $\ell$. The equation for $\sum_j((q+1)j+r)\lambda_{t,j}$ counts the class lines in the planes through
-$\ell$. We call the result the line–flag system. For $q=9$ it has 20 000 to 35 000 unknowns.
+$\ell$. We call the result the line–flag system. For $q=9$ the instances reported in Tables 9 and 10 have 29 000 to 43 000 unknowns.
 
 Every solid section with parameter $x$ is a class of PG(3,9) with residue $\nu=(x-r)\bmod 10$, in which a
 point of index $k$ has degree $u=10k-r+x$ and a plane of type $j$ has degree $w=10j+r$. Hence the
@@ -787,26 +797,125 @@ and `check_bounds.py` re-checks those bounds. The rest is as in the proof of The
 | {26,30,37} | (1, 305942) | 38629 | 42168 | 25639 | 1774 |
 | {26,30,37} | (1, 306762) | 37737 | 41191 | 23949 | 1527 |
 
-: Farkas certificates for the line–flag system with the bound display at the open pairs, for the two sets A of Theorem E: unknowns, equations with a non-zero multiplier, support, and the largest multiplier after scaling to coprime integers (SoPlex in exact rational mode).
+: Farkas certificates for the line–flag system with the bound display at the open pairs, for the two sets A of Theorem E: unknowns, total equations, equations with a non-zero multiplier (support), and the bit length of the largest multiplier after scaling to coprime integers (SoPlex in exact rational mode).
 
-**Remark 9.1 (what remains for q = 9).** (1) If $32\in A_9$, the line–flag system remains feasible at
-(5,325130) and (5,347270), also with the bound display; at both sizes the linear-programming solutions
-are the two-index configurations of Table 8, that is, sets of type (2,5) of PG(4,9). (2) If
+**Remark 9.1 (what remains for q = 9).** (1) Without Marshall's computation the parameter 32 remains: if
+$32\in A_9$, the line–flag system remains feasible at (5,325130) and (5,347270), also with the bound
+display; at both sizes the linear-programming solutions are the two-index configurations of Table 8, and a
+geometric realisation of either would be a set of type (2,5) of PG(4,9). Marshall's result is a computation that has not been refereed; an
+independent check of it, or a proof by hand that PG(3,9) has no set of type (2,5), would remove the
+Marshall assumption, leaving only the condition that PG(3,9) does not realise both 36 and 37, as in (2). (2) If
 $36,37\in A_9$, the pairs (0,287820) and (0,309960) (and their complements) are not refuted: for
 $A=\{26,30,36,37\}$, at (0,287820) the line–flag system with the bound display is feasible, and stays
 feasible when, for every non-trivial solid parameter $x$, the whole system $\Pi_9(x,\nu)$, summed over
-the solids with parameter $x$, is added and coupled with the line types (`pi_embed.py`). The integer
-solutions of $\Sigma_9$ there consist of a solid $H_0$ without lines and an affine set of type (3,6) in
-AG(4,9). (3) On the PG(3,9) side, $\Pi_9(26,1)$ has an integer solution (found by bound tightening,
+the solids with parameter $x$, is added and coupled with the line types (`pi_embed.py`). Any geometric
+realisation of the integer solutions of $\Sigma_9$ there would consist of a solid $H_0$ without lines and
+an affine set of type (3,6) in AG(4,9). (3) On the PG(3,9) side, $\Pi_9(26,1)$ has an integer solution (found by bound tightening,
 lattice reformulation and branch and bound as in §4.2, `pi9_intsol2.py`, checked row by row); excluding
 26 needs more than $\Pi_9$, and we have not run this for 30, 32, 36, 37. Whether PG(3,9) has classes
 with these parameters is open, as far as we know. (4) Moment-matrix cuts,
 $\sum_T(v_0+\sum_k v_k p_k(T))^2\ge 0$, are violated by the linear-programming solutions at these pairs,
 but a cutting-plane loop with exact solves did not converge in the time we spent.
 
-### 9.3 The case q = 5
+### 9.3 Using Marshall's computation
 
-**Remark 9.2.** For q = 5, admitting the parameters 10 and 13 (and their complements) for solid sections,
+We now admit the parameter 32. Three further facts about the solid sections give linear rows that can be
+added to the line–flag system.
+
+**Lemma 9.2.** Let $L$ be a class of PG(4,9) with residue $r$, and let $X$ be a set of parameters containing
+the parameters of all classes of PG(3,9).
+
+* **(a)** *Neighbouring parameters.* Let $T$ be a solid with parameter $x$. If a point $P$ of $T$ lies on no
+  line of $L\cap\mathrm{Line}(T)$, or no line of the section is contained in a plane $\pi$ of $T$, then
+  $x+1\in X$; if all 91 lines of $T$ through a point, or all lines of $T$ in a plane, are in $L$, then
+  $x-1\in X$.
+* **(b)** *Indices modulo 3.* Every line $\ell$ satisfies $\sum_{P\in\ell}(k_P-r)\equiv0\pmod 3$. Hence the
+  set $B=\{P:k_P\not\equiv r\pmod 3\}$ meets no line in exactly one point, and it meets every solid in $0$
+  or at least $92$ points.
+* **(c)** *Two indices.* Let $a<b$ be indices such that the integers $t\in[0,10]$ with
+  $at+b(10-t)\in\{r,r+9\}$ form a non-empty subset of $\{2,5\}$ or of $\{5,8\}$. If Marshall's assertion
+  holds, no solid has all its points of index $a$ or $b$. Both values occur only for $(a,b)=(-1,2)$ if
+  $r=5$ (with $t\in\{2,5\}$) and $(a,b)=(0,3)$ if $r=6$ (with $t\in\{5,8\}$); for the other such pairs
+  (`marshallPairs9_table`) a single value of $t$ is admissible, and for them the conclusion holds without
+  Marshall's assertion.
+
+*Proof.* (a) $\mathrm{Star}(P)$ and $\mathrm{Line}(\pi)$ are classes with parameter 1 in $T$. If no line of the
+section passes through $P$ (or none is contained in $\pi$), the union of the section with
+$\mathrm{Star}(P)$ (or with $\mathrm{Line}(\pi)$) is a class of $T$ with parameter $x+1$; if the section
+contains $\mathrm{Star}(P)$ or $\mathrm{Line}(\pi)$, the difference is a class with parameter $x-1$. (b) By the line identity of §9.1, $\sum_{P\in\ell}k_P=r+9\chi_L(\ell)\equiv r$, and $\ell$
+has $10\equiv1\pmod 3$ points, so the values $k_P-r$ on a line sum to $0$ modulo 3, and a line cannot
+contain exactly one point of $B$. If $P\in B\cap T$, each of the 91 lines of $T$ through $P$ contains a
+further point of $B$, and these points are distinct. (c) Suppose every point of $T$ has index $a$ or $b$,
+and let $K$ be the set of points of index $a$ (if the values lie in $\{2,5\}$) or of index $b$ (if they lie
+in $\{5,8\}$). By the line identity every line of $T$ meets $K$ in 2 or 5 points. A set meeting every line
+of PG(3,9) in the same number $m$ of points has $m\in\{0,10\}$ — count the lines through a point of the set
+and through a point outside it — so both values occur and $K$ is a set of type (2,5) of
+$T\cong\mathrm{PG}(3,9)$, which does not exist by Marshall's assertion. If only one value of $t$ is
+admissible, the same count gives a contradiction without Marshall's assertion. $\blacksquare$
+
+In the unknowns of the line–flag system, (a) says that $a_{k,x}=0$ if $10k-r+x=0$ and $x+1\notin X$, or if
+$10k-r+x=91$ and $x-1\notin X$, and the same for $e_{x,j}$ with the plane degree $10j+r$. For each pair
+$(a,b)$ as in (c) and each solid parameter $x$, (c) gives
+
+$$\sum_{k\notin\{a,b\}}a_{k,x}\ \ge\ N_x,$$
+
+and if moreover $a\equiv b\equiv r\pmod 3$, a solid that misses $B$ has all its indices congruent to $r$,
+so by (b) and (c)
+
+$$\sum_{k\not\equiv r}a_{k,x}+92\sum_{k\equiv r,\ k\notin\{a,b\}}a_{k,x}\ \ge\ 92\,N_x.$$
+
+Lean checks the arithmetic of (b) and (c): `line_sum_mod3`, `lineTypes9_marshall`, and the list of pairs
+as in (c) for $r\in\{5,6\}$ over the window $-10\le a<b\le10$, which contains every admissible index
+(`marshallPairs9_table`). `B_bound` is the conditional arithmetic consequence that all 7381 solids meeting
+$B$ in at least 92 points force $|B|\ge829$; `nine_points` is the numerical comparison $9\cdot820<7381$.
+
+**Theorem F.** Assume that PG(3,9) has no set of type (2,5) with respect to lines (Marshall 2026, not
+refereed). If $A_9$ does not contain both 36 and 37, then every Cameron–Liebler line class of PG($n$,9),
+$n\ge4$, is trivial; every Boolean degree-one function on $J_9(n',k)$ with $n'\ge5$ and
+$2\le k\le n'-2$ is trivial; and a Cameron–Liebler line class of AG($n$,9) is empty, the set of lines
+through a point, its complement, or the set of all lines.
+
+*Proof.* The hypothesis means $A_9\subseteq\{26,30,32,36\}$ or $A_9\subseteq\{26,30,32,37\}$. For each of
+these two sets $A$, with the parameters $A\cup\{0,1,2,40,41,80,81,82\}$ and their complements as the set
+$X$ of Lemma 9.2 (including the six trivial parameters),
+the residues other than 0, 1, 5, 6 are impossible, and $S_0$ and $S_1$ are the same as for
+$A\setminus\{32\}$ (`S9G_table`, `S9F_table`); so for $r\in\{0,1\}$ the proof of Theorem E applies, with
+the certificates of Table 9. For $r\in\{5,6\}$ the sieve, Farkas certificates and small trees refute all
+sizes except $(5,L)$ with $L\in\{325130,336610,347270\}$, for $\{26,30,32,37\}$ also $L=335790$, and the
+complementary pairs $(6,605242-L)$. Table 10 lists Farkas certificates, for the line–flag system with the
+bound display and the rows of Lemma 9.2, at one pair of each complementary pair; the others follow by
+complementation. At $(5,336610)$ for $\{26,30,32,36\}$ we used, instead of
+$\sum_{k\notin\{a,b\}}a_{k,x}\ge N_x$, the single row $\sum_{k\notin\{-1,2\}}n_k\ge10$: if at most nine
+points had an index other than $-1$ or $2$, some solid would contain none of them, as $9\cdot820<7381$
+(`nine_points`), against Lemma 9.2(c). As in §9.2, `check_certs.py` rebuilds every system, recomputes the
+extra rows (`check_marshall.py`) and re-checks all certificates, and lists the pairs whose certificates
+use Marshall's computation. The rest is as in the proof of Theorem A. $\blacksquare$
+
+| $A$ | $(r,|L|)$ | unknowns | equations | support | bits | rows of Lemma 9.2 used |
+|------------|---------|------|------|------|-----|------------------------------|
+| {26,30,32,36} | (5, 325130) | 37242 | 34869 | 23181 | 1913 | first row, x = 50 |
+| {26,30,32,36} | (5, 336610) | 39041 | 39329 | 21363 | 1437 | $\sum_{k\notin\{-1,2\}}n_k\ge10$ |
+| {26,30,32,36} | (5, 347270) | 29508 | 26844 | 18701 | 1385 | first row, x = 41 |
+| {26,30,32,37} | (5, 325130) | 37847 | 35339 | 24250 | 878 | first row, x = 41 |
+| {26,30,32,37} | (5, 335790) | 42359 | 44378 | 27691 | 1451 | second row, x = 41; (a): $a_{-4,45}=a_{7,26}=0$ |
+| {26,30,32,37} | (6, 268632) | 40674 | 40428 | 24831 | 1661 | second row, x = 41; (a): $a_{6,37}=0$ |
+| {26,30,32,37} | (5, 347270) | 29359 | 26741 | 18873 | 1613 | first row, x = 41, 45 |
+
+: Farkas certificates for Theorem F: the line–flag system with the bound display and the rows of Lemma 9.2 at the open pairs with r ∈ {5,6} (one of each complementary pair; (6,268632) is the complement of (5,336610)). Columns as in Table 9; the pairs (a,b) are (−1,2) for r = 5 and (0,3) for r = 6.
+
+The rows from (a) are where the hypothesis on 36 and 37 enters: at (5,335790) the integer solution of Σ₉
+in Table 8 has a point of index −4 that lies on no line of the class, so it has degree 0 in the 820 solids
+through it, which have parameter 45, and adding its star would give a class of PG(3,9) with parameter
+46 = 82−36. For the same reason the certificates at (5,335790) and (6,268632) are not valid for
+A = {26,30,32,36,37}. The third and fourth moment rows of Σ₉ have coefficients up to about 10⁹, and with
+them the floating-point phase of SoPlex failed or switched to slow multiprecision arithmetic; we removed
+them before solving (a certificate for a subsystem is a certificate for the whole system, and the checker
+uses the whole system) and used iterated geometric scaling where the default failed. The solves took 3 to
+20 minutes each.
+
+### 9.4 The case q = 5
+
+**Remark 9.3.** For q = 5, admitting the parameters 10 and 13 (and their complements) for solid sections,
 the system is integer-feasible at r = 0, |L| = 9828: 105 points of index 3 (weight 3/5) and 676 of index
 0, 25 solids with x = 0 and 756 with x = 13. This point is not a class: a line would contain points of
 total weight 0 or 1, impossible with weights in {0,3/5} unless it misses the 105 points. The
@@ -816,13 +925,13 @@ information is the natural strengthening.
 
 ## 10. The Lean formalisation
 
-The tree has four modules and a root import: `Segre/CameronLieblerPG48.lean` (371 lines, the author's
-arithmetic core with the q = 9 tables), `Segre/Moments.lean` (125 lines, the moment identities and the projective-line count),
+The tree has four modules and a root import: `Segre/CameronLieblerPG48.lean` (417 lines, the author's
+arithmetic core with the q = 9 and Marshall tables), `Segre/Moments.lean` (125 lines, the moment identities and the projective-line count),
 `Segre/Farkas.lean` (121 lines, the certificate principle and the Theorem D arithmetic), and
-`Segre/Bridge.lean` (57 lines, the table predicates). The four modules are 674 lines and the root import adds four, 678 in all; the tree has 77 top-level
-declarations, 57 of them theorems or lemmas and 20 definitions. Every cited theorem is on `propext`,
-`Classical.choice` and `Quot.sound` at most. Twenty-one of the 57 are proved by `decide` (the parameter tables, including `S9E_table` and `S9F_table`, and the
-four Theorem D arithmetic checks); `#print axioms` shows twenty of the 57 depending on no axiom at all — every `decide` theorem except `S8_sub_S8mod`, which
+`Segre/Bridge.lean` (57 lines, the table predicates). The four modules are 720 lines and the root import adds four, 724 in all; the tree has 85 top-level
+declarations, 63 of them theorems or lemmas and 22 definitions. Every cited theorem is on `propext`,
+`Classical.choice` and `Quot.sound` at most. Twenty-four of the 63 are proved by `decide` (the parameter tables, including `S9E_table`, `S9F_table` and `S9G_table`, and the
+four Theorem D arithmetic checks); `#print axioms` shows twenty-three of the 63 depending on no axiom at all — every `decide` theorem except `S8_sub_S8mod`, which
 uses `propext` and `Quot.sound` — and the list is printed by `Check.lean`.
 
 The residue step is stated as arithmetic, not as geometry, in `Segre/CameronLieblerPG48.lean` (the
@@ -840,7 +949,9 @@ coprimality of q and q+1 (`IsCoprime.dvd_of_dvd_mul_left`).
 
 The moment identities are stated as implications whose hypotheses are the tuple decompositions a
 geometric proof supplies — U₁ = C²−S₂, T₂ = θ₃S₂+θ₂U₁, P₂ = ρS₂+θ₂U₁, and the four binder equations of
-`global_fourth` — and whose conclusion is the printed formula. This is deliberate: the kernel checks
+`global_fourth` (named here rather than displayed; their hypotheses are the tuple decompositions by span
+dimension, and the line-span equation uses the Boolean identity $\chi(\ell)^4=\chi(\ell)$) — and whose
+conclusion is the printed formula. This is deliberate: the kernel checks
 the algebra that the paper's displayed formulas assert, and does not pretend to check the incidence
 counts that produce the decompositions. The gap is named in Section 1.3 and in the deposit's `STATEMENT_SHEET.md`.
 
@@ -856,9 +967,10 @@ theorem projectiveLine_card (K W : Type*) [Field K] [Fintype K]
 
 
 Every declaration cited in this paper resolves at the pin; a sample, one per family:
-`Segre/CameronLieblerPG48.lean:30` (`residue_lemma`), `:47` (`point_lemma`), `:57` (`theta2_dvd`),
-`:255` (`sieve7`), `:268` (`sieve8`), `:298` (`XD`), `:327` (`sieve9`), `:353` (`S9E_table`),
-`:364` (`S9F_table`), `Segre/Moments.lean:42` (`global_solid_second`),
+`Segre/CameronLieblerPG48.lean:35` (`residue_lemma`), `:52` (`point_lemma`), `:62` (`theta2_dvd`),
+`:260` (`sieve7`), `:273` (`sieve8`), `:303` (`XD`), `:332` (`sieve9`), `:358` (`S9E_table`),
+`:369` (`S9F_table`), `:378` (`S9G_table`), `:388` (`line_sum_mod3`), `:408` (`marshallPairs9_table`),
+`:415` (`B_bound`), `Segre/Moments.lean:42` (`global_solid_second`),
 `:79` (`global_fourth`), `:119` (`projectiveLine_card`), `Segre/Farkas.lean:21` (`farkas_sound`),
 `:104` (`theoremD_8`), `Segre/Bridge.lean:15` (`mem_R_iff`).
 
@@ -877,8 +989,11 @@ and the part that is not.
 | Theorem A (q = 7) | — | none: geometric |
 | Theorem C (q = 8) | — | none: geometric |
 | Theorem D(a)–(d) | `theoremD_7`, `theoremD_8`, `theoremD_9`, `theoremD_11` | partial: the list subtraction, not the certificates |
-| Theorem E (q = 9) | `S9F_table` (and the auxiliary `S9E_table`), `sieve9`, `sieve9_of_moment` | partial: the residue tables and the mod-91 sieve, not the line–flag systems, the bound display or their certificates |
-| Remark 9.2 (q = 5) | — | none: a counting-system solution, checked by the supplement |
+| Theorem E (q = 9) | `S9F_table`, `sieve9`, `sieve9_of_moment` | partial: the residue table and the mod-91 sieve, not the line–flag systems, the bound display or their certificates |
+| Lemma 9.2 (Marshall rows) | `line_sum_mod3`, `lineTypes9_marshall`, `marshallPairs9_table`, `B_bound`, `nine_points` | partial: the arithmetic of (b) and (c) and the pair list; the constructions in (a) and the incidence argument in (c) are not in Lean |
+| Theorem F (q = 9, Marshall) | `S9G_table` with the Lemma 9.2 declarations | partial: the residue table and the arithmetic of Lemma 9.2, not the line–flag systems or their certificates |
+| Remark 9.1 (what remains for q = 9) | — | none: a discussion of the open pairs and of Marshall's hypothesis |
+| Remark 9.3 (q = 5) | — | none: a counting-system solution, checked by the supplement |
 | Theorem B(a),(b) | — | none: geometric |
 | Corollary 1.1 | — | none: follows from A, C and cited results |
 | Lemma 2.1 | — | none: incidence counts of a subspace |
@@ -895,7 +1010,7 @@ and the part that is not.
 | Definition 6.4 (Π_q) | — | none |
 | Lemma 6.5 | — | none |
 | Proposition 6.6 | — | none: the certificates are checked by `check_gm.py` |
-| Tables 1–9 | `triv_*`, `X7mod_eq`, `S7mod_table`, `R8_table`, `S8_table`, `S8_empty`, `X8mod_eq`, `S8mod_table`, `S8mod_empty`, `S8_sub_S8mod`, `X8b_eq`, `S8b_table`, `S8b_empty`, `XD_table`, `RD_table`, `S9D_table` | partial: the parameter and trivial-section tables, not the index-range columns or Table 6 |
+| Tables 1–10 | `triv_*`, `X7mod_eq`, `S7mod_table`, `R8_table`, `S8_table`, `S8_empty`, `X8mod_eq`, `S8mod_table`, `S8mod_empty`, `S8_sub_S8mod`, `X8b_eq`, `S8b_table`, `S8b_empty`, `XD_table`, `RD_table`, `S9D_table` | partial: the parameter and trivial-section columns only; Tables 3 and 6–10 have no Lean counterpart |
 
 One prose discrepancy was found and is recorded here. The proof of Lemma 3.1 compresses three facts
 into one sentence: U₁ = C²−S₂, T₂ = θ₃S₂+θ₂U₁ and P₂ = ρS₂+θ₂U₁; the Lean statements separate them and
@@ -905,7 +1020,7 @@ No other discrepancy is recorded.
 
 ## 11. Verification
 
-The pinned tree is commit `d2c9764c8760f6922532c18be47b742db61f2a5a` on the local repository, built
+The pinned tree is commit `dbdce5293200405e237ee1fa189d4ccbf3fe834e` on the local repository, built
 against Lean 4.25.0 and Mathlib v4.25.0 at commit `1ccd71f89c`. `lake build` completes the target in 1489 jobs
 (1490 with the check targets that `gate.sh` builds), exit 0, the four modules and the root import in the
 default target.
@@ -913,18 +1028,18 @@ default target.
 | gate | result |
 |---|---|
 | `lake build` (default target) | 1489 jobs from the unpacked deposit (1490 with the check targets), exit 0, 4 modules + root |
-| axioms of the 57 cited theorems | `propext`, `Classical.choice`, `Quot.sound` at most; twenty of the 57 print none |
-| `gate.sh` | `PASS (57 declarations, standard axioms only)` |
-| sweep of every constant in a `Segre` module | 107 elaborated constants (definitions, theorems and their generated lemmas), 0 non-standard |
+| axioms of the 63 cited theorems | `propext`, `Classical.choice`, `Quot.sound` at most; twenty-three of the 63 print none |
+| `gate.sh` | `PASS (63 declarations, standard axioms only)` |
+| sweep of every constant in a `Segre` module | 116 elaborated constants (definitions, theorems and their generated lemmas), 0 non-standard |
 | `sorryAx` reachable | no |
-| tree size | 674 lines in four modules + 4 in the root; 77 declarations (57 theorems, 20 definitions) |
+| tree size | 720 lines in four modules + 4 in the root; 85 declarations (63 theorems, 22 definitions) |
 | tamper suite | 6 of 6 planted defects rejected, tree restored byte-identically |
-| conclusion mutations | 227 generated, 222 rejected; 5 survived: four numeral changes on vacuous bounds (`S8_empty` 8→9, `S8mod_empty` 8→9, `S8b_empty` 8→9, `S8_sub_S8mod` range 9→10) and one weakened upper bound (`XD_sound` (q²+1)/2→(q²+2)/2), classified by hand |
-| hypothesis ablation | 39 ablated proofs fail the test, 0 hypotheses unused, 0 skipped |
-| contradiction probe | 0 contradictory, 22 consistent, 35 statements without hypotheses |
+| conclusion mutations | 248 generated, 242 rejected; 6 survived: four numeral changes on vacuous bounds (`S8_empty` 8→9, `S8mod_empty` 8→9, `S8b_empty` 8→9, `S8_sub_S8mod` range 9→10) and two weakened true inequalities (`XD_sound` (q²+1)/2→(q²+2)/2, `nine_points` 7381→7382), classified by hand |
+| hypothesis ablation | 43 ablated proofs fail the test, 0 hypotheses unused, 0 skipped |
+| contradiction probe | 0 contradictory, 24 consistent, 39 statements without hypotheses as the probe sees them (the eight trivial-section theorems carry their q ≠ 0 hypotheses through a section variable) |
 | linter | 0 warnings in 4 files |
-| layer 8 (satisfiability) | 38 of 57 certified (21 closed, 13 with hypothesis-free binders, 4 with hypotheses); 19 unresolved, recorded as unresolved and not as passed |
-| layers 10–12 | 20 notions inventoried, 3 bridged by name and 17 with a prose definition or a bridge the heuristic does not name-match (Section 10 and `LAYER10_BRIDGES.md`); the 15 cited anchors of §10 resolve (4 fully qualified, checked by the format checker; 11 shorthand `:NN`, checked by hand on the declaration line); eight review families, 212 findings dispositioned |
+| layer 8 (satisfiability) | 42 of 63 certified, 21 unresolved, recorded as unresolved and not as passed |
+| layers 9–12 | 23 notions inventoried (layer 9), 3 bridged by name and 20 with a prose definition or a bridge the heuristic does not name-match (Section 10 and `LAYER10_BRIDGES.md`); the 19 cited anchors of §10 resolve (4 fully qualified, checked by the format checker; 15 shorthand `:NN`, checked by hand on the declaration line); nine review families; rounds 1–3 produced 212 findings, round 4 is recorded in `REVIEW_TRIAGE.md` |
 | layer 13 | blind re-formalisation: statement pairs compared |
 | layer 14 | every declaration against the sentence citing it |
 | layer 15 | prior-art claims with locators |
@@ -932,9 +1047,12 @@ default target.
 What was not re-run at the pin: the supplement's Python computations (they are the author's, and the
 deposit ships their logs and the exact checkers); `viprchk` (not built here — the stored viprchk logs are
 shipped and read); the CSDP/SCIP exact certificates beyond their stored checkers; the Filmus Lean tree
-(read, not rebuilt: different toolchain). The Lean tree in this deposit was rebuilt from its own unpack
-(Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`): `lake build` 1489 jobs, exit 0; `gate.sh` PASS with 107
-constants swept and 20 axiom-free; and the tamper suite rejected 6 of 6 there.
+(read, not rebuilt: different toolchain). Marshall's computation was not reproduced: the encoding
+regenerates bit-for-bit from its generator and the gadget and Hermitian controls pass, but a 30-minute
+CaDiCaL run on both instances returned UNKNOWN and kissat timed out. The Lean tree in this deposit was
+rebuilt from its own unpack
+(Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`): `lake build` 1489 jobs, exit 0; `gate.sh` PASS with 116
+constants swept and 23 axiom-free; and the tamper suite rejected 6 of 6 there.
 
 Independent of this pipeline, the supplement's own validation suite (Section 10 of the author's draft,
 `V1`–`V8`) checks the systems against geometry and against known cases: every row of Σ_q on the eight
@@ -961,6 +1079,7 @@ Cameron–Liebler papers, none for q = 8), Zenodo, and the general web.
 | Theorem C (q = 8) | not found |
 | Theorem D(c), (d) (q = 9, 11) | not found; Gavrilyuk–Matkin leave PG(3,9) open |
 | Theorem E (q = 9, conditional) and the line–flag system | not found; the reduction to PG(3,9), the bound display and the conditional statement were not found in the sources searched |
+| Theorem F (q = 9, on Marshall's computation) and the rows of Lemma 9.2 | not found; Marshall's computation (2026, not refereed) is cited, not reproduced here; an independent check of it, or a hand proof that PG(3,9) has no set of type (2,5), would remove that assumption and leave only the condition that 36 and 37 are not both realised |
 | Corollary 1.1, q = 7 part | follows from Theorem A and Filmus's propagation lemmas (formalised in `YuvalFilmus/grassmann-degree-one`) and from D'haeseleer–Ihringer–Mannaert–Storme; not new |
 | Corollary 1.1, q = 8 part | follows from Theorem C and the same propagation and affine results; not new |
 | the Lean arithmetic core | not found in Mathlib, PaperLib, atlas-lean, the Filmus tree, the AFP, HOL Light or Rocq |
@@ -968,8 +1087,8 @@ Cameron–Liebler papers, none for q = 8), Zenodo, and the general web.
 
 What this paper supplies: an exact certificate for every excluded parameter of the PG(3,7) and
 PG(3,8) lists, and the observation that LP duality suffices for them; the PG(3,9) and PG(3,11)
-lists, not found in the literature searched; Theorem D(c) and (d); Theorem C; Theorem E and its
-line–flag systems with certified bounds; the reduction of Theorem B; the determination of which PG(3,8)
+lists, not found in the literature searched; Theorem D(c) and (d); Theorem C; Theorem E and Theorem F with their
+line–flag systems and certified bounds; the reduction of Theorem B; the determination of which PG(3,8)
 exclusions the method needs; and the Lean formalisation of the arithmetic core. No priority is claimed over the statement of Theorem A, over Corollary 1.1,
 or over the two parameter lists.
 
@@ -982,18 +1101,19 @@ literature was not searched.
 
 The reduction (Theorem B) and the system Π_q are derived by hand. They are tested on real classes and
 implemented a second time, but the second implementations check the code against the definitions, not
-the derivations; the numerical statements of Sections 3, 6, 7 and 9 have been checked by hand against
-their informal counterparts, and an independent check of those derivations by a second reader remains
-the main thing still missing before submission. The Lean tree does not formalise the geometric statements, the systems, or the certificate
+the derivations; the numerical statements of Sections 3, 6, 7 and 9 have been checked by hand against their informal
+counterparts, and an independent check of those derivations by a second reader remains the main thing
+still missing before submission. The Lean tree does not formalise the geometric statements, the systems, or the certificate
 checkers: it formalises the arithmetic they rest on, and Sections 1.3 and 10 say exactly which rows. The
-PG(4,9) analogue of Theorem C is not settled: §9 proves Theorem E, which is conditional on three
-specific non-existences in PG(3,9) (no class with parameter 32 or 50, and not both 36 and 37 up to
-complement), and Remark 9.1 records exactly which pairs remain if they fail; `q = 9` otherwise means
-Theorem D(c).
+PG(4,9) analogue of Theorem C is not settled: §9 proves Theorem E, which is conditional on
+two facts about PG(3,9) — that it has no class with parameter 32 or 50, and that it does not realise both
+36 and 37 up to complement — and Theorem F, which replaces the first by Marshall's unrefereed computation
+that PG(3,9) has no set of type (2,5); Remark 9.1 records exactly which pairs remain if they fail; `q = 9`
+otherwise means Theorem D(c).
 
 No priority is claimed anywhere. The contributions are the certificates, the two lists not found in
-the sources searched (§12), Theorem C, the reduction of Theorem B, the
-analysis of which PG(3,8) exclusions are needed, and the formalised arithmetic core.
+the sources searched (§12), Theorem C, Theorems E and F, the reduction of Theorem B, the analysis of which
+PG(3,8) exclusions are needed, and the formalised arithmetic core.
 
 ## 14. Acknowledgements and use of AI
 

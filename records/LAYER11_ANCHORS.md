@@ -2,21 +2,37 @@
 
 ## Line anchors
 
-Four `File.lean:NN` anchors appear in the paper; each resolves to the first line of a declaration at the
-pin (checked by `check_paper_format.py --lean-tree lean`):
+The paper cites 19 anchors in §10. Four are fully qualified and checked by
+`check_paper_format.py --lean-tree lean`; the fifteen shorthand `:NN` anchors were checked by hand on the
+first line of the declaration at the pin.
 
 | anchor | declaration |
 |---|---|
-| `Segre/CameronLieblerPG48.lean:28` | `residue_lemma` |
+| `Segre/CameronLieblerPG48.lean:35` | `residue_lemma` |
+| `:52` | `point_lemma` |
+| `:62` | `theta2_dvd` |
+| `:260` | `sieve7` |
+| `:273` | `sieve8` |
+| `:303` | `XD` |
+| `:332` | `sieve9` |
+| `:358` | `S9E_table` |
+| `:369` | `S9F_table` |
+| `:378` | `S9G_table` |
+| `:388` | `line_sum_mod3` |
+| `:408` | `marshallPairs9_table` |
+| `:415` | `B_bound` |
 | `Segre/Moments.lean:42` | `global_solid_second` |
+| `:79` | `global_fourth` |
+| `:119` | `projectiveLine_card` |
 | `Segre/Farkas.lean:21` | `farkas_sound` |
+| `:104` | `theoremD_8` |
 | `Segre/Bridge.lean:15` | `mem_R_iff` |
 
 ## Backticked names
 
-Every Lean name in backticks — 53 theorem names, 5 definition names and the four `decide` families — was
-checked against the pinned sources. One name was wrong in the reviewed snapshot (`S8b_eq` for `X8b_eq`)
-and is corrected; the checker reports no unknown name in the final text.
+Every Lean name in backticks — 63 theorem names, 22 definition names and the `decide` tables — was
+checked against the pinned sources. One name was wrong in an early snapshot (`S8b_eq` for `X8b_eq`) and is
+corrected; the checker reports no unknown name in the final text.
 
 ## Lean blocks
 

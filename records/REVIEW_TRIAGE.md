@@ -265,3 +265,41 @@ Layer 14 at this pin: `STATEMENT_SHEET.md` has **24 rows — 1 SAME, 8 WEAKER, 1
 of the 21 numbered results, **8 are partial** and **13 have no Lean counterpart**. The 22-row,
 1/7/14 figures in the 04:0xZ post-hand-back note above describe the earlier 18-page sheet and are
 superseded by this line.
+
+# Round 4 — the v9 §9.3 addition (2026-12-10)
+
+Three independent referees (Astra, Opus 5.5, Gemini Neon) read the 26-page text with the full overlapping
+remit of round 3, blind to the earlier rounds: Astra 33 findings, Opus 19, Neon 8 — 60 raw, merged below
+into 26 entries. Every entry is applied or declined with a reason.
+
+| # | finding (merged) | source | disposition |
+|---|---|---|---|
+| R4-1 | Front-matter pin and date were the pre-Marshall `d2c9764`; the 63/85/720 counts are false there | Astra F24, Opus F12, Neon F4 | **APPLIED.** Header pin `dbdce5`, date 10 December 2026, everywhere. |
+| R4-2 | §9 numbering out of order (Remark 9.1, Lemma 9.3, Remark 9.2/9.4) | Astra F4, Opus F1, Neon F2 | **APPLIED.** Shared counter: Lemma 9.2, Remark 9.3; Lean docstrings and all records follow. |
+| R4-3 | `X` in Theorem F's proof omits the trivial parameters, so Lemma 9.2's hypothesis is literally violated | Astra F9, Opus F10 | **APPLIED.** `X = A∪{0,1,2,40,41,80,81,82}` and complements; the author's `degree_ext.allowed` already included them. |
+| R4-4 | `s_t = Σ_{k∈t} m_k(t)σ_k` double-counts multiplicities if the sum is over the multiset | Astra F14 | **APPLIED.** Sum over the distinct indices with multiplicities; matches `lines_ext.py` (`t.count(k)`). |
+| R4-5 | (P3) is an independent constraint, not a consequence of the index-sum identity; wrong cross-reference | Astra F7, Neon F3 | **APPLIED.** (P2) by the index-sum identity, (P3) fixes `B₂`; reference to the pattern equations of Lemma 6.2. |
+| R4-6 | `marshallPairs9` searched only [−4,7] while Lemma 9.2(c) states no such restriction; docstring overstated the filter | Astra F10, Opus F7 | **APPLIED.** Search widened to [−10,10] (a window containing every admissible index), table recomputed, docstring fixed; re-pin and battery. |
+| R4-7 | `B_bound` is never used; |B| ≥ 829 appears nowhere; the 92 is not formalised | Astra F11, Opus F6, Neon F5 | **APPLIED.** Stated as the conditional arithmetic consequence it is; the 92 remains the paper's 1 + 91 count. |
+| R4-8 | Plane wording in Lemma 9.2(a) ("a plane lies on no line") and the subtraction case | Astra F15, Opus F10 | **APPLIED.** "no line of the section is contained in π"; subtraction for Star(P) or Line(π). |
+| R4-9 | Remark 9.1(1) offers a PG(4,9) alternative that is not a valid input, and conflates removing Marshall with unconditionality | Astra F18/F19, Opus F11 | **APPLIED.** Only PG(3,9); removing Marshall leaves the condition on 36 and 37. |
+| R4-10 | Abstract and §12 too strong: parameter 32 concerns a class of PG(3,9), and 36/37 are up to complement | Astra F27/F28, Opus F17 | **APPLIED.** Abstract names {36,46} and {37,45}; the certificate claim is restricted to the Metsch/modular candidates. |
+| R4-11 | §9.2 asserts geometry from LP feasibility (two-index configurations, affine (3,6) sets) | Astra F16/F17 | **APPLIED.** "a geometric realisation would be…". |
+| R4-12 | Table 9/10 column definitions (`equations`, `support`, `bits`) misdescribed | Astra F23 | **APPLIED.** Total equations, non-zero-multiplier support, maximum multiplier bit length. |
+| R4-13 | `19 … 20 000 to 35 000 unknowns` contradicts the reported systems | Astra F22 | **APPLIED.** 29 000 to 43 000 for the instances in Tables 9 and 10. |
+| R4-14 | §5 says all fourteen remaining q = 7 pairs use the lattice step; only twelve do | Astra F21 | **APPLIED.** Two have no integer solution; twelve use the lattice/VIPR step. |
+| R4-15 | `S8mod_*` is not Table 5 | Astra F12 | **APPLIED.** Described as the auxiliary Metsch/modular lists before the seven exclusions. |
+| R4-16 | "tuple decompositions displayed in §10" overstates what is printed there | Astra F13 | **APPLIED in part.** "stated and named"; the binder equations are named, and §10 now says so. A full display would restate §3. |
+| R4-17 | Remarks 9.1 and 9.3 missing from §1.3, §10.1 and the sheet; totals 24/10/14 and 27 rows | Astra F2/F3/F29, Opus F2, Neon F1 | **APPLIED.** All three documents updated: 24 numbered results, 10 partial, 14 none; 27 rows, 0 SAME / 11 WEAKER / 16 NONE. |
+| R4-18 | `S9E_table` is a residual table no argument uses | Opus F5 | **APPLIED.** Kept as a helper, described as an auxiliary table not used in the proof. |
+| R4-19 | Lemma 3.1 rows misclassified (SAME; NONE with a declaration); `insolid_point_second` is a restatement | Opus F8/F9 | **APPLIED.** WEAKER for both; restatement named. |
+| R4-20 | Table attribution: Tables 3, 6–10 have no Lean content; `lineTypes9_marshall`/`marshallPairs9_table` are not Table 10 | Opus F4, Astra F32 | **APPLIED.** §1.3, §10.1 and the sheet say so explicitly. |
+| R4-21 | Lemma 2.3 cited for degree ranges and degree formulas it does not state | Astra F5/F6 | **APPLIED.** Definition 3.4 and the §2 degree display cited. |
+| R4-22 | "Lemma 3.1(a) in PG(3,q) and PG(2,q)" — the lemma is stated for PG(4,q) | Astra F8 | **APPLIED.** "the same Boolean second-moment argument". |
+| R4-23 | Review-family count and layer numbering disagree; round 4 missing from the total | Astra F25, Opus F14, Neon F6 | **APPLIED.** Nine families in both; layers 9–12; rounds 1–3 = 212, round 4 counted here. |
+| R4-24 | `XD_sound` mutant is a weakened bound, not an equivalent one | Astra F26 | **APPLIED.** Reclassified in §11, `VERIFICATION.md`, `NUMBERS.md`, `LEAN_BATTERY.md`. |
+| R4-25 | `NUMBERS.md` still carried the placeholder `LINE_COUNT_NOTE` | Opus F16, Neon F8 | **APPLIED.** Replaced by the line-count note. |
+| R4-26 | Contradiction probe reports 39 without hypotheses although the eight `triv_*` theorems carry `q ≠ 0` | Opus F15 | **APPLIED in part.** Qualified in §11: 39 as the probe sees them, with the section-variable hypotheses named. |
+| R4-27 | "Final version" is contradictory with an outstanding independent check | Opus F13 | **DECLINED.** The italic line is a record, not printed; the paper is in final form and §13 states the outstanding check. |
+| R4-28 | Contribution lists in §12 and §13 differ | Opus F19 | **APPLIED.** Theorems E and F added to §13. |
+| R4-29 | §13 says "three specific non-existences" but lists two conditions | Astra F20 | **APPLIED.** Two conditions, stated as such. |

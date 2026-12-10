@@ -37,6 +37,12 @@ open CLPG48
 #check @sieve9_of_moment
 #check @S9E_table
 #check @S9F_table
+#check @S9G_table
+#check @line_sum_mod3
+#check @lineTypes9_marshall
+#check @marshallPairs9_table
+#check @B_bound
+#check @nine_points
 #check @th3q_sub_th2q
 #check @th2q_sub_succ
 #check @global_solid_second
@@ -95,6 +101,12 @@ open CLPG48
 #print axioms sieve9_of_moment
 #print axioms S9E_table
 #print axioms S9F_table
+#print axioms S9G_table
+#print axioms line_sum_mod3
+#print axioms lineTypes9_marshall
+#print axioms marshallPairs9_table
+#print axioms B_bound
+#print axioms nine_points
 #print axioms th3q_sub_th2q
 #print axioms th2q_sub_succ
 #print axioms global_solid_second

@@ -151,3 +151,25 @@ diff -ru '--exclude=checks' verify_clpg78b/lean/Segre/Moments.lean verify_clpg78
 three-case calculation). Declarations and proofs are unchanged between `23c09dc` and `d2c9764`; the
 build (1489 jobs), gate PASS (57 declarations), sweep (107 constants), Check (20 axiom-free) and tamper
 6/6 were run at `d2c9764`.
+
+## Pin `4d0e15a` (2026-12-10, v9 §9.3 delta)
+
+`d2c9764` → `4d0e15a`: the six declarations of §9.3 — `S9G_table`, `line_sum_mod3`,
+`lineTypes9_marshall`, `marshallPairs9_table`, `B_bound`, `nine_points` — with the two definitions
+`lineTypes9` and `marshallPairs9` behind the tables. New content only: no existing declaration,
+statement or proof line was edited; the only other change is one import
+(`Mathlib.Algebra.BigOperators.Fin`, for the `Fin 10` sum in `line_sum_mod3`) and the shift of every
+later line number by five (four contents lines and one import in the module header). `gate.sh`'s
+`REQUIRED` list grew from 57 to 63 names, and `Check.lean` prints the six new declarations.
+
+At `4d0e15a`: `lake build` 1489 jobs, exit 0; `gate.sh` `PASS (63 declarations, standard axioms only)`
+with `SWEEP 116 constants, 0 nonstandard`; `Check.lean` 23 axiom-free of 63 (the three `decide` tables
+`S9G_table`, `lineTypes9_marshall`, `marshallPairs9_table` join the 20); tamper 6/6. Full battery:
+`leancheck` 2026-12-10 03:58 (`records/LEAN_BATTERY.md`).
+
+## Pin `dbdce5` (2026-12-10, comments only)
+
+`ab92fad` → `dbdce5`: docstrings only (the paper's numbering for the new lemma, and the `marshallPairs9`
+description). The battery was run at `ab92fad`; after stripping `--` and `/- … -/` comments the six files
+are byte-identical, so the kernel sees the same declarations and the battery transfers exactly. `gate.sh`
+was re-run at `dbdce5`: `PASS (63 declarations, standard axioms only)`.
