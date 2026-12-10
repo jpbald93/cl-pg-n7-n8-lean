@@ -18,6 +18,10 @@ Every count in the paper, with the command that produced it. Pin
 | satisfiability | 42 of 63 certified, 21 unresolved | `leancheck` run 2026-12-10 03:58 |
 | PDF pages | 26 | `pdfinfo paper.pdf` (or the build's page count) |
 | paper tables | 10 captioned (Tables 1–10) plus 3 uncaptioned | `grep -c '^: ' PAPER.md` (10) |
+| independent check: (A, r, size) pairs | 11 816 examined, 11 288 sieved, 528 compared, 528 with the same solution space | `verification/q9_independent_check/run_everything.sh` (logs `compare_sigma9.txt`) |
+| independent check: bound certificates | 468 over 22 pairs (x, ν), all valid, identical pattern sets | same (`logs/pi_bounds_indep.txt`) |
+| independent check: line–flag certificates | 31 of 31 valid (19 + 12 re-used by Theorem F) | same (`logs/check_flags_indep.txt`) |
+| independent check: negative controls | 13 of 13 rejected | same (`logs/controls.txt`) |
 | supplement: q = 7 pairs | 2802 | `code/check_certs.py 7 modular ../runs/q7mod` → `VERDICT: all pairs certified` |
 | supplement: q = 8 pairs | 3122 | `code/check_certs.py 8 gm+13 ../runs/q8sub_13` |
 | sieve removals | 2604 (q=7), 3034 (q=8) | `code/pipeline.py` logs; `logs/check_certs_*.txt` |

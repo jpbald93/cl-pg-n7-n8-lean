@@ -556,8 +556,9 @@ congruence for the trivial entries; `mem_R_iff` identifies membership in `R` wit
 predicate, and that the predicate is the paper's signed congruence is argued by hand on the stated
 range.
 
-Two independent checks accompany the proposition: a second implementation of Π_q (`check/pi_indep.py`)
-builds the same patterns for all 87 pairs of the certificate files from the definitions and accepts all 86 certificates, and on
+Two independent checks accompany the proposition, and both ship in the supplement's `check/` directory: a
+second implementation of Π_q (`check/pi_indep.py`) builds the same patterns for all 87 pairs of the
+certificate files from the definitions and accepts all 86 certificates, and on
 real classes — the two known x = 25 classes of PG(3,7) (Bald 2026a), a class with x = 5 in PG(3,3) and its
 complement, five trivial classes — every row of Π_q is checked exactly (`check/pi_real.py`). The
 rows of Π_q are confirmed on the real classes; those tests cannot confirm any exclusion of Proposition
@@ -661,6 +662,9 @@ complements only the residues 0, 1, 5 and 6 are possible (`S9D_table`), and the 
 D ≡ 0, 10, 49, 52 (mod 91) (`sieve9`, `sieve9_of_moment`), where D = 10C and C is the parameter of the
 class. Throughout this section the systems carry the row $\sum_{x\text{ non-trivial}}N_x\ge 1$ of
 Theorem B(b): the class has a non-trivial solid section, and the empty class is not among the pairs below.
+A certificate for the system without that row certifies the system with it, so the checker imposes it only at
+the sizes at which a trivial class would otherwise be a solution, and the verdicts below are for the systems
+with the row.
 
 For each of the four residues the sieve, single Farkas certificates and small branch-and-bound trees
 refute all but four of the 738 or 739 sizes. The surviving pairs are (0,L) with L ∈ {287820, 298480,
@@ -716,7 +720,10 @@ the value $\sum_\pi\beta_\pi^2=:B_2$ used in the system.
 We add to $\Sigma_q(r,S,L)$ the unknowns $\ell_t$ (lines of type $t$), $\mu_{t,x}$ (pairs: line of type
 $t$, solid of parameter $x$ through it), $\lambda_{t,j}$ (pairs: line, plane of type $j$ through it) and
 $\nu_{t,x,j}$ (flags line $\subset$ plane $\subset$ solid), restricted to the combinations allowed by
-Lemma 2.3 and by $0\le\beta\le q-\max\alpha$, $B\ge 0$, $B_2\in\mathbb{Z}_{\ge 0}$. Write
+Lemma 2.3 and by $0\le\beta\le q-\max\alpha$, $B\ge 0$, $B_2\in\mathbb{Z}_{\ge 0}$. Four further
+bounds are imposed, and both implementations use them: a point on a line of the class has degree at least 1
+and $n_P^\pi\ge 1$ in a plane through that line; a point on a line that is not in the class has degree at most
+$\theta_2-1$ and $n_P^\pi\le q$ in a plane through that line. Write
 $s_t=\sum_{k}m_k(t)\sigma_k-(q+1)\chi$, the sum over the distinct admissible indices $k$ and their
 multiplicities $m_k(t)$ in $t$, for the number of class lines other than $\ell$ that meet a line of type
 $t$. The equations are
@@ -747,7 +754,10 @@ $$\sum_t \nu_{t,x,j} = \theta_2 e_{x,j},\qquad \sum_{\chi=1}\nu_{t,x,j} = ((q+1)
 The equation for $\sum_x \theta_2 x\,\mu_{t,x}$ counts the pairs (line $m$ of the class, solid through
 $\ell$ and $m$): $\theta_2$ solids for $m=\ell$, $q+1$ if $m$ meets $\ell$, one if $m$ is skew to
 $\ell$. The equation for $\sum_j((q+1)j+r)\lambda_{t,j}$ counts the class lines in the planes through
-$\ell$. We call the result the line–flag system. For $q=9$ the instances reported in Tables 9 and 10 have 29 000 to 43 000 unknowns.
+$\ell$. We call the result the line–flag system. For $q=9$ the instances reported in Tables 9 and 10 have 29 000 to
+43 000 unknowns; the counts there include the point–plane–solid unknowns $g$ (562 for $r\in\{0,1\}$, 351 for
+$r\in\{5,6\}$) that the builder creates and leaves in no row and in no certificate, so dropping them would
+change no verdict.
 
 Every solid section with parameter $x$ is a class of PG(3,9) with residue $\nu=(x-r)\bmod 10$, in which a
 point of index $k$ has degree $u=10k-r+x$ and a plane of type $j$ has degree $w=10j+r$. Hence the
@@ -1039,6 +1049,7 @@ default target.
 | contradiction probe | 0 contradictory, 24 consistent, 39 statements without hypotheses as the probe sees them (the eight trivial-section theorems carry their q ≠ 0 hypotheses through a section variable) |
 | linter | 0 warnings in 4 files |
 | layer 8 (satisfiability) | 42 of 63 certified, 21 unresolved, recorded as unresolved and not as passed |
+| independent check of the §9 machinery | `verification/q9_independent_check/`: 11 816 pairs, 468 bound certificates, 31 of 31 line–flag certificates, 13 of 13 controls; trivial classes of PG(4,q) for q = 2–5 and real classes of PG(3,q) for q = 3, 5, 7, 9 |
 | layers 9–12 | 23 notions inventoried (layer 9), 3 bridged by name and 20 with a prose definition or a bridge the heuristic does not name-match (Section 10 and `LAYER10_BRIDGES.md`); the 19 cited anchors of §10 resolve (4 fully qualified, checked by the format checker; 15 shorthand `:NN`, checked by hand on the declaration line); nine review families; rounds 1–3 produced 212 findings, round 4 is recorded in `REVIEW_TRIAGE.md` |
 | layer 13 | blind re-formalisation: statement pairs compared |
 | layer 14 | every declaration against the sentence citing it |
@@ -1063,6 +1074,25 @@ pairs) and the q = 8 run with Theorem D(b) (3122 pairs); negative controls for e
 (Farkas, bound tightening, lattice, VIPR); and the line–flag system of §9 on the eight trivial classes
 (`validate_flags.py`). These are the author's checks, shipped in the supplement and read here; this pipeline did not re-run
 them.
+
+Independently of both, the q = 9 machinery was rebuilt a third time from this paper and checked against the
+supplement's certificates (`verification/q9_independent_check/` in the supplement, with its logs). On the
+11 816 pairs (A, r, size) the independent sieve agrees and the 528 systems left after it have the same solution
+space as the supplement's; all 468 bound certificates of the 22 pairs (x, ν) re-certify against the independent
+Π₉, with identical pattern sets; all 31 line–flag checks pass — the 19 certificates of Tables 9 and 10 and the
+12 Table 9 certificates that Theorem F re-uses — each using 18 701 to 27 691 rows, every one of which resolves
+to an independent row; and 13 of 13 negative controls are rejected, among them corrupted multipliers, a withheld
+bound display, a withheld row of Lemma 9.2, bounds tightened by one, and a certificate checked against the wrong
+parameter set. The independent system also holds on every trivial class of PG(4,q) for q = 2, 3, 4, 5 (32
+instances), on real classes of PG(3,q) for q = 3, 5, 7, and on the Bruen–Drudge classes with x = 41 and the
+cyclic classes with x = 40, 41, 42 of PG(3,9), which cover six of the 22 pairs; the pruning of unknowns removes
+no combination that occurs. What it cannot reach are the global rows of the line–flag system — the counts of
+lines, planes and flags of PG(4,q), for which no non-trivial class is known — which were re-derived by hand, and
+Marshall's assertion, which stays a hypothesis of Theorem F. Its findings against the supplement are fixed in the
+supplement shipped with this paper: `check/` had been dropped from the two previous releases and is restored,
+`negative_controls_flags.py` did not run as shipped and its default directory is corrected, the unused g
+unknowns and four refinement bounds are now stated in §9.1, and the scripts carry both the draft and the
+paper's numbers for Theorems E and F and Lemma 9.2.
 
 ## 12. Prior art and what is new
 
@@ -1102,8 +1132,10 @@ literature was not searched.
 The reduction (Theorem B) and the system Π_q are derived by hand. They are tested on real classes and
 implemented a second time, but the second implementations check the code against the definitions, not
 the derivations; the numerical statements of Sections 3, 6, 7 and 9 have been checked by hand against their informal
-counterparts, and an independent check of those derivations by a second reader remains the main thing
-still missing before submission. The Lean tree does not formalise the geometric statements, the systems, or the certificate
+counterparts. For q = 9 the quantitative machinery — the systems, the bound display, the rows of Lemma 9.2 and
+every certificate of Section 9 — has now been rebuilt independently and confirmed (§11); an independent check
+of the hand derivations of Sections 3, 6 and 7 by a second reader is the main thing still missing before
+submission. The Lean tree does not formalise the geometric statements, the systems, or the certificate
 checkers: it formalises the arithmetic they rest on, and Sections 1.3 and 10 say exactly which rows. The
 PG(4,9) analogue of Theorem C is not settled: §9 proves Theorem E, which is conditional on
 two facts about PG(3,9) — that it has no class with parameter 32 or 50, and that it does not realise both

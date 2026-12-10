@@ -66,8 +66,29 @@ linter 0, satisfiability 42 of 63 certified with 21 unresolved.
 - The Filmus Lean tree (`YuvalFilmus/grassmann-degree-one`) was **read, not rebuilt** (different
   toolchain).
 - Layer 8 has 21 unresolved statements; they are named in the battery report and counted as unresolved.
-- Publication: the repository was published at v1.0.0, v1.1.0 and v1.2.0 (this build) on the author's
-  word; Zenodo and the DOI remain his.
+- Publication of this build is the author's decision; the repository was published at v1.0.0/v1.1.0 on his
+  word and v1.2.0 on 10 December 2026; this build is v1.2.1 of the same decision.
+
+## Independent check of the q = 9 machinery (v1.2.1)
+
+`supplement/verification/q9_independent_check/` is a second implementation, written from the paper, of Σ_9,
+Π_9, the line–flag system of §9.1, the bound display and the rows of Lemma 9.2, with its own certificate
+checker; only `dump_theirs.py` imports the supplement's builders, and only to say which rows a stored
+multiplier sits on. Re-run here on 10 December 2026 against the supplement shipped with this paper
+(`run_everything.sh`, 25 minutes on two cores; logs in its `logs/`):
+
+| check | result |
+|---|---|
+| (A, r, size) pairs | 11 816 examined, 11 288 sieved, **528 systems compared, 528 with the same solution space** |
+| bound display | **468 certificates over the 22 pairs (x, ν) valid**, identical pattern sets and bounds |
+| line–flag certificates | **31 of 31 valid** (19 of Tables 9–10 + the 12 Table 9 certificates re-used by Theorem F), 18 701–27 691 rows each, every row located |
+| structure | identical to the supplement's up to a scalar, except 351/562 unused g unknowns, the two second-moment base rows written differently, and redundant rows in the independent system |
+| negative controls | **13 of 13 rejected** (corrupted, withheld and weakened certificates, withheld Lemma 9.2 row, wrong parameter set) |
+| trivial classes | every row holds on the 32 instances of PG(4,q), q = 2–5 |
+| real classes | every row and every certified bound holds on the Bruen–Drudge classes (q = 3, 5, 7, x = 5, 13, 25) and on PG(3,9) classes with x = 40, 41, 42 (six of the 22 pairs); the pruning removes no occurring combination |
+
+Not reached: the global rows of the line–flag system (no non-trivial class of PG(4,q) is known; re-derived by
+hand) and Marshall's assertion, which stays a hypothesis of Theorem F.
 
 ## The deposit, checked from its own unpack
 
