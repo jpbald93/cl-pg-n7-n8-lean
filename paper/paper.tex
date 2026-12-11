@@ -133,7 +133,7 @@ class of AG(n,8) is empty, the set of lines through a point, its complement, or 
 \end{itemize}
 
 \textbf{Corollary 1.1.} Let n $\ge$ 5 and 2 $\le$ k $\le$ n$-$2. Every Boolean degree-one function on J$_7$(n,k) is trivial,
-and every Cameron--Liebler set of (k$-$1)-spaces in PG(n$-$1,7) is trivial; for n $\ge$ 4 a Cameron--Liebler line
+and every Cameron--Liebler set of (k$-$1)-spaces in PG(n$-$1,7) is trivial; for n $\ge$ 4, a Cameron--Liebler line
 class of AG(n,7) is empty, the set of lines through a point, its complement, or the set of all lines. The
 same statements hold with 7 replaced by 8.
 
@@ -162,7 +162,7 @@ carries the arithmetic core of the paper and nothing else. In order:
 \item
   the parameter tables: \texttt{X7mod\_eq}, \texttt{S7mod\_table} (Table 2); \texttt{R8\_table}, \texttt{S8\_table}, \texttt{S8\_empty} (the
   table without x = 13); \texttt{X8mod\_eq}, \texttt{S8mod\_table}, \texttt{S8mod\_empty}, \texttt{S8\_sub\_S8mod} (the auxiliary Metsch/modular lists,
-  before the seven exclusions of Theorem D(b)), \texttt{X8b\_eq}, \texttt{S8b\_table}, \texttt{S8b\_empty} (Table 5, with x = 13
+  before the eight exclusions of Theorem D(b)), \texttt{X8b\_eq}, \texttt{S8b\_table}, \texttt{S8b\_empty} (Table 5, with x = 13
   and 52 admitted); \texttt{XD\_table} (the second column of
   Table 4); \texttt{RD\_table} (the residues of the eight q = 8 parameters and of (7,18), with R$_7$(18) = \{1,5\});
   \texttt{S9D\_table} (\S{}9); and, for the q = 9 reduction, \texttt{S9E\_table}, \texttt{S9F\_table}, \texttt{S9G\_table}, \texttt{sieve9},
@@ -207,12 +207,12 @@ and Lemma 6.1(a) (the final equality after substitution, not the three degree fo
 seventh partial entry (the four list subtractions are formalised, the certificates are not); Theorem E is
 the eighth (the residue tables and the sieve, not the line--flag systems or their certificates);
 Theorem F is the ninth (the residue table and the arithmetic of the Marshall rows, not the geometric parts
-of the system); Lemma 9.2 is the tenth (the arithmetic only); and the table row of \S{}10.1 is partial in the same sense: Tables 1, 2, 4 and 5 contribute their
-parameter columns only, and Tables 3 and 6--10 have no Lean counterpart. Lemma 2.1,
+of the system); Lemma 9.2 is the tenth (the arithmetic only); and the table row of \S{}10.1 is partial in the same sense: Table 1 contributes its point-index and plane-type distributions; Tables 2, 4 and 5 contribute their
+parameter columns only; Tables 3 and 6--9 have no Lean counterpart; and of Table 10 only the eligible-pair list and the line types are in Lean, not its certificate columns. Lemma 2.1,
 Lemma 3.2, Definition 3.4 (the system $\Sigma$\_q), Lemma 6.2, Definitions 6.3 and 6.4 (patterns and the system
 $\Pi$\_q), Lemma 6.5, Proposition 6.6 itself (79 stored Farkas certificates, plus seven validation
 certificates for q = 4 and q = 5, all checked by a Python program in exact rational arithmetic), and the
-Remarks 9.1 and 9.4 have no Lean counterpart. Section 10 gives the statement-by-statement inventory and names every declaration that
+Remark 9.1 and Remark 9.3 have no Lean counterpart. Section 10 gives the statement-by-statement inventory and names every declaration that
 does exist.
 
 \hypertarget{setup-and-statements}{%
@@ -242,7 +242,7 @@ s_P^T = q(q+1)c_P + x_T ,        n_P^π = q c_P + c(π) .
 C + qr/(q+1) $\in$ $\mathbb{Z}$.
 
 \textbf{Lemma 2.3} (Index). For every point P there is k\_P $\in$ $\mathbb{Z}$ with q(q+1)c\_P = (q+1)k\_P $-$ r; for P $\in$ $\pi$,
-n\_P\^{}$\pi$ = k\_P + j\_$\pi$ $\in$ {[}0,q+1{]}.
+n\_P\^{}$\pi$ = k\_P + j\_$\pi$ $\in$ {[}0,q+1{]}, where j\_$\pi$ = (m\_$\pi$ $-$ r)/(q+1) $\in$ $\mathbb{Z}$.
 
 A class with parameter x $\le$ 2 in PG(3,q) is trivial; complements give x $\ge$ q$^{2}$$-$1. Table 1 lists, for a solid section of each trivial type, the number of its points of each index and of its planes
 of each type j; those distributions are what the eight theorems \texttt{triv\_r1\_x1} \ldots{} \texttt{triv\_r0\_xq2m1} check,
@@ -305,14 +305,14 @@ Fix q, a class L of PG(4,q) with residue r, and a finite set S containing all so
 c\_k = ((q+1)k$-$r)/(q(q+1)) and $\gamma$\_j = j + r/(q+1), the weight of a point of index k and the value c($\pi$) of a
 plane of type j, and S\_i = $\Sigma$\_P c\_P\^{}i.
 
-\textbf{Lemma 3.1} (Global moments). (a) S$_1$ = C and ($\theta$$_3$$-$1)S$_2$ = $\theta$$_3$C $-$ C$^{2}$. (b)--(d)
+\textbf{Lemma 3.1} (Global moments). (a) S$_1$ = C and ($\theta$$_3$$-$1)S$_2$ = $\theta$$_3$C $-$ C$^{2}$.
 
 \begin{Verbatim}
-Σ_T x_T      = θ₃ C ,      Σ_T x_T²  = q³ S₂ + θ₂ C² ,
-Σ_T x_T³     = α S₃ + θ₂θ₃ C + (q+1)(C³ − θ₃ C) ,
-Σ_π c(π)     = ρ C ,       Σ_π c(π)² = (ρ − θ₂) S₂ + θ₂ C² ,
-Σ_π c(π)³    = β S₃ + θ₂θ₃ C + C³ − θ₃ C ,
-Σ_T x_T⁴ − q Σ_π c(π)⁴ = γ S₄ + δ C + C⁴ ,   γ = q⁶ ,  δ = −q³θ₃ .
+(b)  Σ_T x_T      = θ₃ C ,      Σ_T x_T²  = q³ S₂ + θ₂ C² ,
+     Σ_T x_T³     = α S₃ + θ₂θ₃ C + (q+1)(C³ − θ₃ C) ,
+(c)  Σ_π c(π)     = ρ C ,       Σ_π c(π)² = (ρ − θ₂) S₂ + θ₂ C² ,
+     Σ_π c(π)³    = β S₃ + θ₂θ₃ C + C³ − θ₃ C ,
+(d)  Σ_T x_T⁴ − q Σ_π c(π)⁴ = γ S₄ + δ C + C⁴ ,   γ = q⁶ ,  δ = −q³θ₃ .
 \end{Verbatim}
 
 Here $\alpha$ = $\theta$$_3$ $-$ $\theta$$_2$$\theta$$_3$ + (q+1)($\theta$$_3$$-$1) and $\beta$ = $\rho$ $-$ $\theta$$_2$$\theta$$_3$ + $\theta$$_3$ $-$ 1; the Lean statements of
@@ -640,7 +640,8 @@ if $\chi$ = 0, and x$^{2}$ + (q$-$2)x + q$^{3}$ + q$^{2}$ $-$ q + 1 if $\chi$ = 
 Choosing the minimal row gives t\_\{ij\} = $\alpha$\_i + $\beta$\_j with
 non-negative integers $\alpha$, $\beta$, min $\alpha$ = 0 and max $\alpha$ + max $\beta$ $\le$ q; the degrees become
 u\_\{P\_i\} = $\chi$ + (q+1)$\alpha$\_i + B and w\_\{$\pi$\_j\} = $\chi$ + A + (q+1)$\beta$\_j, and the pattern conditions become
-A + B = x + (q$-$1)$\chi$, B + $\chi$ $\equiv$ $\nu$ mod q+1, and one quadratic equation that depends on $\chi$.
+A + B = x + (q$-$1)$\chi$, B + $\chi$ $\equiv$ $\nu$ mod q+1, and one quadratic equation that depends on $\chi$, where
+A = $\Sigma$\_i $\alpha$\_i and B = $\Sigma$\_j $\beta$\_j.
 
 \textbf{Definition 6.3} (Pattern). A pattern for (q,x,$\nu$) is a triple $\tau$ = ($\alpha$,$\beta$,$\chi$), where $\alpha$ and $\beta$ are multisets
 of q+1 non-negative integers with min $\alpha$ = 0 and max $\alpha$ + max $\beta$ $\le$ q, $\chi$ $\in$ \{0,1\}, and the three pattern
@@ -761,7 +762,7 @@ range.
 Two independent checks accompany the proposition, and both ship in the supplement's \texttt{check/\allowbreak } directory: a
 second implementation of $\Pi$\_q (\texttt{check/\allowbreak pi\_\allowbreak indep.\allowbreak py}) builds the same patterns for all 87 pairs of the
 certificate files from the definitions and accepts all 86 certificates, and on
-real classes --- the two known x = 25 classes of PG(3,7) (Bald 2026a), a class with x = 5 in PG(3,3) and its
+real classes --- the two known x = 25 classes of PG(3,7) (Bruen--Drudge 1999), a class with x = 5 in PG(3,3) and its
 complement, five trivial classes --- every row of $\Pi$\_q is checked exactly (\texttt{check/\allowbreak pi\_\allowbreak real.\allowbreak py}). The
 rows of $\Pi$\_q are confirmed on the real classes; those tests cannot confirm any exclusion of Proposition
 6.6, which rests on the certificates alone.
@@ -1008,9 +1009,9 @@ We add to \(\Sigma_q(r,S,L)\) the unknowns \(\ell_t\) (lines of type \(t\)), \(\
 \(t\), solid of parameter \(x\) through it), \(\lambda_{t,j}\) (pairs: line, plane of type \(j\) through it) and
 \(\nu_{t,x,j}\) (flags line \(\subset\) plane \(\subset\) solid), restricted to the combinations allowed by
 Lemma 2.3 and by \(0\le\beta\le q-\max\alpha\), \(B\ge 0\), \(B_2\in\mathbb{Z}_{\ge 0}\). Four further
-bounds are imposed, and both implementations use them: a point on a line of the class has degree at least 1
-and \(n_P^\pi\ge 1\) in a plane through that line; a point on a line that is not in the class has degree at most
-\(\theta_2-1\) and \(n_P^\pi\le q\) in a plane through that line. Write
+bounds are imposed, and both implementations use them: a point on a line of the class has solid-degree at least 1
+and \(n_P^\pi\ge 1\) in a plane through that line; a point on a line that is not in the class has solid-degree at most
+\(\theta_2-1\) in a solid through that line, and \(n_P^\pi\le q\) in a plane through that line. Write
 \(s_t=\sum_{k}m_k(t)\sigma_k-(q+1)\chi\), the sum over the distinct admissible indices \(k\) and their
 multiplicities \(m_k(t)\) in \(t\), for the number of class lines other than \(\ell\) that meet a line of type
 \(t\). The equations are
@@ -1073,7 +1074,7 @@ line class of PG(\(n\),9), \(n\ge 4\), is trivial; every Boolean degree-one func
 set of lines through a point, its complement, or the set of all lines.
 
 \emph{Proof.} The hypothesis means \(A_9\subseteq\{26,30,36\}\) or \(A_9\subseteq\{26,30,37\}\). For each of these
-two sets \(A\), with the parameters \(A\cup\{40,41\}\) and their complements, the residues other than
+two sets \(A\), with the parameters \(A\cup\{40,41\}\), the trivial section parameters, and their complements, the residues other than
 0, 1, 5, 6 are impossible (\texttt{S9F\_table}); for \(r\in\{5,6\}\) every size is refuted by the sieve, Farkas
 certificates and small trees; for \(r\in\{0,1\}\) all sizes but three are refuted in the same way, and for
 these six pairs the line--flag system together with the bound display has no non-negative real solution,
@@ -1110,7 +1111,7 @@ A & (r, size) & unknowns & equations & support & bits \\
 \(32\in A_9\), the line--flag system remains feasible at (5,325130) and (5,347270), also with the bound
 display; at both sizes the linear-programming solutions are the two-index configurations of Table 8, and a
 geometric realisation of either would be a set of type (2,5) of PG(4,9). Marshall's note has not been refereed, but its computation has now been re-run
-independently (\S{}11): the planar enumeration, all 174 cube refutations, the 1 224 split children and the 23 completeness formulas are UNSAT on an independent encoding and solver, with every proof checked by a formally verified checker (\texttt{cake\_lpr}). What remains unverified is the hand reduction from a set of type (2,5) to the case list and the reading of the formulas; a proof by hand that PG(3,9) has no set of type (2,5) would remove the
+independently (\S{}11): the 167 monolithic cube formulas, the 1 224 split children, the 19 cover formulas and the 4 planar-enumeration completeness formulas --- 1 414 in all, the seven split parents closing through their children and covers --- are UNSAT on an independent encoding and solver, with every proof checked by a formally verified checker (\texttt{cake\_lpr}). What remains unverified is the hand reduction from a set of type (2,5) to the case list and the reading of the formulas; a proof by hand that PG(3,9) has no set of type (2,5) would remove the
 Marshall assumption altogether, leaving only the condition that PG(3,9) does not realise both 36 and 37, as in (2). (2) If
 \(36,37\in A_9\), the pairs (0,287820) and (0,309960) (and their complements) are not refuted: for
 \(A=\{26,30,36,37\}\), at (0,287820) the line--flag system with the bound display is feasible, and stays
@@ -1180,8 +1181,8 @@ so by (b) and (c)
 
 Lean checks the arithmetic of (b) and (c): \texttt{line\_sum\_mod3}, \texttt{lineTypes9\_marshall}, and the list of pairs
 as in (c) for \(r\in\{5,6\}\) over the window \(-10\le a<b\le10\), which contains every admissible index
-(\texttt{marshallPairs9\_table}). \texttt{B\_bound} is the conditional arithmetic consequence that all 7381 solids meeting
-\(B\) in at least 92 points force \(|B|\ge829\); \texttt{nine\_points} is the numerical comparison \(9\cdot820<7381\).
+(\texttt{marshallPairs9\_table}). \texttt{B\_bound} records the conditional arithmetic consequence that if all 7381 solids meet
+\(B\) in at least 92 points then \(|B|\ge829\); it is not used in the argument below. \texttt{nine\_points} states \(9\cdot820+1=7381\) and \(9\cdot820<7381\).
 
 \textbf{Theorem F.} Assume that PG(3,9) has no set of type (2,5) with respect to lines (Marshall 2026, whose
 computation is re-checked independently in \S{}11). If \(A_9\) does not contain both 36 and 37, then every Cameron--Liebler line class of PG(\(n\),9),
@@ -1335,7 +1336,7 @@ Every declaration cited in this paper resolves at the pin; a sample, one per fam
 
 It is the rank-two case of Mathlib's general point-count theorem for projective spaces, which also gives
 the point counts $\theta$$_2$ and $\theta$$_3$ of a plane and a solid directly. What the tree does not derive is the
-incidence counts of the reduction --- $\theta$$_2$ lines through a point, $\rho$ planes through a point in PG(4,q), the
+incidence counts of the reduction --- $\theta$$_2$ lines through a point in a solid, $\rho$ planes through a point in PG(4,q), the
 solid--plane incidences --- and building those would be a separate project.
 
 \hypertarget{statement-by-statement-coverage}{%
@@ -1373,7 +1374,7 @@ Corollary 1.1 & --- & none: follows from A, C and cited results \\
 Lemma 2.1 & --- & none: incidence counts of a subspace \\
 Lemma 2.2 & \texttt{residue\_lemma} & partial: the congruence step, not the existence of r or C+qr/(q+1) $\in$ $\mathbb{Z}$ \\
 Lemma 2.3 & \texttt{point\_lemma} & partial: the algebra, not the range 0 $\le$ n\_P $\le$ q+1 \\
-Lemma 3.1 & \texttt{global\_solid\_second}, \texttt{global\_solid\_third}, \texttt{global\_plane\_second}, \texttt{global\_plane\_third}, \texttt{global\_fourth} & partial: the conditioned moments, not the first-moment counts \\
+Lemma 3.1 & \texttt{second\_moment\_scaled}, \texttt{global\_solid\_second}, \texttt{global\_solid\_third}, \texttt{global\_plane\_second}, \texttt{global\_plane\_third}, \texttt{global\_fourth} & partial: a rescaled restatement of the Boolean second moment in (a), and the conditioned moments in (b)--(d); the first-moment counts are not in Lean \\
 Lemma 3.2 & --- & none: geometric counting in the quotient PG(3,q) \\
 Lemma 3.3 & \texttt{insolid\_plane\_second}, \texttt{insolid\_point\_second} & partial: the plane second moment and a rescaled point second moment \\
 Definition 3.4 ($\Sigma$\_q) & --- & none: the system is described, not encoded \\
@@ -1387,18 +1388,17 @@ Proposition 6.6 & --- & none: the certificates are checked by \texttt{check\_gm.
 Tables 1--10 & \texttt{triv\_*}, \texttt{X7mod\_eq}, \texttt{S7mod\_table}, \texttt{R8\_table}, \texttt{S8\_table}, \texttt{S8\_empty}, \texttt{X8mod\_eq}, \texttt{S8mod\_table}, \texttt{S8mod\_empty}, \texttt{S8\_sub\_S8mod}, \texttt{X8b\_eq}, \texttt{S8b\_table}, \texttt{S8b\_empty}, \texttt{XD\_table}, \texttt{RD\_table}, \texttt{S9D\_table} & partial: the parameter and trivial-section columns only; Tables 3 and 6--10 have no Lean counterpart \\
 \end{longtable}}
 
-One prose discrepancy was found and is recorded here. The proof of Lemma 3.1 compresses three facts
-into one sentence: U$_1$ = C$^{2}$$-$S$_2$, T$_2$ = $\theta$$_3$S$_2$+$\theta$$_2$U$_1$ and P$_2$ = $\rho$S$_2$+$\theta$$_2$U$_1$; the Lean statements separate them and
-say so in their hypotheses. The printed $\gamma$ and $\delta$ of Lemma 3.1(d) already are the simplified q$^{6}$ and
+One prose discrepancy was found and is recorded here. The proof of Lemma 3.1 suppresses three facts: U$_1$ = C$^{2}$$-$S$_2$, T$_2$ = $\theta$$_3$S$_2$+$\theta$$_2$U$_1$ and P$_2$ = $\rho$S$_2$+$\theta$$_2$U$_1$; the Lean statements take them as hypotheses and
+say so. The printed $\gamma$ and $\delta$ of Lemma 3.1(d) already are the simplified q$^{6}$ and
 $-$q$^{3}$$\theta$$_3$, and \texttt{ring} in \texttt{global\_fourth} concludes the same identity from the four tuple decompositions.
 No other discrepancy is recorded.
 
 \hypertarget{verification}{%
 \section{Verification}\label{verification}}
 
-The pinned tree is commit \texttt{db5d6f5674c8\allowbreak 3b8642b89d77\allowbreak 3ac1143e8e10\allowbreak 9c17} on the local repository, built
+The pinned tree is commit \texttt{94389d9ff7d2\allowbreak d5ef417be912\allowbreak 606b525229ab\allowbreak 1bcd} on the local repository, built
 against Lean 4.25.0 and Mathlib v4.25.0 at commit \texttt{1ccd71f89c}. \texttt{lake\ build} completes the target in 1 496 jobs
-from the deposit's own unpack (1 489 on the incremental build machine), exit 0, the four modules and the root import in the
+from the deposit's own unpack (1 490 on the incremental build machine), exit 0, the four modules and the root import in the
 default target.
 
 {\scriptsize\begin{longtable}[]{@{}
@@ -1414,40 +1414,40 @@ result
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{lake\ build} (default target) & 1 496 jobs from the deposit's own unpack (1 489 on the build machine), exit 0, 4 modules + root \\
+\texttt{lake\ build} (default target) & 1 496 jobs from the deposit's own unpack (1 490 on the build machine), exit 0, 4 modules + root \\
 axioms of the 63 cited theorems & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} at most; twenty-three of the 63 print none \\
 \texttt{gate.sh} & \texttt{PASS\ (63\ declarations,\ standard\ axioms\ only)} \\
 sweep of every constant in a \texttt{Segre} module & 117 elaborated constants (declarations, their generated lemmas and one proof auxiliary), 0 non-standard \\
 \texttt{sorryAx} reachable & no \\
 tree size & 728 lines in four modules + 4 in the root; 85 declarations (63 theorems, 22 definitions) \\
 tamper suite & 6 of 6 planted defects rejected, tree restored byte-identically \\
-conclusion mutations & \textbf{260 generated, 260 rejected, none survived}: the four empty-table statements are now characterisations over \texttt{List.range\ 9} (\texttt{S8\ r\ =\ {[}{]}\ $\leftrightarrow$\ r\ =\ 2\ $\lor$\ r\ =\ 5\ $\lor$\ r\ =\ 8}, and the same for \texttt{S8mod}, \texttt{S8b}, with \texttt{S8\_sub\_S8mod} carrying the characterisation), \texttt{XD\_sound} states that its bound is the exact floor of \texttt{q²/\allowbreak 2}, and \texttt{nine\_points} states \(9\cdot 820 + 1 = 7381\) with the strict inequality; the six survivors of the earlier tree (\texttt{S8\_empty}, \texttt{S8mod\_empty}, \texttt{S8b\_empty}, \texttt{S8\_sub\_S8mod}, \texttt{XD\_sound}, \texttt{nine\_points}) are all killed \\
+conclusion mutations & \textbf{260 generated, 260 rejected, none survived}: the four empty-table statements are now characterisations over \texttt{List.range\ 9} (\texttt{S8\ r\ =\ {[}{]}\ $\leftrightarrow$\ r\ =\ 2\ $\lor$\ r\ =\ 5\ $\lor$\ r\ =\ 8}, and the same for \texttt{S8mod}, \texttt{S8b}, with \texttt{S8\_sub\_S8mod} carrying the characterisation), \texttt{XD\_sound} states that its bound is the ceiling of \texttt{q²/\allowbreak 2}, i.e.~the floor of \texttt{(q²+1)/\allowbreak 2}, pinned by the exact division identity \(2\lceil q^2/2\rceil=q^2+(q^2\bmod 2)\), and \texttt{nine\_points} states \(9\cdot 820 + 1 = 7381\) with the strict inequality; the six survivors of the earlier tree (\texttt{S8\_empty}, \texttt{S8mod\_empty}, \texttt{S8b\_empty}, \texttt{S8\_sub\_S8mod}, \texttt{XD\_sound}, \texttt{nine\_points}) are all killed \\
 hypothesis ablation & 43 ablated proofs fail the test, 0 hypotheses unused, 0 skipped \\
 contradiction probe & 0 contradictory, 24 consistent, 39 statements without hypotheses as the probe sees them (the eight trivial-section theorems carry their q $\ne$ 0 hypotheses through a section variable) \\
 linter & 0 warnings in 4 files \\
 layer 8 (satisfiability) & 42 of 63 certified, 21 unresolved, recorded as unresolved and not as passed \\
-independent check of the \S{}9 machinery & \texttt{verification/\allowbreak q9\_\allowbreak independent\_\allowbreak check/\allowbreak }: 11 816 pairs, 468 bound certificates, 31 of 31 line--flag certificates, 13 of 13 controls; trivial classes of PG(4,q) for q = 2--5 and real classes of PG(3,q) for q = 3, 5, 7, 9 \\
-independent re-run of Marshall's computation & 2026-12-10 and 2026-12-11 on two machines: second encoding (own geometry and totalizer encoder, independent of Marshall's code), kissat 4.0.4; every DRAT proof converted to LRAT by \texttt{drat-trim\ -L} and the LRAT file checked by \texttt{cake\_lpr}, the CakeML LPR checker (released \texttt{cake\_lpr.S}, checksum verified); 1 414 formulas --- 167 monolithic cubes, 1 224 split children, 19 cover formulas, 4 planar-enumeration formulas --- all UNSAT with every LRAT proof verified; all 1 414 formula hashes reproduced on the other machine (Linux/x86-64 and macOS/arm64) \\
-layers 9--12 & 23 notions inventoried (layer 9), 3 bridged by name and 20 with a prose definition or a bridge the heuristic does not name-match (Section 10 and \texttt{LAYER10\_BRIDGES.md}); the 19 cited anchors of \S{}10 resolve (4 fully qualified, checked by the format checker; 15 shorthand \texttt{:NN}, checked by hand on the declaration line); nine review families; rounds 1--3 produced 212 findings, round 4 is recorded in \texttt{REVIEW\_TRIAGE.md} \\
+independent check of the \S{}9 machinery & \texttt{verification/\allowbreak q9\_\allowbreak independent\_\allowbreak check/\allowbreak }: 11 816 pairs, 468 bound certificates, 19 distinct line--flag certificates (12 of them also checked for Theorem F's parameter set), 13 of 13 controls; trivial classes of PG(4,q) for q = 2--5 and real classes of PG(3,q) for q = 3, 5, 7, 9 \\
+independent re-run of Marshall's computation & 2026-12-10 and 2026-12-11 on two machines: second encoding (own geometry and totalizer encoder, independent of Marshall's code), kissat 4.0.4; every DRAT proof converted to LRAT by \texttt{drat-trim\ -L} and the LRAT file checked by \texttt{cake\_lpr}, the CakeML LPR checker (released \texttt{cake\_lpr.S}, checksum verified); 1 414 formulas --- 167 monolithic cubes, 1 224 split children, 19 cover formulas, 4 planar-enumeration formulas --- all UNSAT with every LRAT proof verified; every one of the 1 414 formulas hashed on both platforms (Linux/x86-64 and macOS/arm64), 1 414 of 1 414 hashes equal \\
+layers 9--12 & 23 notions inventoried (layer 9), 3 bridged by name and 20 with a prose definition or a bridge the heuristic does not name-match (Section 10 and \texttt{LAYER10\_BRIDGES.md}); the 19 cited anchors of \S{}10 resolve (4 fully qualified, checked by the format checker; 15 shorthand \texttt{:NN}, checked by hand on the declaration line); nine review families; rounds 1--3 produced 212 findings, rounds 4 and 5 are recorded in \texttt{REVIEW\_TRIAGE.md} \\
 layer 13 & blind re-formalisation, then comparison with the declarations at the pin: \textbf{8 statement pairs --- 4 agree, 3 narrower in the tree with the narrowing disclosed in Sections 2 and 9, 1 blind statement wrong where the paper is right} (\texttt{LAYER13\_COMPARISON.md}, \texttt{reviews/\allowbreak blind\_\allowbreak statements.\allowbreak md}) \\
-layer 14 & every declaration against the sentence citing it: \textbf{27 statement rows --- 0 identical, 11 weaker in the tree and each narrowed in the paper, 16 with no Lean declaration (geometric, computational, or a restatement)} (\texttt{STATEMENT\_SHEET.md}) \\
+layer 14 & every numbered statement against the declarations cited for it: \textbf{27 statement rows --- 0 identical, 12 weaker in the tree and each narrowed in the paper, 15 with no Lean declaration (geometric, computational, or a restatement)} (\texttt{STATEMENT\_SHEET.md}) \\
 layer 15 & prior-art claims with locators: \textbf{10 claims, each with its locator and verdict; no priority claim; Marshall's (2,5) result is cited as a hypothesis, and its computation is re-run independently (row above)} (\texttt{LAYER15\_CLAIMS.md}) \\
 \end{longtable}}
 
-Every count in this section was re-run for this build: the supplement's Python validations were re-run on the author's package at the pin (the system check on the eight trivial classes of PG(4,2) and PG(4,3), the non-Boolean identity check with random weights, the line--flag check on the same classes, the exact re-checks for q = 3 and q = 4, the full q = 7 run with the Gavrilyuk--Matkin list --- 2 802 pairs --- and the q = 8 run with Theorem D(b) --- 3 122 pairs --- both \texttt{VERDICT:\ all\ pairs\ certified}, and the negative controls for the four certificate types, all rejected); \texttt{viprchk} was built from \texttt{scipopt/\allowbreak vipr} at commit \texttt{35f6fbf} and checked the 24 lattice certificates and the five exact certificates of \texttt{runs/\allowbreak exact}, with \texttt{compare\_cert.py} re-deriving each certificate's problem in exact rational arithmetic; and the Filmus Lean tree (\texttt{YuvalFilmus/\allowbreak grassmann-degree-one} at \texttt{39e1cad}) was rebuilt, not read: Lean 4.27.0 with Mathlib v4.27.0 from the cache, \texttt{lake\ build} 3 195 jobs, exit 0. The one validation not re-run is the author's positive control at the size of \texttt{Line(H)} for q = 8: the deposit ships no script for it, only the CP-SAT log of the forced (nontrivial) case at that size, and it is not claimed here. The Lean tree in this deposit was rebuilt from its own unpack (Lean 4.25.0, Mathlib v4.25.0 at \texttt{1ccd71f89c}): \texttt{lake\ build} 1 496 jobs, exit 0; \texttt{gate.sh} PASS with 117 constants swept and 23 axiom-free; and the tamper suite rejected 6 of 6 there.
+Every count in this section comes from a recorded run. Re-run for this build at the pin: the supplement's Python validations, on the author's package (the system check on the eight trivial classes of PG(4,2) and PG(4,3), the non-Boolean identity check with random weights, the line--flag check on the same classes, the exact re-checks for q = 3 and q = 4, the full q = 7 run on the modular candidate list \texttt{X7mod} --- 2 802 (residue, size) pairs --- and the q = 8 run with Theorem D(b) --- 3 122 pairs --- both \texttt{VERDICT:\ all\ pairs\ certified}, and the negative controls for the four certificate types, all rejected); \texttt{viprchk} was built from \texttt{scipopt/\allowbreak vipr} at commit \texttt{35f6fbf} and checked the 24 certificates of \texttt{runs/\allowbreak lat} (12 bound-tightening, checked with \texttt{check\_obbt.py}, and 12 lattice-reformulation, checked with \texttt{compare\_lat.py}) and the five exact certificates of \texttt{runs/\allowbreak exact} (checked with \texttt{compare\_cert.py}), each problem re-derived in exact rational arithmetic; and the Filmus Lean tree (\texttt{YuvalFilmus/\allowbreak grassmann-degree-one} at \texttt{39e1cad}) was rebuilt, not read: Lean 4.27.0 with Mathlib v4.27.0 from the cache, \texttt{lake\ build} 3 195 jobs, exit 0. The one validation not re-run is the author's positive control at the size of \texttt{Line(H)} for q = 8: the deposit ships no script for it, only the CP-SAT log of the forced (nontrivial) case at that size, and it is not claimed here. The layer 13--15 rows are filled from the records named beside them; the hypothesis-ablation, linter and satisfiability layers are carried from 10 December on the same declarations, the restatement adding or removing no hypothesis; and the hand check cited in \S{}14 is the author's, on the numbered statements at the pin. The Lean tree in this deposit was rebuilt from its own unpack (Lean 4.25.0, Mathlib v4.25.0 at \texttt{1ccd71f89c}): \texttt{lake\ build} 1 496 jobs, exit 0; \texttt{gate.sh} PASS with 117 constants swept and 23 axiom-free; and the tamper suite rejected 6 of 6 there.
 
-The computational content of Marshall's proof was re-run independently: a second encoding of the same case data --- own geometry and totalizer encoder, independent of Marshall's code --- solved with kissat 4.0.4, which writes a DRAT proof; \texttt{drat-trim\ -L} converts each DRAT proof to LRAT; and \texttt{cake\_lpr}, the CakeML LPR checker built from its released generated assembly (SHA-256 verified), checks the LRAT file. All 1 414 formulas are UNSAT with a proof that a formally verified checker has verified: the 167 monolithic cube formulas, all 1 224 split children, the 19 cover formulas and the 4 planar-enumeration completeness formulas. The seven split parents are closed by their children and cover certificates, as in the source. No proof of Marshall's was used and no verdict of his was inherited. The conversion cost 24 h CPU and the checking 0.9 h CPU, on top of 15 h CPU of solving. Every one of the 1 414 formulas was also rebuilt from the encoder on the other machine, and all 1 414 CNF hashes agree with the first run, on Linux/x86-64 and on macOS/arm64: the determinism claim is total, not sampled. What is not machine-checked here is the hand reduction from a set of type (2,5) to the case list and the encoder semantics, which remain the argument of the cited note: the hypothesis of Theorem F stays a hypothesis, but it no longer rests on an unrefereed computation.
+The computational content of Marshall's proof was re-run independently: a second encoding of the same case data --- own geometry and totalizer encoder, independent of Marshall's code --- solved with kissat 4.0.4, which writes a DRAT proof; \texttt{drat-trim\ -L} converts each DRAT proof to LRAT; and \texttt{cake\_lpr}, the CakeML LPR checker built from its released generated assembly (SHA-256 verified), checks the LRAT file. All 1 414 formulas are UNSAT with a proof that a formally verified checker has verified: the 167 monolithic cube formulas, all 1 224 split children, the 19 cover formulas and the 4 planar-enumeration completeness formulas. The seven split parents are closed by their children and cover certificates, as in the source. No proof of Marshall's was used and no verdict of his was inherited. The conversion cost 24 h CPU and the checking 0.9 h CPU, on top of 15 h CPU of solving. Every one of the 1 414 formulas was rebuilt from the encoder on both platforms --- all 1 414 re-encoded on Linux for this build, all 1 414 on macOS --- and the two per-formula hash lists agree entry for entry, 1 414 of 1 414: the determinism claim is total and cross-platform, not sampled. What is not machine-checked here is the hand reduction from a set of type (2,5) to the case list and the encoder semantics, which remain the argument of the cited note: the hypothesis of Theorem F stays a hypothesis, but no solver verdict need be trusted for those 1 414 CNFs.
 
 Independent of this pipeline, the supplement's own validation suite (Section 10 of the author's draft,
 \texttt{V1}--\texttt{V8}) checks the systems against geometry and against known cases: every row of $\Sigma$\_q on the eight
 trivial classes of PG(4,2) and PG(4,3) (\texttt{validate\_system.py}); the non-Boolean identities with random
-integer weights (\texttt{verify\_identities.py}); a positive control at the size of \texttt{Line(H)} for q = 8; the
-known classifications for q = 3 and q = 4, and the full q = 7 run with the Gavrilyuk--Matkin list (2802
+integer weights (\texttt{verify\_identities.py}); the
+known classifications for q = 3 and q = 4, and the full q = 7 run on the modular list (2802
 pairs) and the q = 8 run with Theorem D(b) (3122 pairs); negative controls for every certificate type
 (Farkas, bound tightening, lattice, VIPR); and the line--flag system of \S{}9 on the eight trivial classes
-(\texttt{validate\_flags.py}). Every one of these was re-run for this build on the author's package at the pin, with
-one exception: the positive control at the size of \texttt{Line(H)} for q = 8 has no shipped script (the deposit
-ships only the CP-SAT log of the forced, nontrivial case at that size), so it is the one validation not
+(\texttt{validate\_flags.py}). Everything else in \texttt{V1}--\texttt{V8} was re-run for this build on the author's package at the pin. One item is
+not re-run: the positive control at the size of \texttt{Line(H)} for q = 8 has no shipped script (the deposit
+ships only the CP-SAT log of the forced, nontrivial case at that size, in which the trivial solution is excluded), so it is the one validation not
 re-run here. The logs are \texttt{verification/\allowbreak v123/\allowbreak reruns/\allowbreak }.
 
 Independently of both, the q = 9 machinery was rebuilt a third time from this paper and checked against the
@@ -1496,7 +1496,7 @@ the PG(3,7), PG(3,8) parameter lists & Gavrilyuk--Matkin, J. Combin. Des. 26 (20
 Theorem C (q = 8) & not found \\
 Theorem D(c), (d) (q = 9, 11) & not found; Gavrilyuk--Matkin leave PG(3,9) open \\
 Theorem E (q = 9, conditional) and the line--flag system & not found; the reduction to PG(3,9), the bound display and the conditional statement were not found in the sources searched \\
-Theorem F (q = 9, on Marshall's computation) and the rows of Lemma 9.2 & not found; Marshall's computation (2026, not yet refereed) is cited, and its computational content --- the planar enumeration, the 174 cubes, the 1 224 children and the 23 completeness formulas --- is re-run independently here (\S{}11); a hand proof that PG(3,9) has no set of type (2,5) would remove the assumption and leave only the condition that 36 and 37 are not both realised \\
+Theorem F (q = 9, on Marshall's computation) and the rows of Lemma 9.2 & not found; Marshall's computation (2026, not yet refereed) is cited, and its computational content --- the 167 monolithic cubes, the 1 224 children, the 19 cover and 4 planar-enumeration formulas --- is re-run independently here (\S{}11); a hand proof that PG(3,9) has no set of type (2,5) would remove the assumption and leave only the condition that 36 and 37 are not both realised \\
 Corollary 1.1, q = 7 part & follows from Theorem A and Filmus's propagation lemmas (formalised in \texttt{YuvalFilmus/\allowbreak grassmann-degree-one}) and from D'haeseleer--Ihringer--Mannaert--Storme; not new \\
 Corollary 1.1, q = 8 part & follows from Theorem C and the same propagation and affine results; not new \\
 the Lean arithmetic core & not found in Mathlib, PaperLib, atlas-lean, the Filmus tree, the AFP, HOL Light or Rocq \\

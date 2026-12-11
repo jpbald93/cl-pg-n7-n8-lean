@@ -213,7 +213,7 @@ theorem S8mod_table :
 /-- Even without the Gavrilyuk–Matkin list, exactly the residues 2, 5 and 8 admit no solid parameter. -/
 theorem S8mod_empty : ∀ r ∈ List.range 9, (S8mod r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8) := by decide
 
-/-- The GM-based table is a sub-table of the unconditional one, and both tables are empty on the same three residues. -/
+/-- The GM-based table is a sub-table of the unconditional one, and it is empty exactly on the residues 2, 5 and 8, where `S8_empty` shows `S8` is empty. -/
 theorem S8_sub_S8mod : ∀ r ∈ List.range 9, (∀ x ∈ S8 r, x ∈ S8mod r) ∧ (S8mod r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8) := by decide
 
 /-! #### Tables with seven of the eight Gavrilyuk–Matkin exclusions (x = 13 admitted) -/

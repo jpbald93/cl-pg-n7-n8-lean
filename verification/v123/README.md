@@ -8,7 +8,7 @@ the workspace host where noted. Nothing here is a plan: each file is the output 
 
 Filled in the paper from the records that already existed: `records/LAYER13_COMPARISON.md` (8 statement
 pairs: 4 agree, 3 narrower, 1 blind statement wrong), `records/STATEMENT_SHEET.md` (27 rows: 0 identical,
-11 weaker, 16 with no declaration), `records/LAYER15_CLAIMS.md` (10 prior-art claims with locators). No
+12 weaker, 15 with no declaration), `records/LAYER15_CLAIMS.md` (10 prior-art claims with locators). No
 new run.
 
 ## 2. LRAT conversion and the CakeML LPR checker
@@ -54,7 +54,7 @@ See `reruns/` (logs) — the bodies below are the sentences the paper carries.
 ## 4. The Lean restatement
 
 See `lean/`. Pin `db5d6f5674c83b8642b89d773ac1143e8e109c17`: the four empty-table statements are now
-characterisations over `List.range 9`, `XD_sound` states its bound is the exact floor of q²/2, and
+characterisations over `List.range 9`, `XD_sound` states its bound is the ceiling of q²/2, i.e. the floor of (q²+1)/2, and
 `nine_points` states `9·820 + 1 = 7381` with the strict inequality. Gate `PASS (63 declarations, standard
 axioms only)`, sweep 117 constants 0 non-standard, 23 axiom-free of 63, tamper 6/6, conclusion mutations
 260 generated and 260 rejected (`lc_audit/summary.md`), contradiction probe 0/24/39.

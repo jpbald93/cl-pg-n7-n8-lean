@@ -1,0 +1,74 @@
+gate.sh 2026-12-11 14:00:14 UTC in /home/jackagent/dep124final/lean
+sources: Segre.lean Segre/Bridge.lean Segre/CameronLieblerPG48.lean Segre/Farkas.lean Segre/Moments.lean 
+stage 0: no forbidden tokens
+--- lake build (exit 0)
+Build completed successfully (1490 jobs).
+--- lake env lean checks/AxiomsGate.lean (exit 0)
+'CLPG48.residue_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.point_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.second_moment_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.theta2_dvd' depends on axioms: [propext, Quot.sound]
+'CLPG48.sieve8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.sieve8_of_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.sieve7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.sieve7_of_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.X7mod_eq' does not depend on any axioms
+'CLPG48.S7mod_table' does not depend on any axioms
+'CLPG48.triv_r1_x1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.triv_r1_x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.triv_r1_xq2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.triv_r1_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.triv_r0_x0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.triv_r0_x1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.triv_r0_xq2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.triv_r0_xq2m1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.R8_table' does not depend on any axioms
+'CLPG48.S8_table' does not depend on any axioms
+'CLPG48.S8_empty' does not depend on any axioms
+'CLPG48.X8b_eq' does not depend on any axioms
+'CLPG48.S8b_table' does not depend on any axioms
+'CLPG48.S8b_empty' does not depend on any axioms
+'CLPG48.X8mod_eq' does not depend on any axioms
+'CLPG48.S8mod_table' does not depend on any axioms
+'CLPG48.S8mod_empty' does not depend on any axioms
+'CLPG48.S8_sub_S8mod' depends on axioms: [propext, Quot.sound]
+'CLPG48.XD_table' does not depend on any axioms
+'CLPG48.RD_table' does not depend on any axioms
+'CLPG48.S9D_table' does not depend on any axioms
+'CLPG48.th3q_sub_th2q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.th2q_sub_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.global_solid_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.global_solid_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.global_plane_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.global_plane_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.global_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.insolid_plane_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.insolid_point_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.pg3_incident_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.projectiveLine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.farkas_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.farkas_bounds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.theoremD_7' does not depend on any axioms
+'CLPG48.theoremD_8' does not depend on any axioms
+'CLPG48.theoremD_9' does not depend on any axioms
+'CLPG48.theoremD_11' does not depend on any axioms
+'CLPG48.mem_R_iff' depends on axioms: [propext, Quot.sound]
+'CLPG48.mem_R_lt' depends on axioms: [propext, Quot.sound]
+'CLPG48.S8b_sound' depends on axioms: [propext, Quot.sound]
+'CLPG48.S7mod_sound' depends on axioms: [propext, Quot.sound]
+'CLPG48.XD_sound' depends on axioms: [propext, Quot.sound]
+'CLPG48.sieve9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.sieve9_of_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.S9E_table' does not depend on any axioms
+'CLPG48.S9F_table' does not depend on any axioms
+'CLPG48.S9G_table' does not depend on any axioms
+'CLPG48.line_sum_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLPG48.lineTypes9_marshall' does not depend on any axioms
+'CLPG48.marshallPairs9_table' does not depend on any axioms
+'CLPG48.B_bound' depends on axioms: [propext, Quot.sound]
+'CLPG48.nine_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+stage 2: 63 REQUIRED declarations, standard axioms only
+--- lake env lean checks/AxiomsSweep.lean (exit 0)
+SWEEP 117 constants, 0 nonstandard
+stage 3: sweep of 117 Segre constants, standard axioms only
+PASS (63 declarations, standard axioms only)

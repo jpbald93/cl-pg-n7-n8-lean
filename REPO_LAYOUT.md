@@ -1,9 +1,9 @@
 # Repository layout versus the deposit archive
 
-This repository is the v1.2.3 deposit of *Cameron–Liebler line classes of PG(n,7) and PG(n,8)*,
+This repository is the v1.2.4 deposit of *Cameron–Liebler line classes of PG(n,7) and PG(n,8)*,
 with one difference forced by GitHub's limit of 100 MB per file. The authoritative archive is
 `Paper-CLPG78-deposit.zip`, attached to the release
-<https://github.com/jpbald93/cl-pg-n7-n8-lean/releases/tag/v1.2.3> and recorded in
+<https://github.com/jpbald93/cl-pg-n7-n8-lean/releases/tag/v1.2.4> and recorded in
 `DEPOSIT_ZIP.sha256`.
 
 Two files of the archive are too large to live in the repository tree:

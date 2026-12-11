@@ -1,0 +1,39 @@
+ok th3q_sub_th2q rejected (exit 1)
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Segre/Moments.lean:27:59: error: unsolved goals
+q : ℚ
+⊢ q ^ 3 = q ^ 2
+ok global_solid_second rejected (exit 1)
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Segre/Moments.lean:45:36: error: unsolved goals
+q C S2 : ℚ
+⊢ q * C ^ 2 + q ^ 2 * C ^ 2 + q ^ 3 * S2 + C ^ 2 = q * C + q ^ 2 * C + q ^ 3 * S2 + C
+ok sieve8 rejected (exit 1)
+Segre/CameronLieblerPG48.lean:290:2: error: Type mismatch
+  (sieve8 D).mp this
+has type
+  D % 73 = 0 ∨ D % 73 = 8
+but is expected to have type
+  D % 73 = 0 ∨ D % 73 = 9
+ok triv_r1_x1 rejected (exit 1)
+case refine_5
+q : ℚ
+hq : q ≠ 0
+hq1 : q + 1 ≠ 0
+⊢ 1 + q * 4 + q ^ 2 * 7 + q ^ 3 * 8 + q ^ 4 * 6 + q ^ 5 * 3 + q ^ 6 =
+    q * 4 + q ^ 2 * 7 + q ^ 3 * 8 + q ^ 4 * 6 + q ^ 5 * 3 + q ^ 6
+ok theoremD_8 rejected (exit 1)
+Segre/Farkas.lean:107:2: error: Tactic `decide` proved that the proposition
+  List.filter (fun x => ! [9, 10, 11, 13, 16, 18, 19, 20].contains x) (XD 8) = [22, 25, 27, 28, 29, 30]
+is false
+ok S8b_sound rejected (exit 1)
+has type
+  x ∈ trivial8 r
+but is expected to have type
+  x ∈ trivial7 r
+in the application
+  Or.inl h3

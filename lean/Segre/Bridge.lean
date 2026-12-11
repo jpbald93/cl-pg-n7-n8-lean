@@ -38,7 +38,7 @@ theorem S7mod_sound (r x : ℕ) (hx : x ∈ S7mod r) :
   · exact Or.inl h3
 
 /-- The parameters of Table 4's second column are the ones the modular equality allows: `x ∈ XD q` implies
-`q < x`, `x ≤ (q²+1)/2` with that bound the exact floor of `q²/2` (`2 * ((q²+1)/2) = q² + (q² - 2*(q²/2))`),
+`q < x`, `x ≤ (q²+1)/2` with that bound the ceiling of `q²/2`, i.e. the floor of `(q²+1)/2` (`2 * ((q²+1)/2) = q² + (q² - 2*(q²/2))`),
 and `R q x` non-empty. -/
 theorem XD_sound (q x : ℕ) (hx : x ∈ XD q) :
     2 * ((q * q + 1) / 2) = q * q + (q * q - 2 * (q * q / 2)) ∧

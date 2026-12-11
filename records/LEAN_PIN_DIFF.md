@@ -181,7 +181,7 @@ was re-run at `dbdce5`: `PASS (63 declarations, standard axioms only)`.
 * `S8_empty`, `S8mod_empty`, `S8b_empty`: from `S8 2 = [] ∧ S8 5 = [] ∧ S8 8 = []` (and the same for
   the other two) to the characterisation `∀ r ∈ List.range 9, (S8 r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8)`;
 * `S8_sub_S8mod`: the sub-table property plus the same characterisation at each residue;
-* `XD_sound`: the conclusion gains the exact-floor clause
+* `XD_sound`: the conclusion gains the exact division clause (the ceiling of q²/2)
   `2 * ((q*q+1)/2) = q*q + (q*q - 2*(q*q/2))`;
 * `nine_points`: from `9 * 820 < 7381` to `9 * 820 + 1 = 7381 ∧ 9 * 820 < 7381`.
 
@@ -190,3 +190,14 @@ characterisations, two `omega` steps for `XD_sound`, `norm_num` for the count). 
 longer (728 body lines), the sweep has one more constant (117; the proof auxiliary
 `XD_sound._proof_1_6`), and the mutation run generates 260 conclusions and Lean rejects all 260.
 Gate `PASS (63 declarations, standard axioms only)`, tamper 6/6, 23 of 63 axiom-free: unchanged.
+
+## Pin `94389d9` (2026-12-11, v1.2.4: docstrings only, no statement or proof change)
+
+`db5d6f5` → `94389d9` edits two docstrings after the round-5 review: `Bridge.lean` now calls the bound
+the ceiling of `q²/2`, i.e. the floor of `(q²+1)/2` (it said "exact floor"); the `S8_sub_S8mod` docstring
+now says the GM-based table is empty exactly on the residues 2, 5 and 8, where `S8_empty` shows `S8` is
+empty (it claimed both tables had the same empty set). Line counts are unchanged (728 body lines, 732
+with the root import), so every `:NN` anchor is unchanged. Rebuilt and re-run at the pin: `lake build`
+1 490 jobs on the build machine (exit 0), `gate.sh` `PASS (63 declarations, standard axioms only)` with
+`SWEEP 117 constants, 0 nonstandard`, 23 of 63 axiom-free, tamper 6/6, 260 conclusion mutants rejected
+of 260, contradiction probe 0 contradictory / 24 consistent / 39 without hypotheses.

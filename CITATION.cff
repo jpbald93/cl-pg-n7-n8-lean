@@ -6,7 +6,7 @@ authors:
     given-names: Josh
     orcid: "https://orcid.org/0009-0002-1317-6489"
 date-released: 2026-12-11
-version: "1.2.3"
+version: "1.2.4"
 repository-code: "https://github.com/jpbald93/cl-pg-n7-n8-lean"
 license: CC-BY-4.0
 type: software
@@ -16,5 +16,5 @@ abstract: >-
   and of a Lean 4 arithmetic core formalising the residue and index steps, the size sieves (q = 7, 8 and
   9), the Marshall-conditioned step of §9.3, an independent re-run of Marshall's computation with every proof converted to LRAT and checked by the CakeML LPR checker, an
   independent second implementation of the q = 9 systems and certificates, the moment identities, the
-  parameter tables and Farkas soundness — with the paper in the series' house format, the verification
+  parameter tables and Farkas soundness — with the round-5 independent review applied, the paper in the series' house format, the verification
   battery, the prior-art gate and the review triage.

@@ -1,0 +1,23 @@
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '2503bfb5e2d4d8202165f5bd2cc39e44a3be31c3'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '2ed4ba69b6127de8f5c2af83cccacd3c988b06bf'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '009064c21bad4d7f421f2901c5e817c8bf3468cb'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'e8ef4bdd7a23c3a37170fbd3fa7ee07ef2a54c2d'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '26e4c7c0e63eb3e6cce3cf7faba27b8526ea8349'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '2781d8ad404303b2fe03710ac7db946ddfe3539f'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '5c78955e8375f872c085514cb521216bac1bda17'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '1dae8b12f8ba27576ffe5ddee78bebf6458157b0'
+✔ [1491/1496] Built Segre.Moments (1.1s)
+✔ [1492/1496] Built Segre.CameronLieblerPG48 (4.1s)
+✔ [1493/1496] Built Segre.Bridge (877ms)
+✔ [1494/1496] Built Segre.Farkas (1.0s)
+✔ [1495/1496] Built Segre (843ms)
+Build completed successfully (1496 jobs).
+BUILD=0

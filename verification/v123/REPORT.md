@@ -9,7 +9,7 @@ jobs, gate PASS, tamper 6/6). Pin `db5d6f5674c83b8642b89d773ac1143e8e109c17`.
 
 The three rows now state their result instead of naming the method: layer 13 — 8 statement pairs
 compared, 4 agree, 3 narrower with the narrowing disclosed, 1 blind statement wrong where the paper is
-right; layer 14 — 27 statement rows, 0 identical, 11 weaker and each narrowed in the paper, 16 with no
+right; layer 14 — 27 statement rows, 0 identical, 12 weaker and each narrowed in the paper, 15 with no
 Lean declaration; layer 15 — 10 prior-art claims, each with its locator and verdict, no priority claim.
 Filled from the existing records (`LAYER13_COMPARISON.md`, `STATEMENT_SHEET.md`, `LAYER15_CLAIMS.md`).
 While filling them, the layer-13 row in `VERIFICATION.md` was found to say 5 agree / 2 blind errors where
@@ -51,7 +51,7 @@ by a formally verified checker.
 
 Pin `db5d6f5`. `S8_empty`, `S8mod_empty`, `S8b_empty` are now characterisations over `List.range 9`
 (`S8 r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8`); `S8_sub_S8mod` carries the same characterisation; `XD_sound`
-states that its bound is the exact floor of q²/2; `nine_points` states `9·820 + 1 = 7381` with the strict
+states that its bound is the ceiling of q²/2, i.e. the floor of (q²+1)/2; `nine_points` states `9·820 + 1 = 7381` with the strict
 inequality. Rebuilt, gated, swept, tampered, mutated, axiom-printed:
 `lake build` 1 496 jobs exit 0; `gate.sh` `PASS (63 declarations, standard axioms only)`; 117 constants,
 0 non-standard (116 before: one compiler proof auxiliary, `XD_sound._proof_1_6`); 23 of 63 axiom-free;

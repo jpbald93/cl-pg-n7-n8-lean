@@ -3,12 +3,12 @@
 Pin `db5d6f5674c83b8642b89d773ac1143e8e109c17` (v1.2.3: 4 modules + root, 728 body lines and 4 in the
 root, 85 declarations — 63 theorems and lemmas, 22 definitions). Gate, axioms, sweep and tamper:
 `lean/checks/evidence/gate_last.log`, 2026-12-11, from this tree. Layers 4 and 5 (mutations, contradiction probe) are the `leancheck`
-run of 2026-12-11 on this tree at `db5d6f5`; layers 6–8 are unchanged and come from the 2026-12-10 run,
+run of 2026-12-11 on this tree at `94389d9`; layers 6–8 are unchanged and come from the 2026-12-10 run,
 because the restatement adds or removes no hypothesis (see below).
 
 | layer | result |
 |---|---|
-| 1 gate | `PASS (63 declarations, standard axioms only)`; forbidden-token scan clean; build 1 496 jobs on the default target from the deposit's own unpack (1 489 incremental), exit 0; 23 of the 63 print no axiom |
+| 1 gate | `PASS (63 declarations, standard axioms only)`; forbidden-token scan clean; build 1 496 jobs on the default target from the deposit's own unpack (1 490 incremental), exit 0; 23 of the 63 print no axiom |
 | 2 tamper | 6 of 6 planted defects rejected (`th3q_sub_th2q`, `global_solid_second`, `sieve8`, `triv_r1_x1`, `theoremD_8`, `S8b_sound`), tree restored |
 | 3 sweep | 117 `Segre` constants (116 declarations and generated lemmas + one proof auxiliary), 0 non-standard |
 | 4 mutations | 260 generated, 260 rejected, 0 survived |
@@ -26,7 +26,7 @@ their own mutation (`S8_empty` `S8 8 = []` → `S8 9 = []` and the same for `S8m
 `(q²+1)/2` → `(q²+2)/2`, `nine_points` `7381` → `7382`). At `db5d6f5` the four empty-table statements
 became characterisations over `List.range 9` (`S8 r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8`, and the same for
 `S8mod`, `S8b`, with `S8_sub_S8mod` carrying the characterisation alongside the sub-table property);
-`XD_sound` now states that its bound is the exact floor of `q²/2`
+`XD_sound` now states that its bound is the ceiling of `q²/2`, i.e. the floor of `(q²+1)/2`
 (`2 * ((q²+1)/2) = q² + (q² - 2*(q²/2))`), and `nine_points` states `9 * 820 + 1 = 7381` together with
 `9 * 820 < 7381`. The mutation run on this tree generates 260 mutants and Lean rejects all 260:
 `verification/v123/lean/lc_audit/summary.md`.

@@ -4,7 +4,7 @@
 
 The paper cites 19 anchors in §10. Four are fully qualified and checked by
 `check_paper_format.py --lean-tree lean`; the fifteen shorthand `:NN` anchors were checked by hand on the
-first line of the declaration at pin `db5d6f5`.
+first line of the declaration at pin `94389d9`.
 
 | anchor | declaration |
 |---|---|
