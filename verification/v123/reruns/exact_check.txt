@@ -1,0 +1,65 @@
+sha256sum: /home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r0_L128115_complete.vipr.opt: No such file or directory
+q8_r0_L128115: sha256 MISMATCH
+Traceback (most recent call last):
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 78, in <module>
+    main()
+    ~~~~^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 22, in main
+    assert next(T) == 'VER'; ver = next(T)
+           ~~~~^^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 12, in tokens
+    with open(fn) as f:
+         ~~~~^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r0_L128115_complete.vipr.opt'
+sha256sum: /home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r0_L128700_complete.vipr.opt: No such file or directory
+q8_r0_L128700: sha256 MISMATCH
+Traceback (most recent call last):
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 78, in <module>
+    main()
+    ~~~~^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 22, in main
+    assert next(T) == 'VER'; ver = next(T)
+           ~~~~^^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 12, in tokens
+    with open(fn) as f:
+         ~~~~^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r0_L128700_complete.vipr.opt'
+sha256sum: /home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r0_L171405_complete.vipr.opt: No such file or directory
+q8_r0_L171405: sha256 MISMATCH
+Traceback (most recent call last):
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 78, in <module>
+    main()
+    ~~~~^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 22, in main
+    assert next(T) == 'VER'; ver = next(T)
+           ~~~~^^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 12, in tokens
+    with open(fn) as f:
+         ~~~~^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r0_L171405_complete.vipr.opt'
+sha256sum: /home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r1_L132860_complete.vipr.opt: No such file or directory
+q8_r1_L132860: sha256 MISMATCH
+Traceback (most recent call last):
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 78, in <module>
+    main()
+    ~~~~^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 22, in main
+    assert next(T) == 'VER'; ver = next(T)
+           ~~~~^^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 12, in tokens
+    with open(fn) as f:
+         ~~~~^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r1_L132860_complete.vipr.opt'
+sha256sum: /home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r1_L133445_complete.vipr.opt: No such file or directory
+q8_r1_L133445: sha256 MISMATCH
+Traceback (most recent call last):
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 78, in <module>
+    main()
+    ~~~~^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 22, in main
+    assert next(T) == 'VER'; ver = next(T)
+           ~~~~^^^
+  File "/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/code/compare_cert.py", line 12, in tokens
+    with open(fn) as f:
+         ~~~~^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jackagent/clpg78_sup/cl-pg-n7-n8-v10/runs/exact/q8_r1_L133445_complete.vipr.opt'

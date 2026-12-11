@@ -1,7 +1,7 @@
 # STATEMENT SHEET — PaperCLPG78 (layer 14)
 
 Every numbered statement of the paper, against the declaration that carries it, at the pin
-`dbdce5293200405e237ee1fa189d4ccbf3fe834e` (the tree with the Marshall rows of §9.3).
+`db5d6f5674c83b8642b89d773ac1143e8e109c17` (the tree with the Marshall rows of §9.3).
 Relation: **SAME** (the declaration states the
 mathematical content the sentence claims), **WEAKER** (the declaration states a strictly smaller claim,
 and the paper says which part is missing), **NONE** (no declaration; reason given).
@@ -15,9 +15,9 @@ Numbering is the paper's (sections 1–14). Line numbers are the first line of t
 | 1.1 | Theorem D(a)–(d): parameter lists for q = 7,8,9,11 (and, for D(a), if x = 18 then every point lies on 1 mod 8 lines) | `theoremD_7` (Farkas.lean:99), `theoremD_8` (:104), `theoremD_9` (:110), `theoremD_11` (:116) | WEAKER: the declarations perform the list subtraction `XD q` minus the parameters refuted by Proposition 6.6; the proposition itself (the 79 certificates) is external. |
 | 3.1 | Theorem B(a),(b): the reduction | — | NONE: geometric. |
 | 1.1 | Corollary 1.1 (Grassmann graphs, affine) | — | NONE: follows from Theorem A/C and cited results. |
-| 9.2 | Theorem E (q = 9, conditional) | `S9E_table` (CameronLieblerPG48.lean:358), `S9F_table` (:369), `sieve9` (:332), `sieve9_of_moment` (:346) | WEAKER: the residue tables and the mod-91 sieve; the line–flag systems, the bound display of §9.1 and their certificates are not in Lean. |
-| 9.3 | Lemma 9.2(a)–(c), the Marshall rows | `line_sum_mod3` (CameronLieblerPG48.lean:388), `lineTypes9_marshall` (:405), `marshallPairs9_table` (:408), `B_bound` (:415), `nine_points` (:418) | WEAKER: the arithmetic of (b) and (c) and the pair list; the geometric construction in (a) and the incidence argument in (c) are stated in the paper, not in Lean. |
-| 9.3 | Theorem F (q = 9, on Marshall's theorem) | `S9G_table` (CameronLieblerPG48.lean:378) with the lemma declarations above | WEAKER: the residue table `S9G_table` and the arithmetic of Lemma 9.2; the line–flag systems, the bounds and their certificates are not in Lean. |
+| 9.2 | Theorem E (q = 9, conditional) | `S9E_table` (CameronLieblerPG48.lean:359), `S9F_table` (:370), `sieve9` (:333), `sieve9_of_moment` (:347) | WEAKER: the residue tables and the mod-91 sieve; the line–flag systems, the bound display of §9.1 and their certificates are not in Lean. |
+| 9.3 | Lemma 9.2(a)–(c), the Marshall rows | `line_sum_mod3` (CameronLieblerPG48.lean:389), `lineTypes9_marshall` (:407), `marshallPairs9_table` (:409), `B_bound` (:416), `nine_points` (:419) | WEAKER: the arithmetic of (b) and (c) and the pair list; the geometric construction in (a) and the incidence argument in (c) are stated in the paper, not in Lean. |
+| 9.3 | Theorem F (q = 9, on Marshall's theorem) | `S9G_table` (CameronLieblerPG48.lean:379) with the lemma declarations above | WEAKER: the residue table `S9G_table` and the arithmetic of Lemma 9.2; the line–flag systems, the bounds and their certificates are not in Lean. |
 | 9.2 | Remark 9.1 (what remains for q = 9) | — | NONE: a discussion of the open pairs and of Marshall's hypothesis. |
 | 9.4 | Remark 9.3 (q = 5) | — | NONE: a counting-system solution, checked by the supplement. |
 | 2 | Lemma 2.1, counts in a subspace | — | NONE: incidence counts of a subspace. |
@@ -28,7 +28,7 @@ Numbering is the paper's (sections 1–14). Line numbers are the first line of t
 | 3.1 | Lemma 3.2, local moments | — | NONE: counting in the quotient PG(3,q); three-point collinearity is geometric. |
 | 3.1 | Lemma 3.3, inside solids and planes | `insolid_plane_second` (:93), `insolid_point_second` (:99) | WEAKER: the plane second moment, and `insolid_point_second` is a rescaled restatement of the second moment; the rest is geometric. |
 | 3.1 | Definition 3.4, the system Σ_q | — | NONE: the system is described, not encoded. |
-| 3.2 | Lemma 3.5, the sieve | `theta2_dvd` (:62), `sieve7` (:260), `sieve7_of_moment` (:294), `sieve8` (:273), `sieve8_of_moment` (:285) | WEAKER: the arithmetic consequences of an assumed integer scaled moment equation; the geometric bridge is not in Lean. |
+| 3.2 | Lemma 3.5, the sieve | `theta2_dvd` (:62), `sieve7` (:261), `sieve7_of_moment` (:295), `sieve8` (:274), `sieve8_of_moment` (:286) | WEAKER: the arithmetic consequences of an assumed integer scaled moment equation; the geometric bridge is not in Lean. |
 | 6 | Lemma 6.1(a), incident degrees | `pg3_incident_degree` (Moments.lean:111) | WEAKER: the final equality only, after substituting the three degree formulas (stated in §6). |
 | 6 | Lemma 6.1(b),(c) | — | NONE: the degree sums and the residue condition are geometric. |
 | 6 | Lemma 6.2, patterns | — | NONE: geometric counting on a line. |

@@ -1,0 +1,5 @@
+original certificate valid: True
+largest multiplier negated -> rejected: True
+largest multiplier removed -> rejected: True
+largest multiplier halved -> rejected: True
+certificate for |L|=299300 applied to |L|=298480 -> rejected: True

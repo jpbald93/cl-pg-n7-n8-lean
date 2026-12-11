@@ -1,19 +1,19 @@
 # NUMBERS — PaperCLPG78
 
 Every count in the paper, with the command that produced it. Pin
-`dbdce5293200405e237ee1fa189d4ccbf3fe834e`, Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`.
+`db5d6f5674c83b8642b89d773ac1143e8e109c17`, Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`.
 
 | number | value | command (on jack, in `~/clpg78_m`) |
 |---|---|---|
-| lines, body modules | 417 + 125 + 121 + 57 = 720 | `wc -l Segre/*.lean` |
-| lines, with root import | 724 | `wc -l Segre.lean Segre/*.lean` |
+| lines, body modules | 421 + 125 + 121 + 61 = 728 | `wc -l Segre/*.lean` |
+| lines, with root import | 732 | `wc -l Segre.lean Segre/*.lean` |
 | declarations cited | 63 | `bash gate.sh` (the `REQUIRED` list) |
 | definitions in the files | 22 | `grep -c '^def ' Segre/*.lean` |
-| build jobs | 1489 (default target) / 1490 (with the check targets), from the deposit's unpack | `lake build`; `bash gate.sh` |
-| constants in `Segre` modules | 116 | `bash gate.sh` (`SWEEP 116 constants, 0 nonstandard`) |
+| build jobs | 1 496 (default target, from the deposit's own unpack; 1 489 on the incremental build machine) | `lake build`; `bash gate.sh` |
+| constants in `Segre` modules | 117 = 116 declarations and generated lemmas + the proof auxiliary `XD_sound._proof_1_6` | `bash gate.sh` (`SWEEP 117 constants, 0 nonstandard`) |
 | axiom-free declarations in the audited list | 23 of 63 (every `decide` theorem except `S8_sub_S8mod`, which uses `propext` and `Quot.sound`) | `Check.lean` output; `gate_last.log` 2026-12-10, from the deposit's unpack |
 | tamper mutants | 6 of 6 rejected | `bash tests/tamper.sh` |
-| conclusions mutated | 248, 242 killed, 6 survived (classified vacuous or equivalent: five numeral changes on vacuous or equivalent bounds, one weakened true inequality) | `leancheck` run 2026-12-10 03:58 (63-theorem tree) |
+| conclusions mutated | 260 generated, 260 rejected, 0 survived | `leancheck` (`lc_audit`) run 2026-12-11 02:2x on the v1.2.3 tree at `db5d6f5`; report `verification/v123/lean/lc_audit/` |
 | contradiction probe | 0 contradictory, 24 consistent, 39 without hypotheses | `leancheck` run 2026-12-10 04:1x |
 | satisfiability | 42 of 63 certified, 21 unresolved | `leancheck` run 2026-12-10 03:58 |
 | PDF pages | 27 | `pdfinfo paper.pdf` (or the build's page count) |
@@ -50,8 +50,13 @@ Notes.
   certificates of Table 10 are a separate count (Theorem F).
 - The pin chain: `7f31cb2` → `23c09dc` (four q = 9 declarations) → `d2c9764` (docstrings) →
   `ab92fad` (the Marshall rows: `S9G_table`, `line_sum_mod3`, `lineTypes9_marshall`,
-  `marshallPairs9_table`, `B_bound`, `nine_points`, with `lineTypes9` and `marshallPairs9`). The build,
+  `marshallPairs9_table`, `B_bound`, `nine_points`, with `lineTypes9` and `marshallPairs9`) →
+  `db5d6f5` (v1.2.3: the four empty-table statements and two weakened bounds restated so that no
+  conclusion mutant remains; comments updated). The build,
   gate, sweep, tamper and axiom print were run at `dbdce5` (comments identical to `ab92fad`); the mutation, contradiction, ablation,
   linter and satisfiability layers were run on the same tree (`leancheck` 2026-12-10 04:18: 248 mutants
   / 242 killed / 6 survived, 0 contradictory, 42/63 certified, 21 unresolved).
+- The v1.2.3 restatement added 5 lines (two docstring lines and three proof lines): 723 → 728 body
+  lines; the paper's earlier 720 was a stale count of the pre-Marshall tree (417 lines for the main
+  module, which `wc -l` gives as 420 at `dbdce5` and 421 here).
 - The module line count moved from 371 to 417 lines with the six §9.2 declarations and their two definitions (the earlier 674/678 counts belong to the v8 tree).

@@ -1,0 +1,76 @@
+q7_modular_r0_L45600.bb5.sha256: sha256 OK
+q7_modular_r0_L46000.bb5.sha256: sha256 OK
+q7_modular_r0_L91200.bb5.sha256: sha256 OK
+q7_modular_r0_L91600.bb5.sha256: sha256 OK
+q7_modular_r1_L48450.bb5.sha256: sha256 OK
+q7_modular_r1_L48850.bb5.sha256: sha256 OK
+q7_modular_r1_L94050.bb5.sha256: sha256 OK
+q7_modular_r1_L94450.bb5.sha256: sha256 OK
+q7_modular_r2_L66900.sha256: sha256 OK
+q7_modular_r3_L76950.bb5.sha256: sha256 OK
+q7_modular_r3_L77350.bb5.sha256: sha256 OK
+q7_modular_r6_L62700.bb5.sha256: sha256 OK
+q7_modular_r6_L63100.bb5.sha256: sha256 OK
+q7_modular_r7_L73150.sha256: sha256 OK
+q8_gm+13_r0_L128115.obbt.sha256: sha256 OK
+q8_gm+13_r0_L128700.obbt.sha256: sha256 OK
+q8_gm+13_r0_L170820.obbt.sha256: sha256 OK
+q8_gm+13_r0_L171405.obbt.sha256: sha256 OK
+q8_gm+13_r1_L132860.obbt.sha256: sha256 OK
+q8_gm+13_r1_L133445.obbt.sha256: sha256 OK
+q8_gm+13_r1_L175565.obbt.sha256: sha256 OK
+q8_gm+13_r1_L176150.obbt.sha256: sha256 OK
+q8_gm+13_r4_L147095.obbt.sha256: sha256 OK
+q8_gm+13_r4_L147680.obbt.sha256: sha256 OK
+q8_gm+13_r6_L156585.obbt.sha256: sha256 OK
+q8_gm+13_r6_L157170.obbt.sha256: sha256 OK
+q7_modular_r0_L45600: Successfully verified infeasibility.
+../runs/lat/q7_modular_r0_L45600.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 278 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=0, |L|=45600); RTP infeas
+q7_modular_r0_L46000: Successfully verified infeasibility.
+../runs/lat/q7_modular_r0_L46000.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 274 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=0, |L|=46000); RTP infeas
+q7_modular_r0_L91200: Successfully verified infeasibility.
+../runs/lat/q7_modular_r0_L91200.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 274 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=0, |L|=91200); RTP infeas
+q7_modular_r0_L91600: Successfully verified infeasibility.
+../runs/lat/q7_modular_r0_L91600.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 278 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=0, |L|=91600); RTP infeas
+q7_modular_r1_L48450: Successfully verified infeasibility.
+../runs/lat/q7_modular_r1_L48450.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 278 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=1, |L|=48450); RTP infeas
+q7_modular_r1_L48850: Successfully verified infeasibility.
+../runs/lat/q7_modular_r1_L48850.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 274 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=1, |L|=48850); RTP infeas
+q7_modular_r1_L94050: Successfully verified infeasibility.
+../runs/lat/q7_modular_r1_L94050.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 274 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=1, |L|=94050); RTP infeas
+q7_modular_r1_L94450: Successfully verified infeasibility.
+../runs/lat/q7_modular_r1_L94450.bb5.vipr: VER 1.0; lattice d=30 (x0, Q checked: kernel basis, saturated); 30 variables, 30 integer; 278 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=1, |L|=94450); RTP infeas
+q7_modular_r3_L76950: Successfully verified infeasibility.
+../runs/lat/q7_modular_r3_L76950.bb5.vipr: VER 1.0; lattice d=25 (x0, Q checked: kernel basis, saturated); 25 variables, 25 integer; 252 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=3, |L|=76950); RTP infeas
+q7_modular_r3_L77350: Successfully verified infeasibility.
+../runs/lat/q7_modular_r3_L77350.bb5.vipr: VER 1.0; lattice d=25 (x0, Q checked: kernel basis, saturated); 25 variables, 25 integer; 252 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=3, |L|=77350); RTP infeas
+q7_modular_r6_L62700: Successfully verified infeasibility.
+../runs/lat/q7_modular_r6_L62700.bb5.vipr: VER 1.0; lattice d=25 (x0, Q checked: kernel basis, saturated); 25 variables, 25 integer; 252 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=6, |L|=62700); RTP infeas
+q7_modular_r6_L63100: Successfully verified infeasibility.
+../runs/lat/q7_modular_r6_L63100.bb5.vipr: VER 1.0; lattice d=25 (x0, Q checked: kernel basis, saturated); 25 variables, 25 integer; 252 constraints all implied by the reformulation of system.build(q=7, mode=modular, r=6, |L|=63100); RTP infeas
+q8_gm+13_r0_L128115: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r0_L128115: q=8 gm+13 r=0 |L|=128115: 273 bound tightenings re-checked (Farkas, exact), 211 of 265 unknowns fixed; reduced lattice d=2 (kernel basis, saturated); VIPR VER 1.0, 102 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r0_L128700: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r0_L128700: q=8 gm+13 r=0 |L|=128700: 273 bound tightenings re-checked (Farkas, exact), 207 of 265 unknowns fixed; reduced lattice d=3 (kernel basis, saturated); VIPR VER 1.0, 116 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r0_L170820: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r0_L170820: q=8 gm+13 r=0 |L|=170820: 272 bound tightenings re-checked (Farkas, exact), 204 of 265 unknowns fixed; reduced lattice d=3 (kernel basis, saturated); VIPR VER 1.0, 122 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r0_L171405: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r0_L171405: q=8 gm+13 r=0 |L|=171405: 271 bound tightenings re-checked (Farkas, exact), 205 of 265 unknowns fixed; reduced lattice d=3 (kernel basis, saturated); VIPR VER 1.0, 118 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r1_L132860: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r1_L132860: q=8 gm+13 r=1 |L|=132860: 272 bound tightenings re-checked (Farkas, exact), 206 of 265 unknowns fixed; reduced lattice d=3 (kernel basis, saturated); VIPR VER 1.0, 118 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r1_L133445: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r1_L133445: q=8 gm+13 r=1 |L|=133445: 272 bound tightenings re-checked (Farkas, exact), 204 of 265 unknowns fixed; reduced lattice d=3 (kernel basis, saturated); VIPR VER 1.0, 122 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r1_L175565: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r1_L175565: q=8 gm+13 r=1 |L|=175565: 274 bound tightenings re-checked (Farkas, exact), 207 of 265 unknowns fixed; reduced lattice d=3 (kernel basis, saturated); VIPR VER 1.0, 116 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r1_L176150: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r1_L176150: q=8 gm+13 r=1 |L|=176150: 277 bound tightenings re-checked (Farkas, exact), 212 of 265 unknowns fixed; reduced lattice d=2 (kernel basis, saturated); VIPR VER 1.0, 102 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r4_L147095: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r4_L147095: q=8 gm+13 r=4 |L|=147095: 236 bound tightenings re-checked (Farkas, exact), 30 of 188 unknowns fixed; reduced lattice d=46 (kernel basis, saturated); VIPR VER 1.0, 316 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r4_L147680: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r4_L147680: q=8 gm+13 r=4 |L|=147680: 235 bound tightenings re-checked (Farkas, exact), 30 of 188 unknowns fixed; reduced lattice d=46 (kernel basis, saturated); VIPR VER 1.0, 316 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r6_L156585: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r6_L156585: q=8 gm+13 r=6 |L|=156585: 235 bound tightenings re-checked (Farkas, exact), 30 of 188 unknowns fixed; reduced lattice d=46 (kernel basis, saturated); VIPR VER 1.0, 316 constraints all implied by the reformulated reduced system; RTP infeas
+q8_gm+13_r6_L157170: Successfully verified infeasibility.
+../runs/lat/q8_gm+13_r6_L157170: q=8 gm+13 r=6 |L|=157170: 236 bound tightenings re-checked (Farkas, exact), 30 of 188 unknowns fixed; reduced lattice d=46 (kernel basis, saturated); VIPR VER 1.0, 316 constraints all implied by the reformulated reduced system; RTP infeas
+../runs/lat/q7_modular_r2_L66900.latinf.json: q=7 modular r=2 |L|=66900: 34 multipliers on equations; A^T u integral and b.u non-integral: True
+../runs/lat/q7_modular_r7_L73150.latinf.json: q=7 modular r=7 |L|=73150: 40 multipliers on equations; A^T u integral and b.u non-integral: True

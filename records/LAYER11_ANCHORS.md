@@ -4,23 +4,23 @@
 
 The paper cites 19 anchors in §10. Four are fully qualified and checked by
 `check_paper_format.py --lean-tree lean`; the fifteen shorthand `:NN` anchors were checked by hand on the
-first line of the declaration at the pin.
+first line of the declaration at pin `db5d6f5`.
 
 | anchor | declaration |
 |---|---|
 | `Segre/CameronLieblerPG48.lean:35` | `residue_lemma` |
 | `:52` | `point_lemma` |
 | `:62` | `theta2_dvd` |
-| `:260` | `sieve7` |
-| `:273` | `sieve8` |
-| `:303` | `XD` |
-| `:332` | `sieve9` |
-| `:358` | `S9E_table` |
-| `:369` | `S9F_table` |
-| `:378` | `S9G_table` |
-| `:388` | `line_sum_mod3` |
-| `:408` | `marshallPairs9_table` |
-| `:415` | `B_bound` |
+| `:261` | `sieve7` |
+| `:274` | `sieve8` |
+| `:304` | `XD` |
+| `:333` | `sieve9` |
+| `:359` | `S9E_table` |
+| `:370` | `S9F_table` |
+| `:379` | `S9G_table` |
+| `:389` | `line_sum_mod3` |
+| `:409` | `marshallPairs9_table` |
+| `:416` | `B_bound` |
 | `Segre/Moments.lean:42` | `global_solid_second` |
 | `:79` | `global_fourth` |
 | `:119` | `projectiveLine_card` |

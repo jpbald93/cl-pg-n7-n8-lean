@@ -62,3 +62,9 @@ import Segre.Moments
 #print axioms CLPG48.sieve9_of_moment
 #print axioms CLPG48.S9E_table
 #print axioms CLPG48.S9F_table
+#print axioms CLPG48.S9G_table
+#print axioms CLPG48.line_sum_mod3
+#print axioms CLPG48.lineTypes9_marshall
+#print axioms CLPG48.marshallPairs9_table
+#print axioms CLPG48.B_bound
+#print axioms CLPG48.nine_points

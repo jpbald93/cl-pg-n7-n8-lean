@@ -1,0 +1,8 @@
+tightening certificate with negated multipliers rejected: True
+tightening certificate with its largest multiplier removed rejected: True
+tightening one unit too far rejected: True
+non-saturated lattice basis rejected: True
+wrong particular solution rejected: True
+certificate stating a bound one unit tighter rejected by compare_lat: True
+certificate with a changed multiplier rejected by viprchk: True
+lattice-infeasibility certificate with one entry changed rejected: True

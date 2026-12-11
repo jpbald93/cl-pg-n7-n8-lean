@@ -38,9 +38,11 @@ theorem S7mod_sound (r x : ℕ) (hx : x ∈ S7mod r) :
   · exact Or.inl h3
 
 /-- The parameters of Table 4's second column are the ones the modular equality allows: `x ∈ XD q` implies
-`q < x`, `x ≤ (q²+1)/2`, and `R q x` is non-empty. -/
+`q < x`, `x ≤ (q²+1)/2` with that bound the exact floor of `q²/2` (`2 * ((q²+1)/2) = q² + (q² - 2*(q²/2))`),
+and `R q x` non-empty. -/
 theorem XD_sound (q x : ℕ) (hx : x ∈ XD q) :
-    q < x ∧ x ≤ (q * q + 1) / 2 ∧ R q x ≠ [] := by
+    2 * ((q * q + 1) / 2) = q * q + (q * q - 2 * (q * q / 2)) ∧
+      q < x ∧ x ≤ (q * q + 1) / 2 ∧ R q x ≠ [] := by
   simp only [XD, List.mem_filter, List.mem_range] at hx
   obtain ⟨hlt, hbody⟩ := hx
   have hq : q < x := by
@@ -52,6 +54,8 @@ theorem XD_sound (q x : ℕ) (hx : x ∈ XD q) :
     simp only [Bool.and_eq_true, Bool.not_eq_true'] at h2
     have h3 : (R q x).isEmpty = false := h2.2
     simpa [List.isEmpty_eq_false_iff] using h3
-  refine ⟨hq, by omega, hne⟩
+  have hfloor : 2 * ((q * q + 1) / 2) = q * q + (q * q - 2 * (q * q / 2)) := by omega
+  have hbound : x ≤ (q * q + 1) / 2 := by omega
+  exact ⟨hfloor, hq, hbound, hne⟩
 
 end CLPG48

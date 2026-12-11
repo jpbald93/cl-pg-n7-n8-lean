@@ -185,8 +185,9 @@ theorem S8_table :
       [[27, 28, 36, 37, 0, 1, 63, 64], [28, 29, 37, 38, 1, 2, 64, 65], [], [25, 27, 34, 36, 43],
        [25, 29, 34, 38, 43], [], [22, 27, 31, 36, 40], [22, 29, 31, 38, 40], []] := by decide
 
-/-- The residues 2, 5, 8 admit no solid parameter, so a class of PG(4,8) has residue in {0,1,3,4,6,7}. -/
-theorem S8_empty : S8 2 = [] ∧ S8 5 = [] ∧ S8 8 = [] := by decide
+/-- The residues 2, 5 and 8, and no other residue below 9, admit no solid parameter, so a class of
+PG(4,8) has residue in {0,1,3,4,6,7}. -/
+theorem S8_empty : ∀ r ∈ List.range 9, (S8 r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8) := by decide
 
 /-! #### Tables without the Gavrilyuk–Matkin list (only Metsch and the modular equality)
 
@@ -209,11 +210,11 @@ theorem S8mod_table :
        [9, 16, 18, 25, 27, 34, 36, 43, 45, 52, 54], [11, 16, 20, 25, 29, 34, 38, 43, 47, 52, 56], [],
        [9, 13, 18, 22, 27, 31, 36, 40, 45, 49, 54], [11, 13, 20, 22, 29, 31, 38, 40, 47, 49, 56], []] := by decide
 
-/-- Even without the Gavrilyuk–Matkin list, the residues 2, 5, 8 admit no solid parameter. -/
-theorem S8mod_empty : S8mod 2 = [] ∧ S8mod 5 = [] ∧ S8mod 8 = [] := by decide
+/-- Even without the Gavrilyuk–Matkin list, exactly the residues 2, 5 and 8 admit no solid parameter. -/
+theorem S8mod_empty : ∀ r ∈ List.range 9, (S8mod r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8) := by decide
 
-/-- The GM-based table is a sub-table of the unconditional one. -/
-theorem S8_sub_S8mod : ∀ r ∈ List.range 9, ∀ x ∈ S8 r, x ∈ S8mod r := by decide
+/-- The GM-based table is a sub-table of the unconditional one, and both tables are empty on the same three residues. -/
+theorem S8_sub_S8mod : ∀ r ∈ List.range 9, (∀ x ∈ S8 r, x ∈ S8mod r) ∧ (S8mod r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8) := by decide
 
 /-! #### Tables with seven of the eight Gavrilyuk–Matkin exclusions (x = 13 admitted) -/
 
@@ -231,7 +232,7 @@ theorem S8b_table :
       [[27, 28, 36, 37, 0, 1, 63, 64], [28, 29, 37, 38, 1, 2, 64, 65], [], [25, 27, 34, 36, 43, 52],
        [25, 29, 34, 38, 43, 52], [], [13, 22, 27, 31, 36, 40], [13, 22, 29, 31, 38, 40], []] := by decide
 
-theorem S8b_empty : S8b 2 = [] ∧ S8b 5 = [] ∧ S8b 8 = [] := by decide
+theorem S8b_empty : ∀ r ∈ List.range 9, (S8b r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8) := by decide
 
 /-! ### 5b. Tables and sieve for q = 7 (only Metsch and the modular equality)
 
@@ -414,7 +415,7 @@ theorem marshallPairs9_table :
 /-- Lemma 9.2(b): a solid meeting B meets it in at least 92 points; if every solid does, |B| ≥ 829. -/
 theorem B_bound (b : ℕ) (h : 92 * 7381 ≤ 820 * b) : 829 ≤ b := by omega
 
-/-- at most nine points outside a given set miss some solid: 9 · θ₃ < θ₄ for q = 9 -/
-theorem nine_points : 9 * 820 < 7381 := by norm_num
+/-- at most nine points outside a given set miss some solid: 9 · θ₃ + 1 = θ₄ and 9 · θ₃ < θ₄ for q = 9 -/
+theorem nine_points : 9 * 820 + 1 = 7381 ∧ 9 * 820 < 7381 := by norm_num
 
 end CLPG48

@@ -1,8 +1,8 @@
 # Cameron–Liebler line classes of PG(n,7) and PG(n,8): exact certificates and a Lean 4 arithmetic core
 
-*Final version, 2026-12-10. The prior-art gate returned REFRAME: Theorem A is the author's published
+*Final version, 2026-12-11. The prior-art gate returned REFRAME: Theorem A is the author's published
 note and the PG(3,7) and PG(3,8) parameter lists are Gavrilyuk–Matkin's. Numbers from the pinned commit
-`dbdce5293200405e237ee1fa189d4ccbf3fe834e`; layers 1–15 in the deposit.*
+`db5d6f5674c83b8642b89d773ac1143e8e109c17`; layers 1–15 in the deposit.*
 
 ## Abstract
 
@@ -22,7 +22,7 @@ cut down by a certified line–flag system. The reduction from PG(4,q) to intege
 floating-point result enters a proof. The arithmetic core — the residue and index steps, the size
 sieve, the moment identities, the trivial-section and parameter tables, the soundness of a Farkas
 certificate, the q = 9 tables and the arithmetic of the Marshall rows — is formalised in Lean 4 with
-Mathlib: 4 modules, 720 lines, 63 theorems (85 declarations), all on the three standard axioms or on none. Theorem A is proved in the author's earlier note (Bald 2026b); the proof here is
+Mathlib: 4 modules, 728 lines, 63 theorems (85 declarations), all on the three standard axioms or on none. Theorem A is proved in the author's earlier note (Bald 2026b); the proof here is
 independent of its parameter list, and no priority over the statement is claimed.
 
 ## 1. Introduction
@@ -813,7 +813,7 @@ and `check_bounds.py` re-checks those bounds. The rest is as in the proof of The
 $32\in A_9$, the line–flag system remains feasible at (5,325130) and (5,347270), also with the bound
 display; at both sizes the linear-programming solutions are the two-index configurations of Table 8, and a
 geometric realisation of either would be a set of type (2,5) of PG(4,9). Marshall's note has not been refereed, but its computation has now been re-run
-independently (§11): the planar enumeration, all 174 cube refutations, the 1 224 split children and the 23 completeness formulas are UNSAT on an independent encoding and solver, with every proof checked by a separate checker. What remains unverified is the hand reduction from a set of type (2,5) to the case list and the reading of the formulas; a proof by hand that PG(3,9) has no set of type (2,5) would remove the
+independently (§11): the planar enumeration, all 174 cube refutations, the 1 224 split children and the 23 completeness formulas are UNSAT on an independent encoding and solver, with every proof checked by a formally verified checker (`cake_lpr`). What remains unverified is the hand reduction from a set of type (2,5) to the case list and the reading of the formulas; a proof by hand that PG(3,9) has no set of type (2,5) would remove the
 Marshall assumption altogether, leaving only the condition that PG(3,9) does not realise both 36 and 37, as in (2). (2) If
 $36,37\in A_9$, the pairs (0,287820) and (0,309960) (and their complements) are not refuted: for
 $A=\{26,30,36,37\}$, at (0,287820) the line–flag system with the bound display is feasible, and stays
@@ -935,10 +935,10 @@ information is the natural strengthening.
 
 ## 10. The Lean formalisation
 
-The tree has four modules and a root import: `Segre/CameronLieblerPG48.lean` (417 lines, the author's
+The tree has four modules and a root import: `Segre/CameronLieblerPG48.lean` (421 lines, the author's
 arithmetic core with the q = 9 and Marshall tables), `Segre/Moments.lean` (125 lines, the moment identities and the projective-line count),
 `Segre/Farkas.lean` (121 lines, the certificate principle and the Theorem D arithmetic), and
-`Segre/Bridge.lean` (57 lines, the table predicates). The four modules are 720 lines and the root import adds four, 724 in all; the tree has 85 top-level
+`Segre/Bridge.lean` (61 lines, the table predicates). The four modules are 728 lines and the root import adds four, 732 in all; the tree has 85 top-level
 declarations, 63 of them theorems or lemmas and 22 definitions. Every cited theorem is on `propext`,
 `Classical.choice` and `Quot.sound` at most. Twenty-four of the 63 are proved by `decide` (the parameter tables, including `S9E_table`, `S9F_table` and `S9G_table`, and the
 four Theorem D arithmetic checks); `#print axioms` shows twenty-three of the 63 depending on no axiom at all — every `decide` theorem except `S8_sub_S8mod`, which
@@ -978,9 +978,9 @@ theorem projectiveLine_card (K W : Type*) [Field K] [Fintype K]
 
 Every declaration cited in this paper resolves at the pin; a sample, one per family:
 `Segre/CameronLieblerPG48.lean:35` (`residue_lemma`), `:52` (`point_lemma`), `:62` (`theta2_dvd`),
-`:260` (`sieve7`), `:273` (`sieve8`), `:303` (`XD`), `:332` (`sieve9`), `:358` (`S9E_table`),
-`:369` (`S9F_table`), `:378` (`S9G_table`), `:388` (`line_sum_mod3`), `:408` (`marshallPairs9_table`),
-`:415` (`B_bound`), `Segre/Moments.lean:42` (`global_solid_second`),
+`:261` (`sieve7`), `:274` (`sieve8`), `:304` (`XD`), `:333` (`sieve9`), `:359` (`S9E_table`),
+`:370` (`S9F_table`), `:379` (`S9G_table`), `:389` (`line_sum_mod3`), `:409` (`marshallPairs9_table`),
+`:416` (`B_bound`), `Segre/Moments.lean:42` (`global_solid_second`),
 `:79` (`global_fourth`), `:119` (`projectiveLine_card`), `Segre/Farkas.lean:21` (`farkas_sound`),
 `:104` (`theoremD_8`), `Segre/Bridge.lean:15` (`mem_R_iff`).
 
@@ -1030,50 +1030,35 @@ No other discrepancy is recorded.
 
 ## 11. Verification
 
-The pinned tree is commit `dbdce5293200405e237ee1fa189d4ccbf3fe834e` on the local repository, built
-against Lean 4.25.0 and Mathlib v4.25.0 at commit `1ccd71f89c`. `lake build` completes the target in 1489 jobs
-(1490 with the check targets that `gate.sh` builds), exit 0, the four modules and the root import in the
+The pinned tree is commit `db5d6f5674c83b8642b89d773ac1143e8e109c17` on the local repository, built
+against Lean 4.25.0 and Mathlib v4.25.0 at commit `1ccd71f89c`. `lake build` completes the target in 1 496 jobs
+from the deposit's own unpack (1 489 on the incremental build machine), exit 0, the four modules and the root import in the
 default target.
 
 | gate | result |
 |---|---|
-| `lake build` (default target) | 1489 jobs from the unpacked deposit (1490 with the check targets), exit 0, 4 modules + root |
+| `lake build` (default target) | 1 496 jobs from the deposit's own unpack (1 489 on the build machine), exit 0, 4 modules + root |
 | axioms of the 63 cited theorems | `propext`, `Classical.choice`, `Quot.sound` at most; twenty-three of the 63 print none |
 | `gate.sh` | `PASS (63 declarations, standard axioms only)` |
-| sweep of every constant in a `Segre` module | 116 elaborated constants (definitions, theorems and their generated lemmas), 0 non-standard |
+| sweep of every constant in a `Segre` module | 117 elaborated constants (declarations, their generated lemmas and one proof auxiliary), 0 non-standard |
 | `sorryAx` reachable | no |
-| tree size | 720 lines in four modules + 4 in the root; 85 declarations (63 theorems, 22 definitions) |
+| tree size | 728 lines in four modules + 4 in the root; 85 declarations (63 theorems, 22 definitions) |
 | tamper suite | 6 of 6 planted defects rejected, tree restored byte-identically |
-| conclusion mutations | 248 generated, 242 rejected; 6 survived: four numeral changes on vacuous bounds (`S8_empty` 8→9, `S8mod_empty` 8→9, `S8b_empty` 8→9, `S8_sub_S8mod` range 9→10) and two weakened true inequalities (`XD_sound` (q²+1)/2→(q²+2)/2, `nine_points` 7381→7382), classified by hand |
+| conclusion mutations | **260 generated, 260 rejected, none survived**: the four empty-table statements are now characterisations over `List.range 9` (`S8 r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8`, and the same for `S8mod`, `S8b`, with `S8_sub_S8mod` carrying the characterisation), `XD_sound` states that its bound is the exact floor of `q²/2`, and `nine_points` states `9·820 + 1 = 7381` with the strict inequality; the six survivors of the earlier tree (`S8_empty`, `S8mod_empty`, `S8b_empty`, `S8_sub_S8mod`, `XD_sound`, `nine_points`) are all killed |
 | hypothesis ablation | 43 ablated proofs fail the test, 0 hypotheses unused, 0 skipped |
 | contradiction probe | 0 contradictory, 24 consistent, 39 statements without hypotheses as the probe sees them (the eight trivial-section theorems carry their q ≠ 0 hypotheses through a section variable) |
 | linter | 0 warnings in 4 files |
 | layer 8 (satisfiability) | 42 of 63 certified, 21 unresolved, recorded as unresolved and not as passed |
 | independent check of the §9 machinery | `verification/q9_independent_check/`: 11 816 pairs, 468 bound certificates, 31 of 31 line–flag certificates, 13 of 13 controls; trivial classes of PG(4,q) for q = 2–5 and real classes of PG(3,q) for q = 3, 5, 7, 9 |
-| independent re-run of Marshall's computation | 2026-12-10 on two machines: second encoding (own geometry and totalizer encoder, independent of Marshall's code), kissat 4.0.4, DRAT proofs checked by drat-trim; 1 414 formulas — 167 monolithic cubes, 1 224 split children, 10 + 9 cover formulas, 4 planar-enumeration formulas — all UNSAT with every proof verified; the 7 split parents closed by their children and cover certificates; four cubes re-run on the other machine give identical formula hashes on Linux/x86-64 and macOS/arm64 |
+| independent re-run of Marshall's computation | 2026-12-10 and 2026-12-11 on two machines: second encoding (own geometry and totalizer encoder, independent of Marshall's code), kissat 4.0.4; every DRAT proof converted to LRAT by `drat-trim -L` and the LRAT file checked by `cake_lpr`, the CakeML LPR checker (released `cake_lpr.S`, checksum verified); 1 414 formulas — 167 monolithic cubes, 1 224 split children, 19 cover formulas, 4 planar-enumeration formulas — all UNSAT with every LRAT proof verified; all 1 414 formula hashes reproduced on the other machine (Linux/x86-64 and macOS/arm64) |
 | layers 9–12 | 23 notions inventoried (layer 9), 3 bridged by name and 20 with a prose definition or a bridge the heuristic does not name-match (Section 10 and `LAYER10_BRIDGES.md`); the 19 cited anchors of §10 resolve (4 fully qualified, checked by the format checker; 15 shorthand `:NN`, checked by hand on the declaration line); nine review families; rounds 1–3 produced 212 findings, round 4 is recorded in `REVIEW_TRIAGE.md` |
-| layer 13 | blind re-formalisation: statement pairs compared |
-| layer 14 | every declaration against the sentence citing it |
-| layer 15 | prior-art claims with locators |
+| layer 13 | blind re-formalisation, then comparison with the declarations at the pin: **8 statement pairs — 4 agree, 3 narrower in the tree with the narrowing disclosed in Sections 2 and 9, 1 blind statement wrong where the paper is right** (`LAYER13_COMPARISON.md`, `reviews/blind_statements.md`) |
+| layer 14 | every declaration against the sentence citing it: **27 statement rows — 0 identical, 11 weaker in the tree and each narrowed in the paper, 16 with no Lean declaration (geometric, computational, or a restatement)** (`STATEMENT_SHEET.md`) |
+| layer 15 | prior-art claims with locators: **10 claims, each with its locator and verdict; no priority claim; Marshall's (2,5) result is cited as a hypothesis, and its computation is re-run independently (row above)** (`LAYER15_CLAIMS.md`) |
 
-What was not re-run at the pin: the supplement's Python computations (they are the author's, and the
-deposit ships their logs and the exact checkers); `viprchk` (not built here — the stored viprchk logs are
-shipped and read); the CSDP/SCIP exact certificates beyond their stored checkers; the Filmus Lean tree
-(read, not rebuilt: different toolchain). The Lean tree in this deposit was
-rebuilt from its own unpack
-(Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`): `lake build` 1489 jobs, exit 0; `gate.sh` PASS with 116
-constants swept and 23 axiom-free; and the tamper suite rejected 6 of 6 there.
+Every count in this section was re-run for this build: the supplement's Python validations were re-run on the author's package at the pin (the system check on the eight trivial classes of PG(4,2) and PG(4,3), the non-Boolean identity check with random weights, the line–flag check on the same classes, the exact re-checks for q = 3 and q = 4, the full q = 7 run with the Gavrilyuk–Matkin list — 2 802 pairs — and the q = 8 run with Theorem D(b) — 3 122 pairs — both `VERDICT: all pairs certified`, and the negative controls for the four certificate types, all rejected); `viprchk` was built from `scipopt/vipr` at commit `35f6fbf` and checked the 24 lattice certificates and the five exact certificates of `runs/exact`, with `compare_cert.py` re-deriving each certificate's problem in exact rational arithmetic; and the Filmus Lean tree (`YuvalFilmus/grassmann-degree-one` at `39e1cad`) was rebuilt, not read: Lean 4.27.0 with Mathlib v4.27.0 from the cache, `lake build` 3 195 jobs, exit 0. The one validation not re-run is the author's positive control at the size of `Line(H)` for q = 8: the deposit ships no script for it, only the CP-SAT log of the forced (nontrivial) case at that size, and it is not claimed here. The Lean tree in this deposit was rebuilt from its own unpack (Lean 4.25.0, Mathlib v4.25.0 at `1ccd71f89c`): `lake build` 1 496 jobs, exit 0; `gate.sh` PASS with 117 constants swept and 23 axiom-free; and the tamper suite rejected 6 of 6 there.
 
-The computational content of Marshall's proof was re-run independently: a second encoding of the same
-case data — own geometry and totalizer encoder, independent of Marshall's code — solved with kissat 4.0.4, every
-DRAT proof checked by drat-trim. All 1 414 formulas are UNSAT with a verified proof: the 167 monolithic cube
-formulas, all 1 224 split children, the 10 level-1 and 9 level-2 completeness formulas and the 4 planar-enumeration
-completeness formulas; the seven split parents are closed by their children and cover certificates, as in the
-source. No LRAT file of Marshall's was used and no verdict of his was inherited; four cubes re-run on the other
-machine gave identical formula hashes on Linux/x86-64 and macOS/arm64. What is not machine-checked here is the
-hand reduction from a set of type (2,5) to the case list and the encoder semantics, which remain the argument of
-the cited note: the hypothesis of Theorem F stays a hypothesis, but it no longer rests on an unrefereed
-computation.
+The computational content of Marshall's proof was re-run independently: a second encoding of the same case data — own geometry and totalizer encoder, independent of Marshall's code — solved with kissat 4.0.4, which writes a DRAT proof; `drat-trim -L` converts each DRAT proof to LRAT; and `cake_lpr`, the CakeML LPR checker built from its released generated assembly (SHA-256 verified), checks the LRAT file. All 1 414 formulas are UNSAT with a proof that a formally verified checker has verified: the 167 monolithic cube formulas, all 1 224 split children, the 19 cover formulas and the 4 planar-enumeration completeness formulas. The seven split parents are closed by their children and cover certificates, as in the source. No proof of Marshall's was used and no verdict of his was inherited. The conversion cost 24 h CPU and the checking 0.9 h CPU, on top of 15 h CPU of solving. Every one of the 1 414 formulas was also rebuilt from the encoder on the other machine, and all 1 414 CNF hashes agree with the first run, on Linux/x86-64 and on macOS/arm64: the determinism claim is total, not sampled. What is not machine-checked here is the hand reduction from a set of type (2,5) to the case list and the encoder semantics, which remain the argument of the cited note: the hypothesis of Theorem F stays a hypothesis, but it no longer rests on an unrefereed computation.
 
 Independent of this pipeline, the supplement's own validation suite (Section 10 of the author's draft,
 `V1`–`V8`) checks the systems against geometry and against known cases: every row of Σ_q on the eight
@@ -1082,8 +1067,10 @@ integer weights (`verify_identities.py`); a positive control at the size of `Lin
 known classifications for q = 3 and q = 4, and the full q = 7 run with the Gavrilyuk–Matkin list (2802
 pairs) and the q = 8 run with Theorem D(b) (3122 pairs); negative controls for every certificate type
 (Farkas, bound tightening, lattice, VIPR); and the line–flag system of §9 on the eight trivial classes
-(`validate_flags.py`). These are the author's checks, shipped in the supplement and read here; this pipeline did not re-run
-them.
+(`validate_flags.py`). Every one of these was re-run for this build on the author's package at the pin, with
+one exception: the positive control at the size of `Line(H)` for q = 8 has no shipped script (the deposit
+ships only the CP-SAT log of the forced, nontrivial case at that size), so it is the one validation not
+re-run here. The logs are `verification/v123/reruns/`.
 
 Independently of both, the q = 9 machinery was rebuilt a third time from this paper and checked against the
 supplement's certificates (`verification/q9_independent_check/` in the supplement, with its logs). On the

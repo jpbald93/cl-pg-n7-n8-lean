@@ -173,3 +173,20 @@ with `SWEEP 116 constants, 0 nonstandard`; `Check.lean` 23 axiom-free of 63 (the
 description). The battery was run at `ab92fad`; after stripping `--` and `/- … -/` comments the six files
 are byte-identical, so the kernel sees the same declarations and the battery transfers exactly. `gate.sh`
 was re-run at `dbdce5`: `PASS (63 declarations, standard axioms only)`.
+
+## Pin `db5d6f5` (2026-12-11, v1.2.3: statements changed, not comments)
+
+`dbdce5` → `db5d6f5` changes six declarations so that no conclusion mutant survives:
+
+* `S8_empty`, `S8mod_empty`, `S8b_empty`: from `S8 2 = [] ∧ S8 5 = [] ∧ S8 8 = []` (and the same for
+  the other two) to the characterisation `∀ r ∈ List.range 9, (S8 r = [] ↔ r = 2 ∨ r = 5 ∨ r = 8)`;
+* `S8_sub_S8mod`: the sub-table property plus the same characterisation at each residue;
+* `XD_sound`: the conclusion gains the exact-floor clause
+  `2 * ((q*q+1)/2) = q*q + (q*q - 2*(q*q/2))`;
+* `nine_points`: from `9 * 820 < 7381` to `9 * 820 + 1 = 7381 ∧ 9 * 820 < 7381`.
+
+This is new content: the statements are stronger, the proofs are new or extended (`by decide` on the
+characterisations, two `omega` steps for `XD_sound`, `norm_num` for the count). The tree is 5 lines
+longer (728 body lines), the sweep has one more constant (117; the proof auxiliary
+`XD_sound._proof_1_6`), and the mutation run generates 260 conclusions and Lean rejects all 260.
+Gate `PASS (63 declarations, standard axioms only)`, tamper 6/6, 23 of 63 axiom-free: unchanged.

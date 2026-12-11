@@ -1,0 +1,8 @@
+EXACT rc=1
+Q7 rc=0
+LAT rc=0
+Q8 rc=0
+negative_controls rc=1
+negative_controls_lat rc=1
+negative_controls_flags rc=1
+ALL-V-DONE

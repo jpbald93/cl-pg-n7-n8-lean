@@ -1,0 +1,4 @@
+PG(4,2): 31 points, 155 lines, 155 planes, 31 solids
+  identities j<=4 (solids) and j<=3 (planes) verified on 3 random weightings
+PG(4,3): 121 points, 1210 lines, 1210 planes, 121 solids
+  identities j<=4 (solids) and j<=3 (planes) verified on 3 random weightings

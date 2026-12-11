@@ -1,0 +1,694 @@
+✔ [3095/3195] Built GrassmannDegreeOne.MultiplicativeGraphCocycle (1.5s)
+✔ [3096/3195] Built GrassmannDegreeOne.Basic (1.0s)
+✔ [3097/3195] Built GrassmannDegreeOne.AffineRamsey (2.2s)
+✔ [3098/3195] Built GrassmannDegreeOne.ReflectedFourValueArithmetic (2.2s)
+✔ [3099/3195] Built GrassmannDegreeOne.FiniteFourFiberPartition (2.4s)
+✔ [3100/3195] Built GrassmannDegreeOne.Johnson (2.9s)
+✔ [3101/3195] Built GrassmannDegreeOne.ProjectiveRamsey (1.5s)
+⚠ [3102/3195] Built GrassmannDegreeOne.LineCoefficientArithmetic (3.5s)
+warning: GrassmannDegreeOne/LineCoefficientArithmetic.lean:62:41: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Nat.mul_zero, zero_add,̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵] at hsum
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3103/3195] Built GrassmannDegreeOne.Restriction (3.1s)
+⚠ [3104/3195] Built GrassmannDegreeOne.ProjectiveRamseyFromAffine (2.3s)
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:55:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.linearCombination_ne_zero`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:99:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.tailInclusion_apply`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:102:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.tailInclusion_injective`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:114:2: Try `simp at this` instead of `simpa using this`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:110:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.cons_one_ne_zero`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:117:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.linearCombination_fin_cons`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:124:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.linearCombination_map`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:176:10: Try `simp at hheadKer` instead of `simpa using hheadKer`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:199:25: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/ProjectiveRamseyFromAffine.lean:222:25: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3105/3195] Built GrassmannDegreeOne.ProjectiveLinePointCount (1.7s)
+✔ [3106/3195] Built GrassmannDegreeOne.MainReduction (1.9s)
+⚠ [3107/3195] Built GrassmannDegreeOne.GeneralPlaneQuantization (2.7s)
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:42:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.IsCoefficientExpansion.restrict`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:152:22: unused variable `D`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:204:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:207:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:247:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:250:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:254:38: unused variable `D`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:345:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.PlaneIncidenceBasis.coefficient_expansion`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:370:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.realBooleanPlaneValue_encode`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:452:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.planePaletteColor_eq_iff`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/GeneralPlaneQuantization.lean:479:7: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3108/3195] Built GrassmannDegreeOne.GrassmannConnectivity (2.8s)
+warning: GrassmannDegreeOne/GrassmannConnectivity.lean:39:6: unused variable `W`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/GrassmannConnectivity.lean:308:6: 'change Module.finrank 𝔽 ((S.1) ⊓ (T.1) : Submodule 𝔽 (V ⧸ p.submodule)) + 1 = k - 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3109/3195] Built GrassmannDegreeOne.ProjectiveRamseyPigeonhole (2.6s)
+warning: GrassmannDegreeOne/ProjectiveRamseyPigeonhole.lean:51:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.linearCombination_sum_single`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectiveRamseyPigeonhole.lean:62:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.ProjectiveRamseyFromAffine.mem_range_of_sum_single_ne_zero`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3110/3195] Built GrassmannDegreeOne.AffineRamseyTransport (1.9s)
+⚠ [3111/3195] Built GrassmannDegreeOne.GeneralCoefficientIsolation (2.0s)
+warning: GrassmannDegreeOne/GeneralCoefficientIsolation.lean:73:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.AffineFlatIsolationWitness.hasIsolatingLine`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/GeneralCoefficientIsolation.lean:88:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.expansion_at_line_eq_coefficient_add_remainder`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3112/3195] Built GrassmannDegreeOne.ProjectivePlaneDesign (2.2s)
+warning: GrassmannDegreeOne/ProjectivePlaneDesign.lean:34:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.ProjectivePlaneGeometry.pointSubmodule_disjoint`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/ProjectivePlaneDesign.lean:116:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.ProjectivePlaneGeometry.lineInf_finrank`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3113/3195] Built GrassmannDegreeOne.GeometricLineTypePropagation (2.2s)
+warning: GrassmannDegreeOne/GeometricLineTypePropagation.lean:52:5: unused variable `D`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3114/3195] Built GrassmannDegreeOne.RestrictionPropagation (2.5s)
+⚠ [3115/3195] Built GrassmannDegreeOne.FixedSubspaceConnectivity (2.6s)
+warning: GrassmannDegreeOne/FixedSubspaceConnectivity.lean:86:6: 'change Module.finrank K ((S.1) ⊓ (T.1) : Submodule K (M ⧸ A)) + 1 = n - d' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3116/3195] Built GrassmannDegreeOne.CounterexampleFinite (11s)
+warning: GrassmannDegreeOne/CounterexampleFinite.lean:202:53: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [hv0, hv1, hv2, hv3, hu3,̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3117/3195] Built GrassmannDegreeOne.GrassmannDuality (6.7s)
+warning: GrassmannDegreeOne/GrassmannDuality.lean:222:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GrassmannDegreeOne/GrassmannDuality.lean:238:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3118/3195] Built GrassmannDegreeOne.GeneralQRamseyGlue (1.7s)
+warning: GrassmannDegreeOne/GeneralQRamseyGlue.lean:59:7: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/GeneralQRamseyGlue.lean:78:7: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3119/3195] Built GrassmannDegreeOne.AffineRamseyLayers (2.1s)
+✔ [3120/3195] Built GrassmannDegreeOne.FourValueLineTypeBridge (2.7s)
+✔ [3121/3195] Built GrassmannDegreeOne.AffineRamseyZeroLayer (1.7s)
+⚠ [3122/3195] Built GrassmannDegreeOne.CoefficientAffineRamsey (2.0s)
+warning: GrassmannDegreeOne/CoefficientAffineRamsey.lean:42:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.submodule_add_outside_ne_zero`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/CoefficientAffineRamsey.lean:86:9: unused variable `hpalette`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3123/3195] Built GrassmannDegreeOne.ProjectiveLineChart (2.6s)
+⚠ [3124/3195] Built GrassmannDegreeOne.ReflectedFourValueLineMixing (2.8s)
+warning: GrassmannDegreeOne/ReflectedFourValueLineMixing.lean:83:6: Try `simp at hpMem` instead of `simpa using hpMem`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3125/3195] Built GrassmannDegreeOne.CPlusZeroOneLocus (4.0s)
+warning: GrassmannDegreeOne/CPlusZeroOneLocus.lean:62:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.CPlusZeroOneLocus.zeroOneCount_one_or_full`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/CPlusZeroOneLocus.lean:127:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.CPlusZeroOneLocus.everyLine_meets_zeroOne`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/CPlusZeroOneLocus.lean:185:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.CPlusZeroOneLocus.zero_or_one_codimension`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3126/3195] Built GrassmannDegreeOne.CoefficientAffineRamseyConclusion (3.2s)
+warning: GrassmannDegreeOne/CoefficientAffineRamseyConclusion.lean:38:9: unused variable `hpalette`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/CoefficientAffineRamseyConclusion.lean:135:9: unused variable `hpalette`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3127/3195] Built GrassmannDegreeOne.Counterexample (6.1s)
+warning: GrassmannDegreeOne/Counterexample.lean:30:12: This simp argument is unused:
+  Fin.exists_fin_two
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵i̵n̵.̵e̵x̵i̵s̵t̵s̵_̵f̵i̵n̵_̵t̵w̵o̵,̵ ̵o̵r̵_̵c̵o̵m̵m̵]̵[̲o̲r̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Counterexample.lean:30:32: This simp argument is unused:
+  or_comm
+
+Hint: Omit it from the simp argument list.
+  simp [Fin.exists_fin_two,̵ ̵o̵r̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Counterexample.lean:71:32: Try `simp at hc` instead of `simpa using hc`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/Counterexample.lean:340:6: 'change dot x r.rep = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3128/3195] Built GrassmannDegreeOne.RestrictionTables (7.6s)
+⚠ [3129/3195] Built GrassmannDegreeOne.ReflectedFourValueDenominator (2.5s)
+warning: GrassmannDegreeOne/ReflectedFourValueDenominator.lean:127:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GrassmannDegreeOne/ReflectedFourValueDenominator.lean:127:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3130/3195] Built GrassmannDegreeOne.ProjectiveLocusGeometry (2.4s)
+warning: GrassmannDegreeOne/ProjectiveLocusGeometry.lean:55:14: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/ProjectiveLocusGeometry.lean:59:14: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/ProjectiveLocusGeometry.lean:73:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.CPlusZeroOneLocus.lineMeetingCodimensionPrinciple`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3131/3195] Built GrassmannDegreeOne.HyperplaneCoordinateCount (2.7s)
+warning: GrassmannDegreeOne/HyperplaneCoordinateCount.lean:59:8: automatically included section variable(s) unused in theorem `_private.GrassmannDegreeOne.HyperplaneCoordinateCount.0.GrassmannDegreeOne.includePoint_incident_iff_mem_restrictedKernel`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/HyperplaneCoordinateCount.lean:72:8: automatically included section variable(s) unused in theorem `_private.GrassmannDegreeOne.HyperplaneCoordinateCount.0.GrassmannDegreeOne.restrictedCovector_ne_zero_of_not_le`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3132/3195] Built GrassmannDegreeOne.AffineChartIsolationComposition (3.7s)
+warning: GrassmannDegreeOne/AffineChartIsolationComposition.lean:16:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.projectivePairMap_injective_submodule_outside`:
+  [Finite K]
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/AffineChartIsolationComposition.lean:240:5: unused variable `hu₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3133/3195] Built GrassmannDegreeOne.TrivialFormUniqueness (3.8s)
+✔ [3134/3195] Built GrassmannDegreeOne.PostFourValueComposition (2.4s)
+✔ [3135/3195] Built GrassmannDegreeOne.HomogeneousCoefficientValue (1.8s)
+✔ [3136/3195] Built GrassmannDegreeOne.PointIndicatorInjectivity (1.9s)
+✔ [3137/3195] Built GrassmannDegreeOne.CovectorIndicatorInjectivity (1.9s)
+✔ [3138/3195] Built GrassmannDegreeOne.PointwiseFourValueLinePatterns (2.9s)
+⚠ [3139/3195] Built GrassmannDegreeOne.PrescribedPointAffineIsolation (4.2s)
+warning: GrassmannDegreeOne/PrescribedPointAffineIsolation.lean:89:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/PrescribedPointAffineIsolation.lean:168:17: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/PrescribedPointAffineIsolation.lean:218:22: This simp argument is unused:
+  add_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [layerValue, coefficientChartPoint, projectiveLineChart_coe, add_comm, a̵d̵d̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3140/3195] Built GrassmannDegreeOne.PointOmitEscapeBasisExchange (3.1s)
+warning: GrassmannDegreeOne/PointOmitEscapeBasisExchange.lean:21:19: unused variable `hpr`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3141/3195] Built GrassmannDegreeOne.RestrictionCommonIntersection (5.1s)
+✔ [3142/3195] Built GrassmannDegreeOne.GlobalHyperplaneLinePatterns (2.9s)
+⚠ [3143/3195] Built GrassmannDegreeOne.AffineRamseyGlobalFourValues (2.5s)
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:67:9: unused variable `hbool`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:67:35: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:68:9: unused variable `hpalette`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:69:9: unused variable `hSzero`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:107:9: unused variable `hbool`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:107:35: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:108:9: unused variable `hpalette`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AffineRamseyGlobalFourValues.lean:109:9: unused variable `hSzero`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3144/3195] Built GrassmannDegreeOne.GrassmannLinearEquivTransport (1.8s)
+⚠ [3145/3195] Built GrassmannDegreeOne.RestrictionMarkerCoherence (2.7s)
+warning: GrassmannDegreeOne/RestrictionMarkerCoherence.lean:66:14: This simp argument is unused:
+  PointMarkerRealized
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵P̵o̵i̵n̵t̵M̵a̵r̵k̵e̵r̵R̵e̵a̵l̵i̵z̵e̵d̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/RestrictionMarkerCoherence.lean:75:14: This simp argument is unused:
+  CovectorMarkerRealized
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵C̵o̵v̵e̵c̵t̵o̵r̵M̵a̵r̵k̵e̵r̵R̵e̵a̵l̵i̵z̵e̵d̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/RestrictionMarkerCoherence.lean:81:34: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/RestrictionMarkerCoherence.lean:95:5: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/RestrictionMarkerCoherence.lean:106:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.TrivialForm.codimensionOnePolarityUnique_of_supportCardinalitySeparated`:
+  [AddCommGroup V]
+  [Module 𝔽 V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] [Module 𝔽 V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/RestrictionMarkerCoherence.lean:199:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3146/3195] Built GrassmannDegreeOne.GeneralPlanePaletteTransport (1.9s)
+warning: GrassmannDegreeOne/GeneralPlanePaletteTransport.lean:30:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.PlanePaletteTransport.isCoefficientExpansion_transport`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/GeneralPlanePaletteTransport.lean:136:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.PlanePaletteTransport.hasReferencePlaneThroughEveryPoint_of_finrank`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3147/3195] Built GrassmannDegreeOne.CoefficientPlacementTriviality (3.0s)
+⚠ [3148/3195] Built GrassmannDegreeOne.CoordinateDuality (2.1s)
+warning: GrassmannDegreeOne/CoordinateDuality.lean:24:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.isDOT_zero`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/CoordinateDuality.lean:47:42: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/CoordinateDuality.lean:43:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.isDOT_of_finrank_eq`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/CoordinateDuality.lean:83:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3149/3195] Built GrassmannDegreeOne.CanonicalPointMarkerUniqueness (1.8s)
+⚠ [3150/3195] Built GrassmannDegreeOne.CoordinateRestrictionReconstruction (2.3s)
+warning: GrassmannDegreeOne/CoordinateRestrictionReconstruction.lean:47:28: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/CoordinateRestrictionReconstruction.lean:145:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3151/3195] Built GrassmannDegreeOne.CanonicalCovectorMarkerRestriction (3.2s)
+✔ [3152/3195] Built GrassmannDegreeOne.GeneralHomogeneousReference (2.5s)
+✔ [3153/3195] Built GrassmannDegreeOne.PurePointMarkerSamePolarity (2.2s)
+⚠ [3154/3195] Built GrassmannDegreeOne.RestrictionBoundaryCounts (4.2s)
+warning: GrassmannDegreeOne/RestrictionBoundaryCounts.lean:31:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.TrivialForm.evaluationSupportCard_zero`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/RestrictionBoundaryCounts.lean:36:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.TrivialForm.evaluationSupportCard_one`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/RestrictionBoundaryCounts.lean:62:38: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/RestrictionBoundaryCounts.lean:72:37: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/RestrictionBoundaryCounts.lean:82:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.TrivialForm.codimensionOneSupportCardinalitySeparated_of_exactCounts`:
+  [AddCommGroup V]
+  [Module 𝔽 V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] [Module 𝔽 V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/RestrictionBoundaryCounts.lean:93:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.TrivialForm.projectivePointNumber_succ`:
+  [Field 𝔽]
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field 𝔽] [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3155/3195] Built GrassmannDegreeOne.CoefficientPolarityNormalization (2.4s)
+warning: GrassmannDegreeOne/CoefficientPolarityNormalization.lean:69:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.GeneralQ.reflectedRealCoefficient_zero_on_subspace`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3156/3195] Built GrassmannDegreeOne.AmbientMarkerGluing (4.1s)
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:315:39: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:354:33: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:358:7: unused variable `h2k`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:358:21: unused variable `hkn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:359:7: unused variable `huniform`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:371:36: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:375:7: unused variable `h2k`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:375:21: unused variable `hkn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:376:7: unused variable `huniform`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:435:33: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:447:36: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:461:38: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/AmbientMarkerGluing.lean:476:41: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3157/3195] Built GrassmannDegreeOne.MixedPointMarkerUniqueness (2.6s)
+✔ [3158/3195] Built GrassmannDegreeOne.CommonIntersectionMarkerFunctoriality (6.5s)
+⚠ [3159/3195] Built GrassmannDegreeOne.RestrictionBoundaryExactCounts (2.6s)
+warning: GrassmannDegreeOne/RestrictionBoundaryExactCounts.lean:27:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.TrivialForm.linePointEquiv_submodule`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/RestrictionBoundaryExactCounts.lean:133:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.TrivialForm.evaluationSupportCard_dual`:
+  [Finite 𝔽]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite 𝔽] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrassmannDegreeOne/RestrictionBoundaryExactCounts.lean:188:42: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/RestrictionBoundaryExactCounts.lean:198:31: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/RestrictionBoundaryExactCounts.lean:321:11: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3160/3195] Built GrassmannDegreeOne.OrientedPointwiseLineDataConstruction (5.0s)
+✔ [3161/3195] Built GrassmannDegreeOne.CanonicalPointMarkerRestriction (8.1s)
+✔ [3162/3195] Built GrassmannDegreeOne.FixedPointIntersectionRepresentative (1.0s)
+✔ [3163/3195] Built GrassmannDegreeOne.CoordinateRestrictionFiniteField (1.7s)
+✔ [3164/3195] Built GrassmannDegreeOne.PureCovectorMarkerSamePolarity (2.2s)
+✔ [3165/3195] Built GrassmannDegreeOne.CanonicalPointMarkerFullUniqueness (2.3s)
+✔ [3166/3195] Built GrassmannDegreeOne.EventualLineDOT (2.7s)
+✔ [3167/3195] Built GrassmannDegreeOne.BinaryFinite (37s)
+⚠ [3168/3195] Built GrassmannDegreeOne.CoordinateMarkerReduction (1.6s)
+warning: GrassmannDegreeOne/CoordinateMarkerReduction.lean:27:0: automatically included section variable(s) unused in theorem `GrassmannDegreeOne.coordinateAmbientMarkerGluing_of_residualLaws`:
+  [Finite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3169/3195] Built GrassmannDegreeOne.CanonicalCovectorMarkerFullUniqueness (1.6s)
+✔ [3170/3195] Built GrassmannDegreeOne.CovectorFamilyGluing (4.4s)
+✔ [3171/3195] Built GrassmannDegreeOne.CanonicalMarkerUniquenessLaw (1.4s)
+✔ [3172/3195] Built GrassmannDegreeOne.CanonicalPointMarkerEdgeLaw (3.2s)
+✔ [3173/3195] Built GrassmannDegreeOne.FixedPointFunctionalGluing (1.0s)
+⚠ [3174/3195] Built GrassmannDegreeOne.CorrectedCovectorMarkerGluing (4.5s)
+warning: GrassmannDegreeOne/CorrectedCovectorMarkerGluing.lean:202:36: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3175/3195] Built GrassmannDegreeOne.CovectorRatioExtraction (1.5s)
+warning: GrassmannDegreeOne/CovectorRatioExtraction.lean:33:13: unused variable `hxW`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3176/3195] Built GrassmannDegreeOne.CovectorRatioElementaryCycles (1.4s)
+✔ [3177/3195] Built GrassmannDegreeOne.ConstrainedCovectorNormalization (1.6s)
+✔ [3178/3195] Built GrassmannDegreeOne.AdjacentCovectorProjectiveCompatibility (4.9s)
+⚠ [3179/3195] Built GrassmannDegreeOne.BinaryGeometryFinite (31s)
+warning: GrassmannDegreeOne/BinaryGeometryFinite.lean:106:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3180/3195] Built GrassmannDegreeOne.CovectorKernelGluing (20s)
+⚠ [3181/3195] Built GrassmannDegreeOne.Binary (2.2s)
+warning: GrassmannDegreeOne/Binary.lean:98:29: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [ha, hb, hc, i̵f̵_̵f̵a̵l̵s̵e̵,̵ ̵if_true, List.filter_cons, List.filter_nil, List.length_cons,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:247:8: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  simp [hab̵,̵ ̵h̵a̵d, hbd] at hpL hqL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:247:13: This simp argument is unused:
+  had
+
+Hint: Omit it from the simp argument list.
+  simp [hab, ha̵d̵,̵ ̵h̵bd] at hpL hqL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:247:18: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  simp [hab, had,̵ ̵h̵b̵d̵] at hpL hqL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:286:8: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  simp [hab̵,̵ ̵h̵a̵d, hbd] at hpL hqL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:286:13: This simp argument is unused:
+  had
+
+Hint: Omit it from the simp argument list.
+  simp [hab, ha̵d̵,̵ ̵h̵bd] at hpL hqL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:286:18: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  simp [hab, had,̵ ̵h̵b̵d̵] at hpL hqL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:326:8: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  simp [hab̵,̵ ̵h̵a̵d, hbd] at hpL'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:326:13: This simp argument is unused:
+  had
+
+Hint: Omit it from the simp argument list.
+  simp [hab, ha̵d̵,̵ ̵h̵bd] at hpL'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrassmannDegreeOne/Binary.lean:326:18: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  simp [hab, had,̵ ̵h̵b̵d̵] at hpL'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3182/3195] Built GrassmannDegreeOne.BinaryIntrinsic (1.8s)
+warning: GrassmannDegreeOne/BinaryIntrinsic.lean:68:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3183/3195] Built GrassmannDegreeOne.BinaryFanoChart (3.0s)
+warning: GrassmannDegreeOne/BinaryFanoChart.lean:75:9: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/BinaryFanoChart.lean:133:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: GrassmannDegreeOne/BinaryFanoChart.lean:380:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3184/3195] Built GrassmannDegreeOne.BinaryPG4Chart (3.0s)
+warning: GrassmannDegreeOne/BinaryPG4Chart.lean:94:19: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3185/3195] Built GrassmannDegreeOne.BinaryCoefficientTransport (1.8s)
+warning: GrassmannDegreeOne/BinaryCoefficientTransport.lean:93:47: This simp argument is unused:
+  hqr
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵q̵r̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3186/3195] Built GrassmannDegreeOne.PropagatedPointReconstruction (31s)
+warning: GrassmannDegreeOne/PropagatedPointReconstruction.lean:41:5: unused variable `hrx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/PropagatedPointReconstruction.lean:129:5: unused variable `universeWitness`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/PropagatedPointReconstruction.lean:184:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3187/3195] Built GrassmannDegreeOne.BinaryCoefficientPropagation (2.6s)
+warning: GrassmannDegreeOne/BinaryCoefficientPropagation.lean:343:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3188/3195] Built GrassmannDegreeOne.ScalarFreeMarkerGluing (2.1s)
+⚠ [3189/3195] Built GrassmannDegreeOne.BinaryCPropagation (2.0s)
+warning: GrassmannDegreeOne/BinaryCPropagation.lean:159:5: unused variable `hallC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrassmannDegreeOne/BinaryCPropagation.lean:159:30: unused variable `hline`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3190/3195] Built GrassmannDegreeOne.MainTheorem (2.0s)
+✔ [3191/3195] Built GrassmannDegreeOne.BinaryDOTComposition (1.5s)
+✔ [3192/3195] Built GrassmannDegreeOne.BinaryAllParameters (1.5s)
+✔ [3193/3195] Built GrassmannDegreeOne.BinaryMainTheorem (2.2s)
+✔ [3194/3195] Built GrassmannDegreeOne (1.7s)
+Build completed successfully (3195 jobs).
